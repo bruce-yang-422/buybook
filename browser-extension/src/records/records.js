@@ -12,19 +12,50 @@ const summary = document.querySelector('#summary');
 const queueStatus = document.querySelector('#queue-status');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
+const firstPageBtn = document.querySelector('#first-page');
+const lastPageBtn = document.querySelector('#last-page');
 const pageLabel = document.querySelector('#page');
+const erpRangeInfo = document.querySelector('#erp-range-info');
+const erpPageSizeSelect = document.querySelector('#erp-page-size');
 const downloadAll = document.querySelector('#download-all');
 const downloadFiltered = document.querySelector('#download-filtered');
+const downloadFilteredLabel = document.querySelector('#download-filtered-label');
+const jumpToOrders = document.querySelector('#jump-to-orders');
+const viewSubtitle = document.querySelector('#view-subtitle');
+const exportReadyCount = document.querySelector('#export-ready-count');
 const downloadStatus = document.querySelector('#download-status');
 const navOrdersCount = document.querySelector('#nav-orders-count');
 const ordersEmpty = document.querySelector('#orders-empty');
 const emptyReset = document.querySelector('#empty-reset');
 const pagerEl = document.querySelector('#pager');
 const platformTabs = [...document.querySelectorAll('[data-platform-tab]')];
-const moreFiltersToggle = document.querySelector('#more-filters-toggle');
-const moreFiltersPanel = document.querySelector('#more-filters');
-const activeFilterCount = document.querySelector('#active-filter-count');
+const resetPeriodBtn = document.querySelector('#reset-period');
+const quickFilterButtons = [...document.querySelectorAll('[data-quick-filter]')];
+const allChipCount = document.querySelector('#all-chip-count');
+const refundChipCount = document.querySelector('#refund-chip-count');
+const incompleteChipCount = document.querySelector('#incomplete-chip-count');
+const erpPlatform = document.querySelector('#erp-platform');
+const erpDateFrom = document.querySelector('#erp-date-from');
+const erpDateTo = document.querySelector('#erp-date-to');
+const erpPeriodPresets = [...document.querySelectorAll('[data-erp-period]')];
+const sortButtons = [...document.querySelectorAll('[data-sort]')];
+const erpSelectAll = document.querySelector('#erp-select-all');
+const erpSelectionBar = document.querySelector('#erp-selection-bar');
+const erpSelectionText = document.querySelector('#erp-selection-text');
+const erpExportSelected = document.querySelector('#erp-export-selected');
+const erpClearSelection = document.querySelector('#erp-clear-selection');
+const erpStatCount = document.querySelector('#erp-stat-count');
+const erpStatGross = document.querySelector('#erp-stat-gross');
+const erpStatRefund = document.querySelector('#erp-stat-refund');
+const erpTfoot = document.querySelector('#erp-tfoot');
+const tfootPageCount = document.querySelector('#tfoot-page-count');
+const tfootGross = document.querySelector('#tfoot-gross');
+const tfootRefund = document.querySelector('#tfoot-refund');
+const tfootNet = document.querySelector('#tfoot-net');
 const resetFiltersBtn = document.querySelector('#reset-filters');
+const platformShareCard = document.querySelector('#platform-share-card');
+const platformShareBar = document.querySelector('#platform-share-bar');
+const platformShareLegend = document.querySelector('#platform-share-legend');
 const momPill = document.querySelector('#mom-pill');
 const trendPlot = document.querySelector('#trend-plot');
 const trendButtons = [...document.querySelectorAll('[data-trend-type]')];
@@ -34,7 +65,13 @@ for (const button of trendButtons) {
     for (const option of trendButtons) option.setAttribute('aria-pressed', String(option === button));
   });
 }
-const pageSize = 50;
+let pageSize = 50;
+let erpSortKey = 'orderedAt';
+let erpSortDir = 'desc';
+let erpPeriodMode = 'all';
+let erpTotalPages = 1;
+const selectedOrderIds = new Set();
+const expandedOrderIds = new Set();
 const effectiveStatuses = new Set(['待出貨', '待收貨', '已送達', '訂單已完成']);
 const captureStageLabels = {
   list: '清單已取得 · 資料不完整',
@@ -55,6 +92,7 @@ let initialMonth = true;
 let archivedCount = 0;
 let downloading = false;
 let lastMatchedComplete = [];
+let lastPageOrders = [];
 
 function monthRange(year, month) {
   const last = new Date(Date.UTC(Number(year), month, 0)).getUTCDate();
@@ -86,16 +124,19 @@ function showMonthSelection() {
   }
   const label = document.querySelector('#month-scope');
   if (selectedMonths === null) {
-    label.textContent = '目前使用自訂日期。';
+    label.textContent = `自訂日期：${dateFrom.value || '—'} ～ ${dateTo.value || '—'}`;
+    resetPeriodBtn.hidden = false;
     return;
   }
   const months = [...selectedMonths].sort((a, b) => a - b);
   if (!months.length) {
     label.textContent = `${filterYear.value} 年全部月份`;
+    resetPeriodBtn.hidden = true;
   } else {
     const quarter = months.length === 3 && months[0] % 3 === 1 &&
       months[1] === months[0] + 1 && months[2] === months[0] + 2;
     label.textContent = `${filterYear.value} 年${quarter ? ` Q${Math.ceil(months[0] / 3)}` : ''} · ${months.join('、')} 月`;
+    resetPeriodBtn.hidden = false;
   }
 }
 
@@ -136,34 +177,132 @@ function updatePlatformCounts() {
   }
 }
 
-function updateFilterIndicators() {
-  let advancedCount = 0;
-  if (filterStatus.value && filterStatus.value !== '退貨／退款') advancedCount++;
-  if (filterCaptureStage.value) advancedCount++;
-  if (selectedMonths === null) advancedCount++;
-  if (filterPlatform.value && !['', 'shopee', 'pchome'].includes(filterPlatform.value)) advancedCount++;
-  activeFilterCount.textContent = String(advancedCount);
-  activeFilterCount.hidden = advancedCount === 0;
+function syncQuickChips() {
+  const mode = filterCaptureStage.value === 'incomplete' && !filterStatus.value ? 'incomplete'
+    : filterStatus.value === '退貨／退款' && !filterCaptureStage.value ? 'refund'
+    : filterStatus.value === 'effective' && !filterCaptureStage.value ? 'effective'
+    : !filterStatus.value && !filterCaptureStage.value ? 'all' : '';
+  for (const button of quickFilterButtons) {
+    button.setAttribute('aria-selected', String(button.dataset.quickFilter === mode));
+  }
+}
 
-  const hasAnyFilter = Boolean(
-    query.value.trim() || filterPlatform.value || filterStatus.value ||
-    filterCaptureStage.value || selectedMonths === null ||
-    (selectedMonths && selectedMonths.size > 0 && !(initialMonth && selectedMonths.has(Number(currentMonth))))
+function syncErpPeriodButtons() {
+  for (const button of erpPeriodPresets) {
+    button.setAttribute('aria-pressed', String(button.dataset.erpPeriod === erpPeriodMode));
+  }
+}
+
+function applyErpPeriodPreset(mode) {
+  erpPeriodMode = mode;
+  const nowYear = Number(currentYear);
+  const nowMonth = Number(currentMonth);
+  if (mode === 'all') {
+    erpDateFrom.value = '';
+    erpDateTo.value = '';
+  } else if (mode === 'this-month') {
+    const [from, to] = monthRange(nowYear, nowMonth);
+    erpDateFrom.value = from;
+    erpDateTo.value = to;
+  } else if (mode === 'last-month') {
+    const prevMonth = nowMonth === 1 ? 12 : nowMonth - 1;
+    const prevYear = nowMonth === 1 ? nowYear - 1 : nowYear;
+    const [from, to] = monthRange(prevYear, prevMonth);
+    erpDateFrom.value = from;
+    erpDateTo.value = to;
+  } else if (mode === 'last-90') {
+    const endDate = new Date(today + 'T00:00:00Z');
+    const startDate = new Date(endDate);
+    startDate.setUTCDate(startDate.getUTCDate() - 89);
+    erpDateFrom.value = startDate.toISOString().slice(0, 10);
+    erpDateTo.value = today;
+  } else if (mode === 'this-year') {
+    erpDateFrom.value = `${nowYear}-01-01`;
+    erpDateTo.value = `${nowYear}-12-31`;
+  }
+  syncErpPeriodButtons();
+  page = 0;
+  render();
+}
+
+function updateFilterIndicators() {
+  syncQuickChips();
+  syncErpPeriodButtons();
+  const hasReconcileFilter = Boolean(
+    query.value.trim() || erpPlatform.value || filterStatus.value ||
+    filterCaptureStage.value || erpDateFrom.value || erpDateTo.value
   );
-  resetFiltersBtn.hidden = !hasAnyFilter;
+  resetFiltersBtn.hidden = !hasReconcileFilter;
 }
 
 function resetAllFilters() {
   query.value = '';
-  filterPlatform.value = '';
+  erpPlatform.value = '';
   filterStatus.value = '';
   filterCaptureStage.value = '';
-  refundFilter.setAttribute('aria-pressed', 'false');
-  syncPlatformTabs();
-  filterYear.value = currentYear;
+  erpDateFrom.value = '';
+  erpDateTo.value = '';
+  erpPeriodMode = 'all';
+  selectedOrderIds.clear();
+  page = 0;
+  render();
+}
+
+function syncSortIndicators() {
+  for (const button of sortButtons) {
+    const ind = button.querySelector('.sort-ind');
+    if (button.dataset.sort === erpSortKey) {
+      ind.textContent = erpSortDir === 'desc' ? '↓' : '↑';
+    } else {
+      ind.textContent = '';
+    }
+  }
+}
+
+resetPeriodBtn.addEventListener('click', () => {
   selectedMonths = new Set();
   initialMonth = false;
   applySelectedMonths();
+});
+
+for (const button of erpPeriodPresets) {
+  button.addEventListener('click', () => applyErpPeriodPreset(button.dataset.erpPeriod));
+}
+
+for (const button of sortButtons) {
+  button.addEventListener('click', () => {
+    const key = button.dataset.sort;
+    if (erpSortKey === key) {
+      erpSortDir = erpSortDir === 'desc' ? 'asc' : 'desc';
+    } else {
+      erpSortKey = key;
+      erpSortDir = 'desc';
+    }
+    syncSortIndicators();
+    page = 0;
+    render();
+  });
+}
+
+for (const button of quickFilterButtons) {
+  button.addEventListener('click', () => {
+    const mode = button.dataset.quickFilter;
+    if (mode === 'all') {
+      filterStatus.value = '';
+      filterCaptureStage.value = '';
+    } else if (mode === 'effective') {
+      filterStatus.value = 'effective';
+      filterCaptureStage.value = '';
+    } else if (mode === 'refund') {
+      filterStatus.value = filterStatus.value === '退貨／退款' ? '' : '退貨／退款';
+      filterCaptureStage.value = '';
+    } else if (mode === 'incomplete') {
+      filterCaptureStage.value = filterCaptureStage.value === 'incomplete' ? '' : 'incomplete';
+      filterStatus.value = '';
+    }
+    page = 0;
+    render();
+  });
 }
 
 for (const tab of platformTabs) {
@@ -175,14 +314,42 @@ for (const tab of platformTabs) {
   });
 }
 
-moreFiltersToggle.addEventListener('click', () => {
-  const nextOpen = moreFiltersPanel.hidden;
-  moreFiltersPanel.hidden = !nextOpen;
-  moreFiltersToggle.setAttribute('aria-expanded', String(nextOpen));
+jumpToOrders.addEventListener('click', () => {
+  erpPlatform.value = filterPlatform.value;
+  erpDateFrom.value = dateFrom.value;
+  erpDateTo.value = dateTo.value;
+  erpPeriodMode = '';
+  page = 0;
+  render();
+});
+
+erpPlatform.addEventListener('change', () => { page = 0; render(); });
+for (const input of [erpDateFrom, erpDateTo]) {
+  input.addEventListener('input', () => {
+    erpPeriodMode = (!erpDateFrom.value && !erpDateTo.value) ? 'all' : '';
+    page = 0;
+    render();
+  });
+}
+erpPageSizeSelect.addEventListener('change', () => {
+  pageSize = Number(erpPageSizeSelect.value) || 50;
+  page = 0;
+  render();
+});
+
+erpClearSelection.addEventListener('click', () => {
+  selectedOrderIds.clear();
+  render();
+});
+
+erpExportSelected.addEventListener('click', () => {
+  if (selectedOrderIds.size) exportOrdersCsv(new Set(selectedOrderIds));
 });
 
 resetFiltersBtn.addEventListener('click', resetAllFilters);
 emptyReset.addEventListener('click', resetAllFilters);
+syncErpPeriodButtons();
+syncSortIndicators();
 
 for (let month = 0; month <= 12; month++) {
   const button = document.createElement('button');
@@ -407,157 +574,525 @@ function showOrder(order, trigger) {
   }
 }
 
-function orderCard(order) {
-  const card = document.createElement('article');
-  card.className = 'card order-card';
+function cleanShopName(name, platform) {
+  const trimmed = typeof name === 'string' ? name.trim() : '';
+  if (!trimmed || trimmed.toLowerCase() === 'none') {
+    return platform === 'pchome' ? 'PChome 24h' : '';
+  }
+  return trimmed;
+}
+
+function orderGrossPaid(order) {
+  if (order.incomplete || order.paidTotal === '' || order.paidTotal == null) return null;
+  const paid = Number(order.paidTotal);
+  return Number.isFinite(paid) ? paid : null;
+}
+
+function sumCurrencyMap(list, getValue) {
+  const map = new Map();
+  for (const order of list) {
+    const val = getValue(order);
+    if (val === null || val === undefined) continue;
+    const currency = order.currency || 'TWD';
+    map.set(currency, (map.get(currency) || 0) + val);
+  }
+  return map;
+}
+
+function formatCurrencyMap(map, prefix = '') {
+  const parts = [...map].filter(([, value]) => value !== 0).map(([currency, value]) => prefix + amount(value, currency));
+  return parts.join(' / ') || (map.size ? amount(0, map.keys().next().value) : '—');
+}
+
+function updateSelectionUi(pageOrders) {
+  const selectableOnPage = pageOrders.filter(order => !order.incomplete);
+  const allPageSelected = selectableOnPage.length > 0 &&
+    selectableOnPage.every(order => selectedOrderIds.has(order.id));
+  const somePageSelected = selectableOnPage.some(order => selectedOrderIds.has(order.id));
+  erpSelectAll.checked = allPageSelected;
+  erpSelectAll.indeterminate = !allPageSelected && somePageSelected;
+  erpSelectAll.disabled = !selectableOnPage.length;
+
+  const count = selectedOrderIds.size;
+  erpSelectionBar.hidden = count === 0;
+  erpSelectionText.textContent = `已勾選 ${count.toLocaleString('zh-TW')} 筆完整明細訂單`;
+  erpExportSelected.disabled = downloading || count === 0;
+}
+
+function erpOrderRows(order) {
   const products = order.products || [];
-  const header = document.createElement('header');
-  header.className = 'order-header';
-  const info = document.createElement('div');
-  info.className = 'order-info';
-  const link = document.createElement('button');
-  link.type = 'button';
-  link.className = 'order-link number';
-  link.textContent = order.orderNumber ? `訂單編號 ${order.orderNumber}` : '訂單編號待補';
-  link.setAttribute('aria-label', order.orderNumber ? `查看訂單 ${order.orderNumber} 的費用明細` : '查看待補訂單的詳情');
-  link.addEventListener('click', () => showOrder(order, link));
-  const metadata = document.createElement('p');
-  metadata.className = 'muted';
-  const shops = [...new Set([...(order.shops || []), ...products.map(product => product.shopName)].filter(Boolean))];
-  metadata.textContent = [order.orderedAt || (order.incomplete ? '下單時間待補' : ''), ...shops].filter(Boolean).join(' · ');
+  const currency = order.currency || 'TWD';
   const platform = order.platform || 'shopee';
-  const identity = document.createElement('div');
-  identity.className = 'order-identity';
-  const platformBadge = document.createElement('span');
-  platformBadge.className = 'order-platform';
-  platformBadge.dataset.platform = platform;
+  const isSelected = selectedOrderIds.has(order.id);
+  const isExpanded = expandedOrderIds.has(order.id);
+
+  const tr = document.createElement('tr');
+  tr.className = 'erp-row' + (isSelected ? ' is-selected' : '');
+
+  // 1. Checkbox
+  const tdCheck = document.createElement('td');
+  tdCheck.className = 'col-check';
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.checked = isSelected;
+  checkbox.disabled = Boolean(order.incomplete);
+  checkbox.setAttribute('aria-label', `勾選訂單 ${order.orderNumber || order.id}`);
+  checkbox.addEventListener('change', () => {
+    if (checkbox.checked) selectedOrderIds.add(order.id);
+    else selectedOrderIds.delete(order.id);
+    tr.classList.toggle('is-selected', checkbox.checked);
+    updateSelectionUi(lastPageOrders);
+  });
+  tdCheck.append(checkbox);
+
+  // 2. Expand toggle
+  const tdExpand = document.createElement('td');
+  tdExpand.className = 'col-expand';
+  if (products.length > 0) {
+    const expandBtn = document.createElement('button');
+    expandBtn.type = 'button';
+    expandBtn.className = 'expand-btn';
+    expandBtn.textContent = '▸';
+    expandBtn.setAttribute('aria-expanded', String(isExpanded));
+    expandBtn.setAttribute('aria-label', `展開 ${products.length} 項商品明細`);
+    expandBtn.addEventListener('click', () => {
+      if (expandedOrderIds.has(order.id)) expandedOrderIds.delete(order.id);
+      else expandedOrderIds.add(order.id);
+      render();
+    });
+    tdExpand.append(expandBtn);
+  }
+
+  // 3. Date
+  const tdDate = document.createElement('td');
+  tdDate.className = 'col-date';
+  if (order.orderedAt) {
+    const [d, t] = order.orderedAt.split(' ');
+    const dSpan = document.createElement('span');
+    dSpan.className = 'erp-date-main';
+    dSpan.textContent = d || '—';
+    tdDate.append(dSpan);
+    if (t) {
+      const tSpan = document.createElement('span');
+      tSpan.className = 'erp-date-time';
+      tSpan.textContent = t.slice(0, 5);
+      tdDate.append(tSpan);
+    }
+  } else {
+    tdDate.textContent = '—';
+    tdDate.classList.add('muted');
+  }
+
+  // 4. Platform & Order Code
+  const tdOrder = document.createElement('td');
+  tdOrder.className = 'col-order';
+  const orderCell = document.createElement('div');
+  orderCell.className = 'erp-order-cell';
+  const pTag = document.createElement('span');
+  pTag.className = 'erp-platform-tag';
+  pTag.dataset.platform = platform;
   if (platform === 'shopee' || platform === 'pchome') {
     const icon = document.createElement('img');
     icon.src = `../../assets/brand/platform-${platform}.svg`;
     icon.alt = '';
-    icon.width = 20;
-    icon.height = 20;
-    platformBadge.append(icon);
+    icon.width = 13;
+    icon.height = 13;
+    pTag.append(icon);
   }
-  platformBadge.append(platformLabels[platform] || platform);
-  identity.append(platformBadge, link);
-  const metaLine = document.createElement('div');
-  metaLine.className = 'order-meta-line';
-  metaLine.append(metadata);
-  const sourceLink = shopeeOrderLink(order);
-  if (sourceLink) metaLine.append(sourceLink);
-  info.append(identity, metaLine);
-  const badges = document.createElement('div');
-  badges.className = 'order-badges';
-  for (const text of [order.platform === 'pchome' && order.detailComplete === false ? '清單資料' : '',
-    orderStatusLabel(order),
-    order.refundDetectedTotal > 0 && !(order.refundTotal > 0) ? '抓到退款待確認' : '',
-    order.platform === 'pchome' && order.captureStage === 'list' ? '待補明細' : captureStageLabels[order.captureStage]].filter(Boolean)) {
-    const badge = document.createElement('span');
-    badge.className = text === '訂單已完成' ? 'badge success'
-      : text === '抓到退款待確認' || text.includes('資料不完整') ? 'badge pending' : 'badge';
-    badge.textContent = text;
-    badges.append(badge);
-  }
-  const total = document.createElement('div');
-  total.className = 'order-total';
-  const label = document.createElement('span');
-  label.textContent = order.incomplete && order.listedTotal != null ? '清單金額'
-    : order.refundTotal > 0 ? '退款後淨支出' : '訂單金額';
-  const value = document.createElement('strong');
-  value.className = 'number';
-  value.textContent = order.incomplete ? amount(order.listedTotal, order.currency) || '待補明細'
-    : amount(paidAmount(order), order.currency) || '未取得實付金額';
-  total.append(label, value);
-  header.append(info, badges, total);
-  card.append(header);
+  pTag.append(platformLabels[platform] || platform);
+  const codeBtn = document.createElement('button');
+  codeBtn.type = 'button';
+  codeBtn.className = 'erp-order-code';
+  codeBtn.textContent = order.orderNumber || '待補編號';
+  codeBtn.addEventListener('click', () => showOrder(order, codeBtn));
+  orderCell.append(pTag, codeBtn);
+  tdOrder.append(orderCell);
 
-  const list = document.createElement('ul');
-  list.className = 'order-products';
-  for (const product of products) {
-    const row = document.createElement('li');
-    const item = document.createElement('div');
-    item.className = 'product-cell';
-    const nameSpan = document.createElement('span');
-    nameSpan.textContent = product.name || '—';
-    item.append(nameSpan);
-    if (product.variant) {
-      const variant = document.createElement('span');
-      variant.className = 'badge variant';
-      variant.textContent = product.variant;
-      item.append(variant);
-    }
-    const price = document.createElement('span');
-    price.className = 'number item-price';
-    price.textContent = [product.quantity == null ? '' : `× ${product.quantity}`,
-      amount(product.unitPrice, order.currency)].filter(Boolean).join(' · ');
-    row.append(item, price);
-    list.append(row);
+  // 5. Merchant & Item Summary
+  const tdDesc = document.createElement('td');
+  tdDesc.className = 'col-desc';
+  const mainItem = document.createElement('div');
+  mainItem.className = 'erp-desc-main';
+  const firstName = products[0]?.name || (order.incomplete ? '尚待補齊商品明細' : '—');
+  mainItem.textContent = firstName;
+  mainItem.title = firstName;
+  const subRow = document.createElement('div');
+  subRow.className = 'erp-desc-sub';
+  const shops = [...new Set([...(order.shops || []), ...products.map(product => product.shopName)]
+    .map(name => cleanShopName(name, platform)).filter(Boolean))];
+  if (shops.length) {
+    const shopSpan = document.createElement('span');
+    shopSpan.className = 'erp-shop-name';
+    shopSpan.textContent = shops.join('、');
+    shopSpan.title = shops.join('、');
+    subRow.append(shopSpan);
   }
-  if (products.length) card.append(list);
-  return card;
+  if (products.length > 1) {
+    const more = document.createElement('span');
+    more.className = 'erp-item-more number';
+    more.textContent = `共 ${products.length} 項`;
+    subRow.append(more);
+  }
+  tdDesc.append(mainItem, subRow);
+
+  // 6. Payment & Invoice
+  const tdPay = document.createElement('td');
+  tdPay.className = 'col-pay';
+  const payStr = orderPaymentMethod(order);
+  const paySpan = document.createElement('span');
+  paySpan.className = 'erp-pay-method' + (payStr ? '' : ' muted');
+  paySpan.textContent = payStr || '—';
+  paySpan.title = payStr || '';
+  tdPay.append(paySpan);
+  if (order.invoiceNumbers?.length) {
+    const invSpan = document.createElement('span');
+    invSpan.className = 'erp-invoice-code';
+    invSpan.textContent = order.invoiceNumbers[0] + (order.invoiceNumbers.length > 1 ? ` +${order.invoiceNumbers.length - 1}` : '');
+    invSpan.title = order.invoiceNumbers.join('、');
+    tdPay.append(invSpan);
+  }
+
+  // 7. Status & Completeness
+  const tdStatus = document.createElement('td');
+  tdStatus.className = 'col-status';
+  const statusStack = document.createElement('div');
+  statusStack.className = 'erp-status-stack';
+  const statusText = orderStatusLabel(order) || '狀態未取得';
+  const mainTag = document.createElement('span');
+  mainTag.className = 'erp-tag' +
+    (statusText === '訂單已完成' || statusText === '訂單成立' ? ' success'
+      : statusText.includes('退') || statusText === '訂單不成立' ? ' danger' : '');
+  mainTag.textContent = statusText;
+  statusStack.append(mainTag);
+  if (isIncompleteOrder(order)) {
+    const incTag = document.createElement('span');
+    incTag.className = 'erp-tag pending';
+    incTag.textContent = order.captureStage === 'retry' ? '明細待重試' : '待補明細';
+    statusStack.append(incTag);
+  } else if (order.refundDetectedTotal > 0 && !(order.refundTotal > 0)) {
+    const detTag = document.createElement('span');
+    detTag.className = 'erp-tag pending';
+    detTag.textContent = '抓到退款待確認';
+    statusStack.append(detTag);
+  }
+  tdStatus.append(statusStack);
+
+  // 8. Gross Paid
+  const tdGross = document.createElement('td');
+  tdGross.className = 'col-num';
+  const gross = orderGrossPaid(order);
+  tdGross.textContent = order.incomplete
+    ? (order.listedTotal != null ? amount(order.listedTotal, currency) : '—')
+    : (gross !== null ? amount(gross, currency) : '—');
+  if (order.incomplete || gross === null) tdGross.classList.add('muted');
+
+  // 9. Refund
+  const tdRefund = document.createElement('td');
+  tdRefund.className = 'col-num';
+  if (order.refundTotal > 0) {
+    const rSpan = document.createElement('span');
+    rSpan.className = 'erp-num-refund';
+    rSpan.textContent = `-${amount(order.refundTotal, currency)}`;
+    tdRefund.append(rSpan);
+  } else if (order.refundDetectedTotal > 0) {
+    const dSpan = document.createElement('span');
+    dSpan.className = 'erp-num-detected';
+    dSpan.textContent = `待確認 ${amount(order.refundDetectedTotal, currency)}`;
+    tdRefund.append(dSpan);
+  } else {
+    tdRefund.textContent = '—';
+    tdRefund.classList.add('muted');
+  }
+
+  // 10. Net Paid
+  const tdNet = document.createElement('td');
+  tdNet.className = 'col-num';
+  const net = order.incomplete ? null : paidAmount(order);
+  if (net !== null) {
+    const nSpan = document.createElement('span');
+    nSpan.className = 'erp-num-net';
+    nSpan.textContent = amount(net, currency);
+    tdNet.append(nSpan);
+  } else {
+    tdNet.textContent = '—';
+    tdNet.classList.add('muted');
+  }
+
+  // 11. Operations
+  const tdOps = document.createElement('td');
+  tdOps.className = 'col-ops';
+  const ops = document.createElement('div');
+  ops.className = 'erp-ops-group';
+  const detailBtn = document.createElement('button');
+  detailBtn.type = 'button';
+  detailBtn.className = 'erp-op-btn';
+  detailBtn.textContent = '明細';
+  detailBtn.addEventListener('click', () => showOrder(order, detailBtn));
+  ops.append(detailBtn);
+  const srcLink = shopeeOrderLink(order);
+  if (srcLink) {
+    srcLink.className = 'erp-op-link';
+    srcLink.textContent = '↗';
+    srcLink.title = order.platform === 'pchome' ? '在 PChome 開啟訂單' : '在蝦皮開啟訂單';
+    ops.append(srcLink);
+  }
+  tdOps.append(ops);
+
+  tr.append(tdCheck, tdExpand, tdDate, tdOrder, tdDesc, tdPay, tdStatus, tdGross, tdRefund, tdNet, tdOps);
+  const rows = [tr];
+
+  if (isExpanded && products.length > 0) {
+    const subTr = document.createElement('tr');
+    subTr.className = 'erp-subrow';
+    const subTd = document.createElement('td');
+    subTd.colSpan = 11;
+    const ul = document.createElement('ul');
+    ul.className = 'erp-sub-list';
+    for (const product of products) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = product.name || '—';
+      if (product.variant) {
+        const v = document.createElement('span');
+        v.className = 'muted';
+        v.textContent = ` 〔${product.variant}〕`;
+        left.append(v);
+      }
+      const right = document.createElement('span');
+      right.className = 'number muted';
+      right.textContent = [product.quantity == null ? '' : `× ${product.quantity}`,
+        amount(product.unitPrice, currency)].filter(Boolean).join(' · ');
+      li.append(left, right);
+      ul.append(li);
+    }
+    subTd.append(ul);
+    subTr.append(subTd);
+    rows.push(subTr);
+  }
+
+  return rows;
+}
+
+erpSelectAll.addEventListener('change', () => {
+  for (const order of lastPageOrders) {
+    if (order.incomplete) continue;
+    if (erpSelectAll.checked) selectedOrderIds.add(order.id);
+    else selectedOrderIds.delete(order.id);
+  }
+  render();
+});
+
+function inErpDateRange(order) {
+  const day = order.orderedAt?.slice(0, 10);
+  if (!erpDateFrom.value && !erpDateTo.value) return true;
+  if (order.incomplete && !day) return true;
+  if (!day) return false;
+  if (erpDateFrom.value && day < erpDateFrom.value) return false;
+  if (erpDateTo.value && day > erpDateTo.value) return false;
+  return true;
+}
+
+function compareErpOrders(a, b) {
+  const dir = erpSortDir === 'desc' ? -1 : 1;
+  if (erpSortKey === 'orderedAt') {
+    const ta = a.orderedAt || a.discoveredAt || '';
+    const tb = b.orderedAt || b.discoveredAt || '';
+    return ta.localeCompare(tb) * dir;
+  }
+  const valueOf = order => erpSortKey === 'gross' ? (orderGrossPaid(order) ?? -1)
+    : erpSortKey === 'refund' ? (order.refundTotal || 0)
+    : (order.incomplete ? -1 : (paidAmount(order) ?? -1));
+  const diff = valueOf(a) - valueOf(b);
+  return diff !== 0 ? diff * dir : (a.orderedAt || '').localeCompare(b.orderedAt || '') * -1;
+}
+
+function inSelectedPeriod(order) {
+  const day = order.orderedAt?.slice(0, 10);
+  if (order.incomplete && !day) return true;
+  if ((dateFrom.value || dateTo.value) && (!day ||
+      (dateFrom.value && day < dateFrom.value) || (dateTo.value && day > dateTo.value))) return false;
+  return !selectedMonths?.size || selectedMonths.has(Number(day?.slice(5, 7)));
+}
+
+function isRefundOrder(order) {
+  const orderStatus = orderStatusLabel(order) || 'unknown';
+  return order.refundTotal > 0 || order.refundDetectedTotal > 0 || orderStatus === '退貨／退款';
+}
+
+function isIncompleteOrder(order) {
+  return Boolean(order.incomplete || (order.captureStage && order.captureStage !== 'detail'));
+}
+
+function renderPlatformShare(periodOrders) {
+  if (filterPlatform.value) {
+    platformShareCard.hidden = true;
+    return;
+  }
+  const byPlatform = new Map();
+  let totalSpent = 0;
+  for (const order of periodOrders) {
+    const paid = paidAmount(order);
+    if (paid === null || paid <= 0) continue;
+    if ((order.currency || 'TWD') !== 'TWD') continue;
+    const p = order.platform || 'shopee';
+    const current = byPlatform.get(p) || {amount: 0, count: 0};
+    current.amount += paid;
+    current.count++;
+    byPlatform.set(p, current);
+    totalSpent += paid;
+  }
+  const entries = [...byPlatform.entries()].sort((a, b) => b[1].amount - a[1].amount);
+  if (entries.length < 2 || totalSpent <= 0) {
+    platformShareCard.hidden = true;
+    return;
+  }
+  platformShareCard.hidden = false;
+  platformShareBar.replaceChildren(...entries.map(([p, stat]) => {
+    const seg = document.createElement('span');
+    seg.className = 'stacked-seg';
+    seg.dataset.platform = p;
+    seg.style.width = `${(stat.amount / totalSpent) * 100}%`;
+    return seg;
+  }));
+  platformShareLegend.replaceChildren(...entries.map(([p, stat]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'share-pill';
+    const dot = document.createElement('span');
+    dot.className = 'share-dot';
+    dot.dataset.platform = p;
+    const pct = Math.round((stat.amount / totalSpent) * 100);
+    const label = document.createElement('span');
+    label.textContent = `${platformLabels[p] || p}`;
+    const num = document.createElement('strong');
+    num.className = 'number';
+    num.textContent = `${amount(stat.amount, 'TWD')} (${pct}%)`;
+    const cnt = document.createElement('span');
+    cnt.className = 'muted number';
+    cnt.textContent = `${stat.count} 筆`;
+    btn.append(dot, label, num, cnt);
+    btn.addEventListener('click', () => {
+      filterPlatform.value = p;
+      syncPlatformTabs();
+      page = 0;
+      render();
+    });
+    return btn;
+  }));
 }
 
 function render() {
   const term = query.value.trim().toLocaleLowerCase();
-  const comparable = orders.filter(order => {
-    if (filterPlatform.value && (order.platform || 'shopee') !== filterPlatform.value) return false;
-    if (filterCaptureStage.value && order.captureStage !== filterCaptureStage.value) return false;
+
+  // 1) Scope for Analytics (strictly Platform + Period; unaffected by Orders search/status filters)
+  const periodAllPlatforms = orders.filter(inSelectedPeriod);
+  const analyticsComparable = orders.filter(order =>
+    (!filterPlatform.value || (order.platform || 'shopee') === filterPlatform.value) && !order.incomplete
+  );
+  const analyticsComplete = analyticsComparable.filter(inSelectedPeriod);
+  const analyticsTotals = new Map();
+  for (const order of analyticsComplete) {
+    const paid = paidAmount(order);
+    if (paid === null) continue;
+    const currency = order.currency || 'TWD';
+    analyticsTotals.set(currency, (analyticsTotals.get(currency) || 0) + paid);
+  }
+  const analyticsTotalText = [...analyticsTotals].map(([currency, value]) => amount(value, currency)).join(' / ') || '—';
+  renderMetrics(analyticsComplete, analyticsComparable, analyticsTotals, analyticsTotalText);
+  renderPlatformShare(periodAllPlatforms.filter(order => !order.incomplete));
+
+  // 2) Scope for ERP Orders Reconciliation (independent ERP query bar: platform + date range + tabs + search + sort)
+  const erpBaseOrders = orders.filter(order =>
+    (!erpPlatform.value || (order.platform || 'shopee') === erpPlatform.value) && inErpDateRange(order)
+  );
+  const refundCount = erpBaseOrders.filter(isRefundOrder).length;
+  const incompleteCount = erpBaseOrders.filter(isIncompleteOrder).length;
+  allChipCount.textContent = erpBaseOrders.length.toLocaleString('zh-TW');
+  refundChipCount.textContent = String(refundCount);
+  refundChipCount.hidden = refundCount === 0;
+  incompleteChipCount.textContent = String(incompleteCount);
+  incompleteChipCount.hidden = incompleteCount === 0;
+
+  const matched = erpBaseOrders.filter(order => {
+    if (filterCaptureStage.value === 'incomplete') {
+      if (!isIncompleteOrder(order)) return false;
+    } else if (filterCaptureStage.value && order.captureStage !== filterCaptureStage.value) {
+      return false;
+    }
     const orderStatus = orderStatusLabel(order) || 'unknown';
     if (filterStatus.value === 'effective') {
       if (!effectiveStatuses.has(orderStatus) &&
-          !(orderStatus === '已部分退款' && effectiveStatuses.has(buyerLabels.status(order.status)))) return false;
+          !(orderStatus === '已部分退款' && effectiveStatuses.has(buyerLabels.status(order.status))) &&
+          !(order.platform === 'pchome' && String(order.status) === '4')) return false;
     } else if (filterStatus.value === '退貨／退款') {
-      if (!(order.refundTotal > 0) && !(order.refundDetectedTotal > 0) && orderStatus !== '退貨／退款') return false;
+      if (!isRefundOrder(order)) return false;
     } else if (filterStatus.value && orderStatus !== filterStatus.value) {
       return false;
     }
-    const fields = [order.id, order.orderNumber, order.orderedAt, ...(order.shops || []),
+    if (!term) return true;
+    const fields = [order.id, order.orderNumber, order.orderedAt, orderPaymentMethod(order),
+      ...(order.invoiceNumbers || []), ...(order.shops || []),
       ...(order.products || []).flatMap(product => [product.shopName, product.name, product.variant])];
     return fields.join(' ').toLocaleLowerCase().includes(term);
-  });
-  const matched = comparable.filter(order => {
-    const day = order.orderedAt?.slice(0, 10);
-    if (order.incomplete && !day) return true;
-    if ((dateFrom.value || dateTo.value) && (!day ||
-        (dateFrom.value && day < dateFrom.value) || (dateTo.value && day > dateTo.value))) return false;
-    return !selectedMonths?.size || selectedMonths.has(Number(day?.slice(5, 7)));
-  });
-  const pages = Math.max(1, Math.ceil(matched.length / pageSize));
-  page = Math.min(page, pages - 1);
-  orderList.replaceChildren(...matched.slice(page * pageSize, (page + 1) * pageSize).map(orderCard));
+  }).sort(compareErpOrders);
+
+  // Drop selected IDs that are no longer in current dataset
+  const matchedCompleteIds = new Set(matched.filter(o => !o.incomplete).map(o => o.id));
+  for (const id of [...selectedOrderIds]) {
+    if (!matchedCompleteIds.has(id)) selectedOrderIds.delete(id);
+  }
+
+  erpTotalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+  page = Math.min(page, erpTotalPages - 1);
+  const startIdx = page * pageSize;
+  const pageSlice = matched.slice(startIdx, startIdx + pageSize);
+  lastPageOrders = pageSlice;
+
+  orderList.replaceChildren(...pageSlice.flatMap(erpOrderRows));
   ordersEmpty.hidden = matched.length > 0;
-  pagerEl.hidden = matched.length <= pageSize;
+  erpTfoot.hidden = pageSlice.length === 0;
+  pagerEl.hidden = matched.length === 0;
   navOrdersCount.textContent = matched.length.toLocaleString('zh-TW');
   navOrdersCount.hidden = orders.length === 0;
   updatePlatformCounts();
   updateFilterIndicators();
-  const totals = new Map();
-  let unknown = 0;
+  updateSelectionUi(pageSlice);
+
+  // Accounting totals (Query-level + Page-level)
   const complete = matched.filter(order => !order.incomplete);
   lastMatchedComplete = complete;
-  const isFilteredSubset = archivedCount > 0 && complete.length > 0 && complete.length < archivedCount;
-  downloadFiltered.hidden = !isFilteredSubset;
-  downloadFiltered.disabled = downloading || !isFilteredSubset;
-  for (const order of complete) {
-    const currency = order.currency || 'TWD';
-    const paid = paidAmount(order);
-    if (paid === null) {
-      unknown++;
-      continue;
-    }
-    totals.set(currency, (totals.get(currency) || 0) + paid);
-  }
-  const total = [...totals].map(([currency, value]) => amount(value, currency)).join(' / ') || '—';
-  document.querySelector('#filtered-total').textContent = total;
-  renderMetrics(complete, comparable.filter(order => !order.incomplete), totals, total);
+  downloadFiltered.disabled = downloading || !complete.length;
+  downloadFilteredLabel.textContent = complete.length
+    ? `匯出查詢結果 CSV (${complete.length.toLocaleString('zh-TW')})`
+    : '匯出查詢結果 CSV';
+
+  const grossMap = sumCurrencyMap(complete, orderGrossPaid);
+  const refundMap = sumCurrencyMap(complete, order => order.refundTotal > 0 ? order.refundTotal : null);
+  const netMap = sumCurrencyMap(complete, paidAmount);
+  const unknown = complete.filter(order => paidAmount(order) === null).length;
+
+  erpStatCount.textContent = `${matched.length.toLocaleString('zh-TW')} 筆`;
+  erpStatGross.textContent = formatCurrencyMap(grossMap);
+  erpStatRefund.textContent = refundMap.size ? formatCurrencyMap(refundMap, '-') : '$0';
+  document.querySelector('#filtered-total').textContent = formatCurrencyMap(netMap);
+
+  const pageComplete = pageSlice.filter(order => !order.incomplete);
+  tfootPageCount.textContent = pageComplete.length.toLocaleString('zh-TW');
+  tfootGross.textContent = formatCurrencyMap(sumCurrencyMap(pageComplete, orderGrossPaid));
+  const pageRefundMap = sumCurrencyMap(pageComplete, order => order.refundTotal > 0 ? order.refundTotal : null);
+  tfootRefund.textContent = pageRefundMap.size ? formatCurrencyMap(pageRefundMap, '-') : '—';
+  tfootNet.textContent = formatCurrencyMap(sumCurrencyMap(pageComplete, paidAmount));
+
   const incomplete = matched.length - complete.length;
-  summary.textContent = `符合條件 ${matched.length} 筆訂單` +
-    (incomplete ? `，含 ${incomplete} 筆待補明細（不列入統計）` : '') +
-    (unknown ? `，另有 ${unknown} 筆未取得實付金額。` : '。');
-  pageLabel.textContent = `第 ${page + 1}／${pages} 頁`;
-  previous.disabled = page === 0;
-  next.disabled = page + 1 >= pages;
+  summary.textContent = (incomplete ? `含 ${incomplete} 筆待補明細（未列入金額）` : '全部明細完整') +
+    (unknown ? ` · ${unknown} 筆無實付金額` : '');
+  const endIdx = Math.min(matched.length, startIdx + pageSlice.length);
+  erpRangeInfo.textContent = matched.length
+    ? `顯示第 ${(startIdx + 1).toLocaleString('zh-TW')}–${endIdx.toLocaleString('zh-TW')} 筆，共 ${matched.length.toLocaleString('zh-TW')} 筆`
+    : '共 0 筆';
+  pageLabel.textContent = `第 ${page + 1}／${erpTotalPages} 頁`;
+  firstPageBtn.disabled = previous.disabled = page === 0;
+  lastPageBtn.disabled = next.disabled = page + 1 >= erpTotalPages;
 }
 
 function paidAmount(order) {
@@ -565,6 +1100,20 @@ function paidAmount(order) {
 }
 
 const navigation = [...document.querySelectorAll('.side-nav a')];
+const viewMeta = {
+  '#view-overview': {
+    title: '消費分析',
+    subtitle: '掌握各平台花費趨勢、消費高峰與支出分布'
+  },
+  '#view-orders': {
+    title: '訂單對帳',
+    subtitle: '搜尋商品與發票、核對包裹明細、追蹤待補訂單與退款'
+  },
+  '#view-backup': {
+    title: '匯出與備份',
+    subtitle: '區分試算表對帳報表（CSV）與跨裝置完整備份（JSON），並檢視本機儲存狀態'
+  }
+};
 function showDashboardView() {
   const selected = navigation.find(link => link.hash === location.hash) || navigation[0];
   for (const link of navigation) {
@@ -573,9 +1122,13 @@ function showDashboardView() {
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  document.querySelector('#view-title').textContent = selected.querySelector('span')?.textContent || selected.textContent;
-  document.querySelector('#report-filters').hidden = selected.hash === '#view-backup';
-  document.querySelector('#month-scope').hidden = selected.hash === '#view-backup';
+  const meta = viewMeta[selected.hash] || viewMeta['#view-overview'];
+  document.querySelector('#view-title').textContent = meta.title;
+  viewSubtitle.textContent = meta.subtitle;
+  // BI scope bar ONLY belongs to 消費分析; ERP 訂單對帳 has its own dense query ribbon
+  document.querySelector('#report-filters').hidden = selected.hash !== '#view-overview';
+  jumpToOrders.hidden = selected.hash !== '#view-overview';
+  downloadFiltered.hidden = selected.hash !== '#view-orders';
 }
 window.addEventListener('hashchange', showDashboardView);
 showDashboardView();
@@ -637,7 +1190,8 @@ function renderSpendingBreakdowns(orders) {
     const currency = order.currency || 'TWD';
     if (!currencies.has(currency)) currencies.set(currency, {shops: new Map(), methods: new Map()});
     const {shops, methods} = currencies.get(currency);
-    const names = new Set((order.products || []).map(product => product.shopName?.trim()).filter(Boolean));
+    const names = new Set((order.products || [])
+      .map(product => cleanShopName(product.shopName, order.platform)).filter(Boolean));
     const shop = names.size > 1 ? '多賣場訂單' : names.values().next().value || '賣場未取得';
     const method = orderPaymentMethod(order) || '付款方式未取得';
     shops.set(shop, (shops.get(shop) || 0) + paid);
@@ -1043,6 +1597,9 @@ async function readRecords() {
     archivedCount = history.size;
     renderQueueCount(queue, [...history.keys()], values);
     downloadAll.disabled = downloading || !archivedCount;
+    exportReadyCount.textContent = archivedCount
+      ? `目前共 ${archivedCount.toLocaleString('zh-TW')} 筆完整訂單可匯出`
+      : '尚無已保存的完整訂單';
     for (const order of history.values()) {
       order.captureStage = order.platform === 'pchome' && order.detailComplete !== true ? 'list' : 'detail';
     }
@@ -1092,7 +1649,7 @@ async function exportOrdersCsv(subsetIds = null) {
     if (url) setTimeout(() => URL.revokeObjectURL(url), 60000);
     downloading = false;
     downloadAll.disabled = !archivedCount;
-    downloadFiltered.disabled = downloadFiltered.hidden || !lastMatchedComplete.length;
+    downloadFiltered.disabled = !lastMatchedComplete.length;
   }
 }
 
@@ -1126,15 +1683,9 @@ async function renderStorage() {
 }
 
 query.addEventListener('input', () => { page = 0; render(); });
-const refundFilter = document.querySelector('#refund-filter');
 filterStatus.addEventListener('change', () => {
-  refundFilter.setAttribute('aria-pressed', String(filterStatus.value === '退貨／退款'));
   page = 0;
   render();
-});
-refundFilter.addEventListener('click', () => {
-  filterStatus.value = filterStatus.value === '退貨／退款' ? '' : '退貨／退款';
-  filterStatus.dispatchEvent(new Event('change'));
 });
 filterPlatform.addEventListener('change', () => { syncPlatformTabs(); page = 0; render(); });
 filterCaptureStage.addEventListener('change', () => { page = 0; render(); });
@@ -1161,8 +1712,10 @@ for (const filter of [dateFrom, dateTo]) filter.addEventListener('input', () => 
   page = 0;
   render();
 });
+firstPageBtn.addEventListener('click', () => { page = 0; render(); });
 previous.addEventListener('click', () => { page--; render(); });
 next.addEventListener('click', () => { page++; render(); });
+lastPageBtn.addEventListener('click', () => { page = Math.max(0, erpTotalPages - 1); render(); });
 let historyRefresh;
 let readingHistory = false;
 let refreshKind;

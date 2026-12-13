@@ -17,18 +17,30 @@
     </div>
 
     <nav class="nav-links" aria-label="主要頁面">
+      <span class="nav-group-label">消費檢視</span>
       <a href="#view-overview" aria-current="page">
-        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="4" rx="1.5"/><rect x="11" y="9" width="6" height="8" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/></svg>
-        <span>總覽統計</span>
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5h13M6 13V9.5M10 13V5.5M14 13V7.5"/></svg>
+        <span class="nav-text">
+          <strong class="nav-title">消費分析</strong>
+          <small class="nav-desc">花費趨勢與結構</small>
+        </span>
       </a>
       <a href="#view-orders">
         <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v11.5l-2.2-1.4-2.1 1.4-2.2-1.4-2.2 1.4-2.1-1.4-2.2 1.4V5A1.5 1.5 0 0 1 5 3.5Z"/><path d="M7.5 7.5h5M7.5 10.5h3.5"/></svg>
-        <span>訂單明細</span>
+        <span class="nav-text">
+          <strong class="nav-title">訂單對帳</strong>
+          <small class="nav-desc">搜尋明細與退款</small>
+        </span>
         <span id="nav-orders-count" class="nav-pill number" hidden>0</span>
       </a>
+
+      <span class="nav-group-label">資料管理</span>
       <a href="#view-backup">
-        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5v1.5A1.5 1.5 0 0 0 5.5 16.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5M10 3.5v8.5m0 0-3-3m3 3 3-3"/></svg>
-        <span>備份與還原</span>
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="5.5" rx="6" ry="2.2"/><path d="M4 5.5v4.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V5.5M4 10v4.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V10"/></svg>
+        <span class="nav-text">
+          <strong class="nav-title">匯出與備份</strong>
+          <small class="nav-desc">CSV、還原與空間</small>
+        </span>
       </a>
     </nav>
 
@@ -44,27 +56,27 @@
   <main class="dashboard-content">
     <header class="dashboard-heading">
       <div class="heading-copy">
-        <h1 id="view-title">總覽統計</h1>
-        <p id="month-scope" class="heading-sub muted"></p>
+        <h1 id="view-title">消費分析</h1>
+        <p id="view-subtitle" class="heading-sub muted">掌握各平台花費趨勢、消費高峰與支出分布</p>
       </div>
       <div class="heading-actions">
-        <button id="download-filtered" type="button" disabled hidden>
+        <a id="jump-to-orders" class="button" href="#view-orders">
+          <span>查看當期明細</span>
+          <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2"/></svg>
+        </a>
+        <button id="download-filtered" class="primary" type="button" disabled hidden>
           <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 12.5h10"/></svg>
-          <span>匯出篩選 CSV</span>
-        </button>
-        <button id="download-all" class="primary" type="button" disabled>
-          <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 12.5h10"/></svg>
-          <span>下載全部 CSV</span>
+          <span id="download-filtered-label">匯出此清單 CSV</span>
         </button>
       </div>
     </header>
 
     <p id="download-status" class="toast-banner" role="status" hidden></p>
 
-    <!-- Unified Smart Filter Bar -->
-    <section class="card filter-panel" id="report-filters" aria-label="篩選條件">
-      <div class="filter-primary-row">
-        <div class="platform-tabs" id="platform-tabs" role="group" aria-label="依購物平台篩選">
+    <!-- Shared Period & Platform Scope Bar (shown on Analytics & Reconciliation, cleanly adapted) -->
+    <section class="card scope-bar" id="report-filters" aria-label="期間與平台範圍">
+      <div class="scope-top">
+        <div class="platform-tabs" id="platform-tabs" role="group" aria-label="依購物平台切換">
           <button type="button" data-platform-tab="" aria-pressed="true">全部平台 <span class="tab-count number" data-count-for="">0</span></button>
           <button type="button" data-platform-tab="shopee" aria-pressed="false">
             <img src="../../assets/brand/platform-shopee.svg" width="16" height="16" alt="">
@@ -78,20 +90,9 @@
           </button>
         </div>
 
-        <div class="search-and-more">
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.7"/><path d="m13.5 13.5-2.8-2.8"/></svg>
-            <input id="query" type="search" placeholder="搜尋商品、賣場、訂單編號…" aria-label="搜尋訂單">
-          </div>
-          <button id="refund-filter" class="filter-toggle" type="button" aria-pressed="false">
-            <span>退貨／退款</span>
-          </button>
-          <button id="more-filters-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="more-filters">
-            <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg>
-            <span>進階篩選</span>
-            <span id="active-filter-count" class="filter-count-pill number" hidden>0</span>
-          </button>
-          <button id="reset-filters" class="ghost-link" type="button" hidden>重設</button>
+        <div class="scope-meta-right">
+          <span id="month-scope" class="scope-badge"></span>
+          <button id="reset-period" class="ghost-link" type="button" hidden>看今年全部</button>
         </div>
       </div>
 
@@ -102,47 +103,10 @@
         </div>
         <div id="month-buttons" class="month-buttons" role="group" aria-label="依月份篩選，可多選"></div>
       </div>
-
-      <div id="more-filters" class="more-filters" hidden>
-        <label>購物平台
-          <select id="filter-platform">
-            <option value="">全部平台</option>
-            <option value="shopee">蝦皮購物</option>
-            <option value="pchome">PChome 24h</option>
-            <option value="momo">momo 購物（待接入）</option>
-            <option value="momoshopplus">momo 店+（待接入）</option>
-          </select>
-        </label>
-        <label>訂單狀態
-          <select id="filter-status">
-            <option value="">全部狀態</option>
-            <option value="effective">有效訂單</option>
-            <option>待付款</option>
-            <option>待出貨</option>
-            <option>待收貨</option>
-            <option>已送達</option>
-            <option>訂單已完成</option>
-            <option>訂單不成立</option>
-            <option>退貨／退款</option>
-            <option value="unknown">狀態未取得</option>
-          </select>
-        </label>
-        <label>採集狀態
-          <select id="filter-capture-stage">
-            <option value="">全部採集狀態</option>
-            <option value="detail">明細已取得</option>
-            <option value="list">清單已取得（待補明細）</option>
-            <option value="retry">明細待重試</option>
-            <option value="index">僅舊版索引</option>
-          </select>
-        </label>
-        <label>自訂日期起 <input id="date-from" type="date"></label>
-        <label>自訂日期迄 <input id="date-to" type="date"></label>
-      </div>
     </section>
 
-    <!-- VIEW 1: OVERVIEW -->
-    <section id="overview" aria-label="總覽統計">
+    <!-- VIEW 1: 消費分析 (Analytics & Insights ONLY) -->
+    <section id="overview" aria-label="消費分析">
       <div class="bento">
         <article class="card kpi-card hero">
           <div class="kpi-head">
@@ -160,14 +124,24 @@
         <article class="card kpi-card">
           <div class="kpi-head"><span class="kpi-title">平均每筆消費</span></div>
           <strong id="average-order" class="kpi-figure number">—</strong>
-          <p id="refund-summary-note" class="metric-note muted">依已取得實付的訂單計算</p>
+          <p id="refund-summary-note" class="metric-note muted">依已取得實付金額計算</p>
         </article>
         <article class="card kpi-card">
           <div class="kpi-head"><span class="kpi-title">商品總件數</span></div>
           <strong id="item-count" class="kpi-figure number">—</strong>
-          <p id="item-avg-note" class="metric-note muted">涵蓋各平台完整明細商品</p>
+          <p id="item-avg-note" class="metric-note muted">涵蓋各平台完整明細</p>
         </article>
       </div>
+
+      <!-- Platform Share Comparison (unique to Analytics) -->
+      <article id="platform-share-card" class="card analysis-card platform-share-card" hidden>
+        <div class="share-head">
+          <h2>跨平台消費占比</h2>
+          <span class="muted metric-note">點擊平台可聚焦檢視</span>
+        </div>
+        <div id="platform-share-bar" class="stacked-bar" aria-hidden="true"></div>
+        <div id="platform-share-legend" class="share-legend"></div>
+      </article>
 
       <article class="card analysis-card trend-card">
         <div class="trend-heading">
@@ -231,37 +205,243 @@
       </div>
     </section>
 
-    <!-- VIEW 2: ORDERS LIST -->
-    <section id="orders" class="orders-section" aria-label="訂單明細" hidden>
-      <div class="card orders-summary-bar">
-        <div class="orders-summary-meta">
-          <p id="summary" class="summary-main" role="status">正在載入紀錄…</p>
-          <p id="queue-status" class="muted summary-sub" role="status"></p>
+    <!-- VIEW 2: 訂單對帳 (ERP Ledger & Reconciliation Workspace) -->
+    <section id="orders" class="erp-workspace" aria-label="訂單對帳" hidden>
+      <!-- ERP Query Ribbon -->
+      <div class="erp-panel erp-toolbar">
+        <div class="erp-tabs-row">
+          <div class="erp-status-tabs" role="tablist" aria-label="對帳視圖">
+            <button type="button" role="tab" class="erp-tab" data-quick-filter="all" aria-selected="true">
+              <span>全部訂單</span>
+              <span id="all-chip-count" class="erp-tab-badge number">0</span>
+            </button>
+            <button type="button" role="tab" class="erp-tab" data-quick-filter="effective" aria-selected="false">
+              <span>有效訂單</span>
+            </button>
+            <button id="refund-filter" type="button" role="tab" class="erp-tab" data-quick-filter="refund" aria-selected="false">
+              <span>退貨／退款</span>
+              <span id="refund-chip-count" class="erp-tab-badge number" hidden>0</span>
+            </button>
+            <button type="button" role="tab" class="erp-tab" data-quick-filter="incomplete" aria-selected="false">
+              <span>待補明細</span>
+              <span id="incomplete-chip-count" class="erp-tab-badge warn number" hidden>0</span>
+            </button>
+          </div>
+          <div class="erp-period-presets" role="group" aria-label="快速日期範圍">
+            <button type="button" class="erp-preset" data-erp-period="this-month">本月</button>
+            <button type="button" class="erp-preset" data-erp-period="last-month">上月</button>
+            <button type="button" class="erp-preset" data-erp-period="last-90">近 3 個月</button>
+            <button type="button" class="erp-preset" data-erp-period="this-year">今年</button>
+            <button type="button" class="erp-preset" data-erp-period="all">全部期間</button>
+          </div>
         </div>
-        <div class="filtered-total-box">
-          <span class="muted">符合條件淨支出</span>
-          <strong id="filtered-total" class="number">—</strong>
+
+        <div class="erp-query-grid">
+          <div class="erp-field erp-field-search">
+            <label for="query">關鍵字查詢</label>
+            <div class="erp-input-wrap">
+              <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.7"/><path d="m13.5 13.5-2.8-2.8"/></svg>
+              <input id="query" type="search" placeholder="訂單編號、商品名稱、賣場、發票號碼、付款方式…">
+            </div>
+          </div>
+
+          <div class="erp-field">
+            <label for="erp-platform">購物平台</label>
+            <select id="erp-platform">
+              <option value="">全部平台</option>
+              <option value="shopee">蝦皮購物</option>
+              <option value="pchome">PChome 24h</option>
+              <option value="momo">momo 購物</option>
+              <option value="momoshopplus">momo 店+</option>
+            </select>
+          </div>
+
+          <div class="erp-field">
+            <label for="filter-status">訂單狀態</label>
+            <select id="filter-status">
+              <option value="">全部狀態</option>
+              <option value="effective">有效訂單</option>
+              <option>待付款</option>
+              <option>待出貨</option>
+              <option>待收貨</option>
+              <option>已送達</option>
+              <option>訂單已完成</option>
+              <option>訂單不成立</option>
+              <option>退貨／退款</option>
+              <option value="unknown">狀態未取得</option>
+            </select>
+          </div>
+
+          <div class="erp-field">
+            <label for="filter-capture-stage">資料完整度</label>
+            <select id="filter-capture-stage">
+              <option value="">全部</option>
+              <option value="detail">明細完整</option>
+              <option value="incomplete">待補／不完整</option>
+              <option value="list">僅清單預覽</option>
+              <option value="retry">明細待重試</option>
+              <option value="index">僅舊版索引</option>
+            </select>
+          </div>
+
+          <div class="erp-field erp-field-dates">
+            <label for="erp-date-from">下單日期區間</label>
+            <div class="erp-date-range">
+              <input id="erp-date-from" type="date" aria-label="下單日期起">
+              <span class="muted">～</span>
+              <input id="erp-date-to" type="date" aria-label="下單日期迄">
+            </div>
+          </div>
+
+          <div class="erp-field erp-field-actions">
+            <button id="reset-filters" class="erp-btn" type="button" hidden>重設條件</button>
+          </div>
         </div>
       </div>
 
-      <div id="records" class="order-list"></div>
-
-      <div id="orders-empty" class="card empty-state" hidden>
-        <div class="empty-icon" aria-hidden="true">🧾</div>
-        <h2>找不到符合條件的訂單</h2>
-        <p class="muted">可以嘗試放寬日期區間、清除搜尋關鍵字，或透過瀏覽器外掛重新採集最新訂單。</p>
-        <button id="empty-reset" type="button">重設所有篩選</button>
+      <!-- Hidden compatibility inputs for BI custom date / platform syncing -->
+      <div hidden>
+        <select id="filter-platform">
+          <option value="">全部平台</option>
+          <option value="shopee">蝦皮購物</option>
+          <option value="pchome">PChome 24h</option>
+          <option value="momo">momo 購物</option>
+          <option value="momoshopplus">momo 店+</option>
+        </select>
+        <input id="date-from" type="date">
+        <input id="date-to" type="date">
       </div>
 
-      <div id="pager" class="pager">
-        <button id="previous" type="button">← 上一頁</button>
-        <span id="page" class="number muted"></span>
-        <button id="next" type="button">下一頁 →</button>
+      <!-- ERP Accounting Ledger Summary Strip -->
+      <div class="erp-panel erp-ledger-strip" aria-label="對帳金額彙總">
+        <div class="ledger-cell">
+          <span class="ledger-label">查詢筆數</span>
+          <strong id="erp-stat-count" class="ledger-num number">0 筆</strong>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-label">原始實付合計</span>
+          <strong id="erp-stat-gross" class="ledger-num number">—</strong>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-label">已確認退款</span>
+          <strong id="erp-stat-refund" class="ledger-num refund number">—</strong>
+        </div>
+        <div class="ledger-cell ledger-cell-net">
+          <span class="ledger-label">對帳淨支出</span>
+          <strong id="filtered-total" class="ledger-num net number">—</strong>
+        </div>
+        <div class="ledger-meta">
+          <span id="summary" class="muted" role="status">正在載入紀錄…</span>
+          <span id="queue-status" class="muted" role="status"></span>
+        </div>
+      </div>
+
+      <!-- Batch Action Bar (appears when rows are checked) -->
+      <div id="erp-selection-bar" class="erp-panel erp-selection-bar" hidden>
+        <span id="erp-selection-text" class="number">已勾選 0 筆訂單</span>
+        <div class="erp-selection-actions">
+          <button id="erp-export-selected" class="primary erp-btn-sm" type="button">匯出已勾選 CSV</button>
+          <button id="erp-clear-selection" class="erp-btn erp-btn-sm" type="button">取消勾選</button>
+        </div>
+      </div>
+
+      <!-- ERP Dense Data Grid -->
+      <div class="erp-panel erp-table-panel">
+        <div class="erp-table-wrap">
+          <table class="erp-table" aria-label="訂單對帳明細表">
+            <thead>
+              <tr>
+                <th class="col-check"><input id="erp-select-all" type="checkbox" aria-label="全選本頁訂單"></th>
+                <th class="col-expand" aria-label="展開商品"></th>
+                <th class="col-date">
+                  <button type="button" class="sort-btn" data-sort="orderedAt">下單日期 <span class="sort-ind" aria-hidden="true">↓</span></button>
+                </th>
+                <th class="col-order">平台 / 訂單編號</th>
+                <th class="col-desc">賣場與商品摘要</th>
+                <th class="col-pay">付款 / 發票</th>
+                <th class="col-status">狀態</th>
+                <th class="col-num">
+                  <button type="button" class="sort-btn" data-sort="gross">原始實付 <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th class="col-num">
+                  <button type="button" class="sort-btn" data-sort="refund">退款 <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th class="col-num">
+                  <button type="button" class="sort-btn" data-sort="net">淨支出 <span class="sort-ind" aria-hidden="true"></span></button>
+                </th>
+                <th class="col-ops">操作</th>
+              </tr>
+            </thead>
+            <tbody id="records"></tbody>
+            <tfoot id="erp-tfoot" hidden>
+              <tr>
+                <td colspan="7" class="tfoot-label">本頁合計（<span id="tfoot-page-count" class="number">0</span> 筆完整明細）</td>
+                <td id="tfoot-gross" class="col-num number">—</td>
+                <td id="tfoot-refund" class="col-num refund number">—</td>
+                <td id="tfoot-net" class="col-num net number">—</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div id="orders-empty" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">📋</div>
+          <h2>查無符合條件的對帳紀錄</h2>
+          <p class="muted">請調整查詢條件或切換為「全部期間」，或透過擴充功能重新採集最新訂單。</p>
+          <button id="empty-reset" type="button">重設所有查詢條件</button>
+        </div>
+
+        <!-- ERP Table Footer Pagination -->
+        <div id="pager" class="erp-pager">
+          <div class="erp-pager-left muted number">
+            <span id="erp-range-info">顯示 0–0 筆，共 0 筆</span>
+            <label class="erp-pagesize-label">每頁
+              <select id="erp-page-size" aria-label="每頁顯示筆數">
+                <option value="25">25 筆</option>
+                <option value="50" selected>50 筆</option>
+                <option value="100">100 筆</option>
+                <option value="200">200 筆</option>
+              </select>
+            </label>
+          </div>
+          <div class="erp-pager-right">
+            <button id="first-page" class="erp-btn erp-btn-sm" type="button" title="第一頁">«</button>
+            <button id="previous" class="erp-btn erp-btn-sm" type="button">上一頁</button>
+            <span id="page" class="number muted"></span>
+            <button id="next" class="erp-btn erp-btn-sm" type="button">下一頁</button>
+            <button id="last-page" class="erp-btn erp-btn-sm" type="button" title="最末頁">»</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- VIEW 3: BACKUP & RESTORE -->
-    <section id="backup" class="backup-section" aria-label="備份與還原" hidden>
+    <!-- VIEW 3: 匯出與備份 (Spreadsheet Export vs JSON Backup vs Local Storage) -->
+    <section id="backup" class="backup-section" aria-label="匯出與備份" hidden>
+      <!-- Primary Block: Spreadsheet Export (CSV) -->
+      <article class="card export-hero-card">
+        <div class="export-hero-copy">
+          <div class="purpose-row">
+            <span class="badge success">給 Excel / Google 試算表記帳</span>
+            <span id="export-ready-count" class="muted metric-note number"></span>
+          </div>
+          <h2>下載全部訂單對帳報表（CSV）</h2>
+          <p class="muted">依商品細項展開每一筆訂單，包含平台、日期、付款方式、發票號碼、退款金額與可加總淨支出欄位，已內建 UTF-8 BOM 避免 Excel 亂碼。</p>
+        </div>
+        <div class="export-hero-actions">
+          <button id="download-all" class="primary" type="button" disabled>
+            <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 12.5h10"/></svg>
+            <span>下載全部對帳 CSV</span>
+          </button>
+          <a class="button" href="#view-orders">只匯出特定月份／平台 →</a>
+        </div>
+      </article>
+
+      <div class="section-divider-label">
+        <span>跨裝置備份與還原（JSON）</span>
+        <span class="muted">換電腦、重裝瀏覽器或想定期封存原始資料庫時使用</span>
+      </div>
+
       <div class="backup-grid">
         <article class="card backup-card">
           <div class="backup-card-head">
@@ -269,12 +449,13 @@
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v11.5l-2.2-1.4-2.1 1.4-2.2-1.4-2.2 1.4-2.1-1.4-2.2 1.4V5A1.5 1.5 0 0 1 5 3.5Z"/><path d="M7.5 7.5h5M7.5 10.5h3.5"/></svg>
             </span>
             <div>
+              <span class="badge">完整資料庫</span>
               <h2>訂單資料備份</h2>
-              <p class="muted">完整保存所有已取得明細的跨平台訂單。還原時會依訂單 ID 自動合併並保留較新紀錄。</p>
+              <p class="muted">匯出所有已取得明細的跨平台訂單。還原時會依訂單 ID 智慧合併，保留較新的紀錄，不會直接覆蓋遺失。</p>
             </div>
           </div>
           <div class="backup-btn-row">
-            <button id="export-orders" class="primary" type="button">匯出訂單備份 JSON</button>
+            <button id="export-orders" type="button">匯出訂單備份 JSON</button>
             <button id="import-orders" type="button">匯入並合併備份</button>
             <input id="orders-file" type="file" accept=".json,application/json" hidden>
           </div>
@@ -286,8 +467,9 @@
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h14M3 14h14"/><circle cx="7" cy="6" r="2" fill="var(--surface)"/><circle cx="13" cy="14" r="2" fill="var(--surface)"/></svg>
             </span>
             <div>
+              <span class="badge">外掛設定</span>
               <h2>偏好設定備份</h2>
-              <p class="muted">備份外觀主題與蝦皮單次掃描筆數上限，方便在另一台電腦快速還原設定。</p>
+              <p class="muted">備份深淺色外觀主題與蝦皮單次掃描筆數上限，還原時立即套用檔案內設定。</p>
             </div>
           </div>
           <div class="backup-btn-row">
@@ -300,12 +482,17 @@
 
       <p id="backup-status" class="toast-banner" role="status" hidden></p>
 
+      <div class="section-divider-label">
+        <span>系統與本機環境</span>
+        <span class="muted">隱私儲存用量與電商平台串接進度</span>
+      </div>
+
       <div class="backup-meta-grid">
         <article class="card storage-card">
           <div class="storage-head">
             <div>
               <h2>本機儲存空間狀態</h2>
-              <p class="muted">所有訂單紀錄與索引僅存在您的瀏覽器本機，不會上傳至任何伺服器。</p>
+              <p class="muted">所有訂單紀錄與索引僅存在您的瀏覽器本機，不會上傳至任何外部伺服器。</p>
             </div>
             <strong id="storage-size" class="number storage-value">—</strong>
           </div>

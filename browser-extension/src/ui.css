@@ -28,6 +28,7 @@
 :root.extension-ui[data-expense-theme="light"] { color-scheme: light; }
 :root.extension-ui[data-expense-theme="dark"] { color-scheme: dark; }
 .extension-ui * { box-sizing: border-box; }
+.extension-ui [hidden] { display: none !important; }
 .extension-ui body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
 .extension-ui :is(h1, h2, h3, p) { margin: 0; }
 .extension-ui :is(button, input, select, a.button) { font: inherit; }
