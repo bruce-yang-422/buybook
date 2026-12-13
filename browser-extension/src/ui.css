@@ -1,59 +1,81 @@
 :root.extension-ui {
   color-scheme: light dark;
-  --bg: light-dark(#f2f4fa, #1a1a1f);
-  --surface: light-dark(#fff, #25252d);
-  --subtle: light-dark(#f6f7fa, #2b2b33);
-  --text: light-dark(#202026, #f8f7fa);
-  --muted: light-dark(#4b4c58, #d6d3df);
-  --line: light-dark(#d9dce5, #474751);
-  --control-line: light-dark(#777985, #858494);
-  --accent: light-dark(#9c3015, #ffad88);
-  --accent-soft: light-dark(#ffe3d1, #492b23);
-  --brand: #ff7a45;
-  --brand-strong: #ff6535;
-  --brand-ink: #26130d;
+  --bg: light-dark(#f6f7fb, #141418);
+  --surface: light-dark(#ffffff, #1e1e24);
+  --subtle: light-dark(#f1f3f8, #272730);
+  --text: light-dark(#1a1b23, #f5f5f8);
+  --muted: light-dark(#5c5f70, #a7a9ba);
+  --line: light-dark(#e3e6ef, #32333f);
+  --control-line: light-dark(#cfd3e0, #454656);
+  --accent: light-dark(#c83819, #ff8f6b);
+  --accent-soft: light-dark(#fff0ea, #3b231d);
+  --brand: light-dark(#e04322, #e8502e);
+  --brand-strong: light-dark(#c73517, #f25f3d);
+  --brand-ink: #ffffff;
   --focus: light-dark(#4b32b8, #bcabff);
   --badge-text: light-dark(#4329a5, #d7ceff);
-  --badge-bg: light-dark(#eee9ff, #392c62);
-  --success-text: light-dark(#155c3d, #a4ebc9);
-  --success-bg: light-dark(#dcf4e7, #1e4135);
-  --pending-text: light-dark(#783817, #ffcca7);
-  --pending-bg: light-dark(#ffebd8, #51352a);
-  --shadow: 0 5px 18px light-dark(#2020260d, #0004);
-  font: 14px/1.55 system-ui, "Microsoft JhengHei", sans-serif;
+  --badge-bg: light-dark(#eeeaff, #322756);
+  --success-text: light-dark(#126641, #7be0b2);
+  --success-bg: light-dark(#e5f7ee, #17372a);
+  --pending-text: light-dark(#9a4712, #ffbe8a);
+  --pending-bg: light-dark(#fff2e5, #3d281b);
+  --danger-text: light-dark(#b42318, #fda29b);
+  --danger-bg: light-dark(#fef3f2, #3d1d1c);
+  --danger-line: light-dark(#fecdca, #692e2c);
+  --shadow: 0 2px 10px light-dark(#1a1b230a, #00000040);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
 }
 :root.extension-ui[data-expense-theme="light"] { color-scheme: light; }
 :root.extension-ui[data-expense-theme="dark"] { color-scheme: dark; }
 .extension-ui * { box-sizing: border-box; }
-.extension-ui body { margin: 0; background: var(--bg); color: var(--text); }
-.extension-ui :is(h1, h2, p) { margin: 0; }
-.extension-ui :is(button, input, a.button) { font: inherit; }
+.extension-ui body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+.extension-ui :is(h1, h2, h3, p) { margin: 0; }
+.extension-ui :is(button, input, select, a.button) { font: inherit; }
 .extension-ui :is(button, a.button) {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 9px 13px; border: 1px solid var(--control-line); border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 13px; border: 1px solid var(--control-line); border-radius: 10px;
   background: var(--surface); color: var(--text); text-decoration: none; cursor: pointer;
-  transition: background 150ms, transform 150ms;
+  font-weight: 500;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
 }
-.extension-ui :is(button:not(:disabled), a.button):hover { background: var(--subtle); }
-.extension-ui :is(button:not(:disabled), a.button):active { transform: scale(.97); }
-.extension-ui button:disabled { color: var(--muted); background: var(--subtle); border-color: var(--line); cursor: default; }
-.extension-ui button.primary { color: var(--brand-ink); background: var(--brand); border-color: var(--accent); font-weight: 700; }
-.extension-ui button.primary:hover:not(:disabled) { text-decoration: underline; background: var(--brand-strong); }
-.extension-ui button.primary:disabled { color: var(--muted); background: var(--subtle); border-color: var(--line); }
+.extension-ui :is(button:not(:disabled), a.button):hover { background: var(--subtle); border-color: var(--muted); }
+.extension-ui :is(button:not(:disabled), a.button):active { transform: scale(.98); }
+.extension-ui button:disabled { color: var(--muted); background: var(--subtle); border-color: var(--line); opacity: .72; cursor: not-allowed; }
+.extension-ui button.primary, .extension-ui a.button.primary {
+  color: var(--brand-ink); background: var(--brand); border-color: transparent; font-weight: 600;
+  box-shadow: 0 1px 2px light-dark(#c7351738, #00000040);
+}
+.extension-ui :is(button.primary:not(:disabled), a.button.primary):hover {
+  background: var(--brand-strong); border-color: transparent; color: var(--brand-ink);
+  box-shadow: 0 3px 10px light-dark(#c7351745, #00000059);
+}
+.extension-ui button.primary:disabled { color: var(--muted); background: var(--subtle); border-color: var(--line); box-shadow: none; }
+.extension-ui button.danger {
+  color: var(--danger-text); background: var(--danger-bg); border-color: var(--danger-line); font-weight: 600;
+}
+.extension-ui button.danger:hover:not(:disabled) {
+  background: light-dark(#fee4e2, #4f2523); border-color: var(--danger-text);
+}
 .extension-ui input::placeholder { color: var(--muted); opacity: 1; }
-.extension-ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.extension-ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .extension-ui .card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .extension-ui .card.featured { background: linear-gradient(135deg, var(--surface), var(--accent-soft)); }
 .extension-ui .muted { color: var(--muted); }
 .extension-ui .number { font-variant-numeric: tabular-nums; }
 .extension-ui .brand-title { display: flex; align-items: center; gap: 8px; }
 .extension-ui .brand-title img { flex: none; display: block; }
-.extension-ui .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; color: var(--badge-text); background: var(--badge-bg); font-size: 12px; }
+.extension-ui .badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px; color: var(--badge-text); background: var(--badge-bg);
+  font-size: 12px; font-weight: 600; line-height: 1.35;
+}
 .extension-ui .badge.success { color: var(--success-text); background: var(--success-bg); }
 .extension-ui .badge.pending { color: var(--pending-text); background: var(--pending-bg); }
-.extension-ui .theme-control { display: inline-flex; align-items: center; gap: 3px; padding: 3px; background: var(--subtle); border: 1px solid var(--line); border-radius: 10px; }
-.extension-ui .theme-control button { min-width: 30px; min-height: 30px; padding: 4px; color: var(--muted); border: 1px solid transparent; background: transparent; border-radius: 7px; }
-.extension-ui .theme-control button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.extension-ui .badge.danger { color: var(--danger-text); background: var(--danger-bg); }
+.extension-ui .theme-control { display: inline-flex; align-items: center; gap: 2px; padding: 3px; background: var(--subtle); border: 1px solid var(--line); border-radius: 10px; }
+.extension-ui .theme-control button { min-width: 28px; min-height: 28px; padding: 4px; color: var(--muted); border: 1px solid transparent; background: transparent; border-radius: 7px; }
+.extension-ui .theme-control button:hover { color: var(--text); background: transparent; border-color: transparent; }
+.extension-ui .theme-control button[aria-pressed="true"] { color: var(--accent); background: var(--surface); border-color: var(--line); box-shadow: 0 1px 2px light-dark(#00000014, #00000040); }
 @media (prefers-reduced-motion: reduce) {
-  .extension-ui * { transition: none !important; }
+  .extension-ui * { transition: none !important; animation: none !important; }
 }

@@ -2,89 +2,193 @@
 <html lang="zh-Hant" class="extension-ui">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蝦皮消費紀錄採集</title>
+<title>電商消費帳本</title>
 <link rel="stylesheet" href="../ui.css">
 <link rel="stylesheet" href="popup.css">
-<header>
-  <h1 class="brand-title"><img src="../../assets/icons/icon-32.png" width="32" height="32" alt="">電商消費帳本</h1>
-  <a class="button header-admin" href="../records/records.html" target="_blank">後台</a>
+
+<header class="topbar">
+  <h1 class="brand-title">
+    <img src="../../assets/icons/icon-32.png" width="26" height="26" alt="">
+    <span>電商消費帳本</span>
+  </h1>
+  <a id="open-dashboard" class="button header-admin" href="../records/records.html" target="_blank">
+    <span>管理後台</span>
+    <span id="ledger-total-pill" class="count-pill number" hidden>0</span>
+    <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7M13 3 6.5 9.5"/></svg>
+  </a>
 </header>
-<div class="header-status" aria-label="目前平台與採集狀態">
-  <span id="platform-badge" class="badge">辨識平台中</span>
-  <span id="run-badge" class="badge">待命</span>
-</div>
-<section class="card capture-card" aria-labelledby="capture-title">
-  <h2 id="capture-title">採集進度</h2>
-  <div class="capture-body">
-    <div id="capture-dial" class="capture-dial" aria-hidden="true" hidden><span id="capture-percent">—</span></div>
-    <div class="metrics">
-      <p>已處理 <strong class="number" id="order-count">0</strong> 筆訂單</p>
-      <p id="duplicate-count" class="muted">跳過 0 筆重複訂單</p>
+
+<section class="card hero-card" aria-label="目前頁面與採集狀態">
+  <div class="hero-top">
+    <span id="platform-badge" class="platform-pill" data-platform="other">
+      <img id="platform-icon" src="" width="15" height="15" alt="" hidden>
+      <span id="platform-name">辨識平台中</span>
+    </span>
+    <span id="run-badge" class="status-pill" data-state="idle">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="run-badge-text">待命</span>
+    </span>
+  </div>
+
+  <div id="hero-kpi" class="kpi-grid" hidden>
+    <div class="kpi-item">
+      <span class="kpi-label">已保存</span>
+      <strong id="kpi-saved" class="kpi-value number">0</strong>
+    </div>
+    <div class="kpi-item" id="kpi-complete-box">
+      <span class="kpi-label">完整明細</span>
+      <strong id="kpi-complete" class="kpi-value number">0</strong>
+    </div>
+    <div class="kpi-item" id="kpi-pending-box">
+      <span class="kpi-label">待補項目</span>
+      <strong id="kpi-pending" class="kpi-value number">0</strong>
     </div>
   </div>
-  <div class="feedback">
-    <p id="status" class="muted" role="status">正在檢查目前頁面…</p>
-    <p id="auto-status" role="status"></p>
-    <progress id="run-progress" aria-label="採集進度" hidden></progress>
-  </div>
-</section>
-<section id="platform-guide" class="card platform-guide" hidden>
-  <p id="platform-guide-text"></p>
-</section>
-<ol id="capture-flow" class="flow-steps" aria-label="採集流程">
-  <li>
-    <div><strong id="find-step-title">找訂單</strong><p class="muted" id="scan-state">正在讀取清單紀錄…</p></div>
-    <div class="step-actions">
-      <button id="scan-list" class="primary" type="button" hidden>掃描購買清單</button>
-      <button id="platform-capture" class="primary" type="button" hidden>採集全部訂單頁面</button>
+
+  <div id="hero-running" class="running-panel" hidden>
+    <div class="running-head">
+      <div id="capture-dial" class="capture-dial" aria-hidden="true" hidden>
+        <span id="capture-percent">—</span>
+      </div>
+      <div id="capture-spinner" class="capture-spinner" aria-hidden="true" hidden></div>
+      <div class="running-copy">
+        <p id="running-title" class="running-title">正在採集訂單…</p>
+        <p id="running-sub" class="running-sub muted number"></p>
+      </div>
     </div>
-  </li>
-  <li>
-    <div><strong id="detail-step-title">補明細</strong><p class="muted" id="fill-state">正在讀取待補佇列…</p></div>
-    <div class="step-actions">
-      <button id="platform-details" class="primary" type="button" hidden>補齊訂單細項</button>
-      <button id="refresh-recent" class="primary" type="button" hidden>更新近期訂單</button>
-      <button id="sync-refunds" type="button" hidden>同步退貨退款</button>
-      <button id="fill-details" class="primary" type="button" hidden>補齊明細</button>
-    </div>
-  </li>
-  <li>
-    <div><strong>下載 CSV</strong><p class="muted">在管理後台下載全部歷史紀錄。</p></div>
-    <span class="badge success">後台處理</span>
-  </li>
-</ol>
-<button id="stop-capture" type="button" hidden>停止採集</button>
-<section class="capture-activity" aria-labelledby="activity-title">
-  <div class="activity-header">
-    <h2 id="activity-title">採集動態</h2>
+    <progress id="run-progress" aria-label="採集進度"></progress>
+    <button id="stop-capture" class="danger stop-btn" type="button">
+      <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.8"/></svg>
+      <span>停止採集</span>
+    </button>
   </div>
-  <ul id="activity-list"><li class="muted">開始採集後會顯示進度。</li></ul>
+
+  <p id="status" class="hero-note muted" role="status">正在檢查目前頁面…</p>
+  <p id="auto-status" class="hero-alert" role="status" hidden></p>
+
+  <div id="page-guide-actions" class="guide-actions" hidden>
+    <button id="go-shopee" type="button" hidden>
+      <img src="../../assets/brand/platform-shopee.svg" width="16" height="16" alt="">
+      <span>蝦皮購買清單</span>
+    </button>
+    <button id="go-pchome" type="button" hidden>
+      <img src="../../assets/brand/platform-pchome.svg" width="16" height="16" alt="">
+      <span>PChome 訂單</span>
+    </button>
+    <button id="reload-tab" class="primary" type="button" hidden>
+      <span>重新整理頁面</span>
+    </button>
+  </div>
 </section>
-<details class="advanced" id="advanced-tools">
-  <summary>進階設定</summary>
-  <div class="scan-setting">
-    <label><input id="scan-limit-enabled" type="checkbox" checked> 限制單次掃描筆數</label>
-    <label id="scan-limit-choice">每輪上限
-      <select id="scan-limit">
-        <option value="25">25 筆</option>
-        <option value="50" selected>50 筆</option>
-        <option value="100">100 筆</option>
-        <option value="150">150 筆</option>
-      </select>
-    </label>
-    <p class="muted">以查看筆數計算，包含已知訂單。預設 50 筆，設定於下次掃描生效。</p>
+
+<section id="capture-flow" class="card flow-card" aria-label="採集流程" hidden>
+  <ol class="flow-steps">
+    <li class="flow-step" id="step-find" data-status="todo">
+      <span class="step-marker" aria-hidden="true">1</span>
+      <div class="step-copy">
+        <strong id="find-step-title">找訂單</strong>
+        <p class="muted" id="scan-state">讀取清單紀錄中…</p>
+      </div>
+      <div class="step-actions">
+        <button id="scan-list" type="button" hidden>掃描清單</button>
+        <button id="platform-capture" type="button" hidden>掃描全部訂單</button>
+      </div>
+    </li>
+
+    <li class="flow-step" id="step-detail" data-status="todo">
+      <span class="step-marker" aria-hidden="true">2</span>
+      <div class="step-copy">
+        <strong id="detail-step-title">補明細</strong>
+        <p class="muted" id="fill-state">讀取待補佇列中…</p>
+      </div>
+      <div class="step-actions">
+        <button id="platform-details" type="button" hidden>補齊細項</button>
+        <button id="fill-details" type="button" hidden>補齊明細</button>
+        <span id="detail-done-chip" class="status-chip success" hidden>
+          <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>
+          已齊全
+        </span>
+        <span id="detail-wait-chip" class="status-chip muted" hidden>待掃描</span>
+      </div>
+    </li>
+
+    <li class="flow-step" id="step-export" data-status="todo">
+      <span class="step-marker" aria-hidden="true">3</span>
+      <div class="step-copy">
+        <strong>匯出對帳 CSV</strong>
+        <p class="muted" id="export-state">一鍵下載或於管理後台篩選分析</p>
+      </div>
+      <div class="step-actions">
+        <button id="download-csv" type="button" disabled>
+          <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 12.5h10"/></svg>
+          <span>下載 CSV</span>
+        </button>
+      </div>
+    </li>
+  </ol>
+
+  <div id="shopee-quick-sync" class="quick-sync" hidden>
+    <button id="refresh-recent" class="ghost-btn" type="button" hidden>更新近期訂單</button>
+    <button id="sync-refunds" class="ghost-btn" type="button" hidden>同步退貨退款</button>
   </div>
-  <div class="actions">
-    <button id="scan-full" disabled>從頭重掃清單</button>
-    <button id="clear-capture" disabled>清除本次暫存</button>
-    <button id="refill-details" disabled>重撈全部已採集訂單</button>
-    <button id="export-raw" disabled>匯出原始攔截 JSON（測試）</button>
-  </div>
-  <p id="raw-export-status" class="muted" role="status">原始回應未經篩選，可能包含個人資料；只供本機除錯使用。</p>
+</section>
+
+<details id="activity-drawer" class="card drawer" hidden>
+  <summary class="drawer-summary">
+    <span class="drawer-title">
+      <svg class="icon-xs muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>
+      <span>採集動態</span>
+    </span>
+    <span id="activity-preview" class="drawer-preview muted"></span>
+    <span id="activity-count" class="mini-pill number" hidden>0</span>
+    <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg>
+  </summary>
+  <ul id="activity-list" class="activity-list"></ul>
 </details>
-<footer class="appearance"><span class="muted">v0.1.8 · 外觀</span><div class="theme-control" data-expense-theme-control role="group" aria-label="選擇外觀主題"></div></footer>
+
+<details class="card drawer" id="advanced-tools">
+  <summary class="drawer-summary">
+    <span class="drawer-title">
+      <svg class="icon-xs muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="5.5" cy="5" r="1.5" fill="var(--surface)"/><circle cx="10.5" cy="11" r="1.5" fill="var(--surface)"/></svg>
+      <span id="advanced-title">進階設定</span>
+    </span>
+    <span id="advanced-hint" class="drawer-preview muted"></span>
+    <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg>
+  </summary>
+  <div class="drawer-body">
+    <div id="shopee-scan-setting" class="scan-setting" hidden>
+      <div class="setting-row">
+        <label class="checkbox-label"><input id="scan-limit-enabled" type="checkbox" checked> 限制單次掃描筆數</label>
+        <label id="scan-limit-choice" class="select-label">
+          <select id="scan-limit" aria-label="每輪掃描上限">
+            <option value="25">25 筆</option>
+            <option value="50" selected>50 筆</option>
+            <option value="100">100 筆</option>
+            <option value="150">150 筆</option>
+          </select>
+        </label>
+      </div>
+      <p class="setting-help muted">以查看筆數計算（含已知訂單），預設 50 筆，於下次掃描生效。</p>
+    </div>
+
+    <div class="advanced-actions">
+      <button id="scan-full" type="button" hidden disabled>從頭重掃清單</button>
+      <button id="refill-details" type="button" hidden disabled>重撈全部明細</button>
+      <button id="clear-capture" type="button" disabled>清除本次暫存</button>
+      <button id="export-raw" type="button" disabled>匯出原始 JSON</button>
+    </div>
+    <p id="raw-export-status" class="setting-help muted" role="status">原始 JSON 未經篩選，可能含個人資料，僅供本機除錯。</p>
+  </div>
+</details>
+
+<footer class="appearance">
+  <span class="footer-meta muted">v0.1.8 · 資料僅存本機</span>
+  <div class="theme-control" data-expense-theme-control role="group" aria-label="選擇外觀主題"></div>
+</footer>
+
 <script src="../theme.js" defer></script>
 <script src="../buyer-labels.js" defer></script>
 <script src="../history.js" defer></script>
+<script src="purchases.js" defer></script>
 <script src="popup.js" defer></script>
 </html>

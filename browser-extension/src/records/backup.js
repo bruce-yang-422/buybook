@@ -80,11 +80,14 @@ function restoreOrderBackup(source) {
   async function run(action) {
     buttons.forEach(button => { button.disabled = true; });
     status.hidden = false;
+    status.removeAttribute('data-tone');
     status.textContent = '處理中…';
     try {
       status.textContent = await action();
+      status.dataset.tone = 'success';
     } catch (error) {
       status.textContent = error?.message || '處理失敗，請再試一次。';
+      status.dataset.tone = 'danger';
     } finally {
       buttons.forEach(button => { button.disabled = false; });
     }
