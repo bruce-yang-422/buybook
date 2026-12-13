@@ -313,7 +313,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap site-header__inner">
+  <div class="wrap site-header__inner site-header__inner--home">
     <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">E-commerce Expense Ledger</span></a>
     <nav class="site-nav" aria-label="Main">
       <a class="site-nav__link" href="#platforms">Platforms</a>
@@ -321,6 +321,8 @@
       <a class="site-nav__link" href="#how">How it works</a>
       <a class="site-nav__link" href="#privacy">Privacy</a>
       <a class="site-nav__link" href="#faq">FAQ</a>
+    </nav>
+    <div class="site-header__actions">
       <details class="lang-menu">
         <summary class="lang-menu__toggle" aria-label="Choose language"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="lang-menu__current">English</span></summary>
         <ul class="lang-menu__list">
@@ -336,7 +338,7 @@
         </ul>
       </details>
       <a class="btn btn--primary site-nav__cta" href="#install">Get it free</a>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -737,24 +739,29 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--home">
   <div class="wrap">
     <div class="site-footer__top">
       <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">E-commerce Expense Ledger</a>
-      <nav class="site-footer__nav" aria-label="Footer">
-        <a href="#platforms">Platforms</a>
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">Report an issue</a>
-        <a href="privacy.html">Privacy &amp; Terms</a>
-        <a href="credits.html">Credits &amp; Trademarks</a>
+      <nav class="site-footer__nav site-footer__groups" aria-label="Footer">
+        <ul class="site-footer__list">
+          <li><a href="#platforms">Platforms</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <ul class="site-footer__list">
+          <li><a href="privacy.html">Privacy &amp; Terms</a></li>
+          <li><a href="credits.html">Credits &amp; Trademarks</a></li>
+          <li><a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">Report an issue</a></li>
+        </ul>
       </nav>
     </div>
-    <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
-    <p class="site-footer__legal">An independent project with public source code, not affiliated with or endorsed by Shopee, PChome Online Inc. (PChome 24h購物) or Fubon Multimedia Technology (momo購物網, mo店+). All platform names and trademarks belong to their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.</p>
-    <p class="site-footer__updated">Last updated: <time datetime="2026-12-13">December 13, 2026</time> · v0.1.8</p>
+    <nav class="site-footer__langs" aria-label="Choose language"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav>
+    <div class="site-footer__bottom">
+      <p class="site-footer__legal">An independent project with public source code, not affiliated with or endorsed by Shopee, PChome Online Inc. (PChome 24h購物) or Fubon Multimedia Technology (momo購物網, mo店+). All platform names and trademarks belong to their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.</p>
+      <p class="site-footer__updated">Last updated: <time datetime="2026-12-13">December 13, 2026</time> · v0.1.8</p>
+    </div>
   </div>
 </footer>
 </body>

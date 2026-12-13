@@ -45,7 +45,7 @@
 <a class="skip-link" href="#main">{{meta.skip}}</a>
 
 <header class="site-header">
-  <div class="wrap site-header__inner">
+  <div class="wrap site-header__inner site-header__inner--home">
     <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">{{brand.name}}</span></a>
     <nav class="site-nav" aria-label="{{nav.label|attr}}">
       <a class="site-nav__link" href="#platforms">{{nav.platforms}}</a>
@@ -53,6 +53,8 @@
       <a class="site-nav__link" href="#how">{{nav.how}}</a>
       <a class="site-nav__link" href="#privacy">{{nav.privacy}}</a>
       <a class="site-nav__link" href="#faq">{{nav.faq}}</a>
+    </nav>
+    <div class="site-header__actions">
       <details class="lang-menu">
         <summary class="lang-menu__toggle" aria-label="{{nav.language|attr}}"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="lang-menu__current">{{meta.native_name}}</span></summary>
         <ul class="lang-menu__list">
@@ -61,7 +63,7 @@
         </ul>
       </details>
       <a class="btn btn--primary site-nav__cta" href="#install">{{nav.install}}</a>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -383,24 +385,29 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--home">
   <div class="wrap">
     <div class="site-footer__top">
       <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="28" height="28">{{brand.name}}</a>
-      <nav class="site-footer__nav" aria-label="{{footer.label|attr}}">
-        <a href="#platforms">{{nav.platforms}}</a>
-        <a href="#features">{{nav.features}}</a>
-        <a href="#how">{{nav.how}}</a>
-        <a href="#privacy">{{nav.privacy}}</a>
-        <a href="#faq">{{nav.faq}}</a>
-        <a href="{{repo_url}}/issues">{{footer.issues}}</a>
-        <a href="privacy.html">{{footer.privacy}}</a>
-        <a href="credits.html">{{footer.credits}}</a>
+      <nav class="site-footer__nav site-footer__groups" aria-label="{{footer.label|attr}}">
+        <ul class="site-footer__list">
+          <li><a href="#platforms">{{nav.platforms}}</a></li>
+          <li><a href="#features">{{nav.features}}</a></li>
+          <li><a href="#how">{{nav.how}}</a></li>
+          <li><a href="#faq">{{nav.faq}}</a></li>
+        </ul>
+        <ul class="site-footer__list">
+          <li><a href="privacy.html">{{footer.privacy}}</a></li>
+          <li><a href="credits.html">{{footer.credits}}</a></li>
+          <li><a href="{{repo_url}}/issues">{{footer.issues}}</a></li>
+        </ul>
       </nav>
     </div>
-    <p class="site-footer__langs">{{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}</p>
-    <p class="site-footer__legal">{{footer.legal}}</p>
-    <p class="site-footer__updated">{{footer.updated}}</p>
+    <nav class="site-footer__langs" aria-label="{{nav.language|attr}}">{{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}</nav>
+    <div class="site-footer__bottom">
+      <p class="site-footer__legal">{{footer.legal}}</p>
+      <p class="site-footer__updated">{{footer.updated}}</p>
+    </div>
   </div>
 </footer>
 </body>

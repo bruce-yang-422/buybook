@@ -313,7 +313,7 @@
 <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
 <header class="site-header">
-  <div class="wrap site-header__inner">
+  <div class="wrap site-header__inner site-header__inner--home">
     <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">Sổ chi tiêu mua sắm</span></a>
     <nav class="site-nav" aria-label="Điều hướng chính">
       <a class="site-nav__link" href="#platforms">Nền tảng</a>
@@ -321,6 +321,8 @@
       <a class="site-nav__link" href="#how">Cách dùng</a>
       <a class="site-nav__link" href="#privacy">Quyền riêng tư</a>
       <a class="site-nav__link" href="#faq">Hỏi đáp</a>
+    </nav>
+    <div class="site-header__actions">
       <details class="lang-menu">
         <summary class="lang-menu__toggle" aria-label="Chọn ngôn ngữ"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="lang-menu__current">Tiếng Việt</span></summary>
         <ul class="lang-menu__list">
@@ -336,7 +338,7 @@
         </ul>
       </details>
       <a class="btn btn--primary site-nav__cta" href="#install">Cài miễn phí</a>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -737,24 +739,29 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--home">
   <div class="wrap">
     <div class="site-footer__top">
       <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">Sổ chi tiêu mua sắm</a>
-      <nav class="site-footer__nav" aria-label="Điều hướng chân trang">
-        <a href="#platforms">Nền tảng</a>
-        <a href="#features">Tính năng</a>
-        <a href="#how">Cách dùng</a>
-        <a href="#privacy">Quyền riêng tư</a>
-        <a href="#faq">Hỏi đáp</a>
-        <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">Báo lỗi</a>
-        <a href="privacy.html">Quyền riêng tư &amp; Điều khoản</a>
-        <a href="credits.html">Nguồn tài nguyên</a>
+      <nav class="site-footer__nav site-footer__groups" aria-label="Điều hướng chân trang">
+        <ul class="site-footer__list">
+          <li><a href="#platforms">Nền tảng</a></li>
+          <li><a href="#features">Tính năng</a></li>
+          <li><a href="#how">Cách dùng</a></li>
+          <li><a href="#faq">Hỏi đáp</a></li>
+        </ul>
+        <ul class="site-footer__list">
+          <li><a href="privacy.html">Quyền riêng tư &amp; Điều khoản</a></li>
+          <li><a href="credits.html">Nguồn tài nguyên</a></li>
+          <li><a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">Báo lỗi</a></li>
+        </ul>
       </nav>
     </div>
-    <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
-    <p class="site-footer__legal">Dự án độc lập, mã nguồn công khai, không liên kết hay được bảo trợ bởi Shopee, PChome Online Inc. (PChome 24h購物) hay Fubon Multimedia Technology (momo購物網, mo店+). Tên và nhãn hiệu của các nền tảng thuộc về chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn, địa chỉ, số điện thoại và mã nhận hàng.</p>
-    <p class="site-footer__updated">Cập nhật lần cuối: <time datetime="2026-12-13">ngày 13 tháng 12 năm 2026</time> · v0.1.8</p>
+    <nav class="site-footer__langs" aria-label="Chọn ngôn ngữ"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav>
+    <div class="site-footer__bottom">
+      <p class="site-footer__legal">Dự án độc lập, mã nguồn công khai, không liên kết hay được bảo trợ bởi Shopee, PChome Online Inc. (PChome 24h購物) hay Fubon Multimedia Technology (momo購物網, mo店+). Tên và nhãn hiệu của các nền tảng thuộc về chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn, địa chỉ, số điện thoại và mã nhận hàng.</p>
+      <p class="site-footer__updated">Cập nhật lần cuối: <time datetime="2026-12-13">ngày 13 tháng 12 năm 2026</time> · v0.1.8</p>
+    </div>
   </div>
 </footer>
 </body>

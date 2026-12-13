@@ -5,6 +5,12 @@
     const update = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
     window.addEventListener('scroll', update, { passive: true });
     update();
+    if ('ResizeObserver' in window) {
+      const setHeaderHeight = () => document.documentElement.style.setProperty(
+        '--sticky-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`
+      );
+      new ResizeObserver(setHeaderHeight).observe(header);
+    }
   }
 
   // 語系選單：點擊選單外或按 Esc 時收起
