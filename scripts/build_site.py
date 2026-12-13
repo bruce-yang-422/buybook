@@ -158,6 +158,7 @@ def build_jsonld(locale: dict, code: str, all_locales: dict) -> str:
          "operatingSystem": "Windows, macOS, Linux, ChromeOS", "browserRequirements": "Google Chrome (Manifest V3)",
          "softwareVersion": locale["_version"], "inLanguage": "zh-Hant-TW",
          "featureList": [plain(f) for f in locale["app"]["features"]],
+         "keywords": plain(locale["meta"]["keywords"]),
          "image": LOGO, "downloadUrl": SOURCE_ZIP_URL, "installUrl": url + "#install",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
          "author": {"@type": "Person", "name": "bruce-yang-422", "url": "https://github.com/bruce-yang-422"},

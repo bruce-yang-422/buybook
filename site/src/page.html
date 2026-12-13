@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{meta.title|attr}}</title>
 <meta name="description" content="{{meta.description|attr}}">
+<meta name="keywords" content="{{meta.keywords|attr}}">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
@@ -47,6 +48,7 @@
   <div class="wrap site-header__inner">
     <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">{{brand.name}}</span></a>
     <nav class="site-nav" aria-label="{{nav.label|attr}}">
+      <a class="site-nav__link" href="#platforms">{{nav.platforms}}</a>
       <a class="site-nav__link" href="#features">{{nav.features}}</a>
       <a class="site-nav__link" href="#how">{{nav.how}}</a>
       <a class="site-nav__link" href="#privacy">{{nav.privacy}}</a>
@@ -135,6 +137,23 @@
           <p class="pain__text">{{pain.text}}</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 支援平台 -->
+  <section class="section section--alt" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{platforms.kicker}}</p>
+        <h2 class="section-head__title" id="platforms-title">{{platforms.title}}</h2>
+        <p class="section-head__lead">{{platforms.lead}}</p>
+      </header>
+      <ul class="platform-grid">
+        <li class="platform reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.0.name}}</h3><span class="platform__badge platform__badge--ready">{{platforms.ready}}</span><p class="platform__text">{{platforms.items.0.text}}</p></div></li>
+        <li class="platform reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.1.name}}</h3><span class="platform__badge platform__badge--ready">{{platforms.ready}}</span><p class="platform__text">{{platforms.items.1.text}}</p></div></li>
+        <li class="platform platform--soon reveal"><span class="platform__logo platform__logo--text" aria-hidden="true">m</span><div><h3 class="platform__name">{{platforms.items.2.name}}</h3><span class="platform__badge">{{platforms.soon}}</span><p class="platform__text">{{platforms.items.2.text}}</p></div></li>
+        <li class="platform platform--soon reveal"><span class="platform__logo platform__logo--text" aria-hidden="true">m+</span><div><h3 class="platform__name">{{platforms.items.3.name}}</h3><span class="platform__badge">{{platforms.soon}}</span><p class="platform__text">{{platforms.items.3.text}}</p></div></li>
+      </ul>
     </div>
   </section>
 
@@ -233,10 +252,10 @@
           <span class="file-card__ext tone-green">.CSV</span>
           <h3 class="file-card__title">{{exports.files.0.title}}</h3>
           <p class="file-card__text">{{exports.files.0.text}}</p>
-<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
-2412…A1,2026-12-05,訂單已完成,…,1290
-2412…A1,2026-12-05,訂單已完成,…,
-2412…B7,2026-12-02,待收貨,…,658</pre>
+<pre class="csv-preview" lang="zh-Hant-TW">購物平台,訂單編號,訂單日期,訂單狀態,實付金額（可加總）,…
+蝦皮購物,2412…A1,2026-12-05,訂單已完成,1290,…
+蝦皮購物,2412…A1,2026-12-05,訂單已完成,,…
+PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
           <p class="file-card__where">{{exports.files.0.where}}</p>
         </article>
         <article class="file-card reveal">
@@ -369,6 +388,7 @@
     <div class="site-footer__top">
       <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="28" height="28">{{brand.name}}</a>
       <nav class="site-footer__nav" aria-label="{{footer.label|attr}}">
+        <a href="#platforms">{{nav.platforms}}</a>
         <a href="#features">{{nav.features}}</a>
         <a href="#how">{{nav.how}}</a>
         <a href="#privacy">{{nav.privacy}}</a>

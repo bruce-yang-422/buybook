@@ -5,10 +5,11 @@
     "og_locale": "vi_VN",
     "path": "vi/",
     "native_name": "Tiếng Việt",
-    "title": "Sổ chi tiêu mua sắm | Quản lý đơn Shopee Đài Loan và PChome 24h",
-    "description": "Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.",
-    "og_title": "Sổ chi tiêu mua sắm | Quản lý đơn Shopee Đài Loan và PChome 24h",
-    "og_description": "Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.",
+    "title": "Sổ chi tiêu mua sắm | Đơn Shopee Đài Loan, PChome 24h và momo",
+    "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và momo Shop+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
+    "keywords": "xuất lịch sử Shopee,lịch sử mua hàng Shopee Đài Loan,xuất đơn PChome 24h,momo shopping,ghi chép chi tiêu mua sắm online Đài Loan,CSV đối soát,tiện ích Chrome",
+    "og_title": "Sổ chi tiêu mua sắm | Đơn Shopee Đài Loan, PChome 24h và momo",
+    "og_description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và momo Shop+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
     "skip": "Bỏ qua đến nội dung chính"
   },
   "brand": {
@@ -21,12 +22,13 @@
     "privacy": "Quyền riêng tư",
     "faq": "Hỏi đáp",
     "language": "Chọn ngôn ngữ",
-    "install": "Cài miễn phí"
+    "install": "Cài miễn phí",
+    "platforms": "Nền tảng"
   },
   "hero": {
-    "eyebrow": "Chrome · Shopee Taiwan · PChome 24h",
-    "title": "Quản lý đơn Shopee Đài Loan và PChome 24h",
-    "lead": "Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.",
+    "eyebrow": "Chrome · Shopee Đài Loan · PChome 24h · momo sắp có",
+    "title": "Đơn Shopee và PChome trong một cuốn sổ",
+    "lead": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một bảng điều khiển. So sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. Dữ liệu ở lại trong trình duyệt của bạn.",
     "cta_primary": "Cài miễn phí",
     "cta_secondary": "Xem cách hoạt động",
     "notes": [
@@ -36,12 +38,12 @@
     ]
   },
   "mock": {
-    "aria": "Minh họa bảng điều khiển: tổng chi tiêu, số đơn hàng, biểu đồ cột chi tiêu theo tháng và các đơn gần đây",
+    "aria": "Minh họa bảng điều khiển: phân tích chi tiêu với tổng chi, số đơn, biểu đồ cột theo tháng và đơn gần đây",
     "window": "Sổ chi tiêu mua sắm",
     "tabs": [
-      "Tổng quan",
-      "Đơn hàng",
-      "Sao lưu"
+      "Phân tích",
+      "Đối soát",
+      "Xuất"
     ],
     "stats": [
       {
@@ -86,8 +88,8 @@
   },
   "pain": {
     "kicker": "Bạn có gặp cảnh này?",
-    "heading": "Shopee không có nút “tải lịch sử mua hàng”",
-    "lead": "Người mua trên Shopee không thể tải trực tiếp lịch sử mua hàng. Muốn ghi chép hay đối soát, bạn phải mở từng đơn trên điện thoại hoặc máy tính.",
+    "heading": "Các trang mua sắm không có nút “tải lịch sử chi tiêu”",
+    "lead": "Cả Shopee lẫn PChome đều không cho người mua tải lịch sử mua hàng. Muốn ghi sổ hay đối soát, bạn phải đăng nhập từng trang và mở từng đơn.",
     "points": [
       {
         "title": "Chụp màn hình từng đơn",
@@ -99,41 +101,66 @@
       },
       {
         "title": "Dễ sót đơn",
-        "text": "Cuộn ngược hàng chục trang, rất khó chắc rằng mình đã ghi đủ mọi đơn."
+        "text": "Mỗi trang có danh sách đơn riêng. Cuộn ngược qua nhiều trang, khó chắc chắn đã ghi đủ mọi đơn."
       },
       {
         "title": "Một khoản trừ bị tính nhiều lần",
         "text": "Đơn có nhiều sản phẩm hoặc nhiều kiện hàng rất dễ bị cộng trùng khi ghi tay."
       }
     ],
-    "aria": "Ví dụ sao kê thẻ: 05/12 Shopee NT$1.948",
+    "aria": "Minh họa sao kê thẻ tín dụng: 05/12 Shopee 1.948, 06/12 PChome 1.490",
     "rows": [
       "03/12 Siêu thị",
       "05/12 Shopee",
-      "06/12 Tàu cao tốc"
+      "06/12 PChome"
     ],
-    "title": "Sao kê chỉ ghi “Shopee”. Đó là khoản gì?",
-    "text": "Đối chiếu ngày thanh toán và số tiền với sao kê, rồi tìm theo ngày, tên sản phẩm hoặc mã đơn hàng. Bảng điều khiển hiển thị đúng đơn hàng cùng tên shop, phân loại hàng và tổng tiền đã trả."
+    "title": "Sao kê chỉ ghi “Shopee” hoặc “PChome”. Bạn đã mua gì?",
+    "text": "Đối chiếu ngày và số tiền thanh toán, rồi tìm trong bảng điều khiển theo nền tảng, ngày, tên sản phẩm hoặc mã đơn để tìm lại đơn, kiểm tra phân loại và tổng tiền đã trả."
+  },
+  "platforms": {
+    "kicker": "Nền tảng hỗ trợ",
+    "title": "Bốn trang mua sắm phổ biến ở Đài Loan, một cuốn sổ",
+    "lead": "Shopee Đài Loan và PChome 24h đã được hỗ trợ đầy đủ. momo Shopping và momo Shop+ đang được phát triển và sẽ gộp vào cùng cuốn sổ.",
+    "ready": "Đã hỗ trợ",
+    "soon": "Đang phát triển",
+    "items": [
+      {
+        "name": "Shopee Đài Loan",
+        "text": "Quét danh sách Đơn mua rồi bổ sung chi tiết: phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn. Có thể đồng bộ hoàn tiền đã xong."
+      },
+      {
+        "name": "PChome 24h",
+        "text": "Thu thập toàn bộ đơn từ trang tra cứu đơn theo từng đợt, rồi bổ sung chi tiết từng đơn. Hoàn tiền đã xác nhận có thể ghi lại trong chi tiết đơn."
+      },
+      {
+        "name": "momo Shopping",
+        "text": "Đang phát triển phần đọc đơn. Hiện có thể xuất dữ liệu thô để thử nghiệm nhưng chưa tính vào thống kê."
+      },
+      {
+        "name": "momo Shop+",
+        "text": "Phát triển cùng momo Shopping và sẽ xuất hiện trong cùng bảng điều khiển khi hoàn tất."
+      }
+    ]
   },
   "features": {
     "kicker": "Tính năng nổi bật",
     "title": "Ghi chép, đối soát và xem lại chi tiêu trong một bảng điều khiển",
-    "lead": "Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.",
+    "lead": "Đơn Shopee và PChome trong một bảng điều khiển để ghi sổ, đối soát và xem lại chi tiêu. Dữ liệu ở lại trong trình duyệt.",
     "items": [
       {
         "when": "Ghi chép hằng ngày",
         "title": "Tải CSV thẳng vào bảng tính",
-        "text": "Mỗi sản phẩm một dòng, sẵn sàng nhóm theo ngày, shop hoặc sản phẩm. Đơn có nhiều sản phẩm chỉ điền số tiền đã trả một lần, nên tổng không bị cộng trùng."
+        "text": "Mỗi sản phẩm một dòng, cột đầu là nền tảng, nên có thể sắp xếp chi tiêu theo nền tảng, ngày hoặc sản phẩm. Đơn nhiều sản phẩm chỉ điền “Số tiền đã trả (cộng được)” một lần."
       },
       {
         "when": "Khi nhận sao kê thẻ",
         "title": "Lọc theo kỳ, mở đơn, đánh dấu đã khớp",
-        "text": "Lọc theo ngày đặt, sản phẩm hoặc trạng thái. Mở đơn để xem phân loại hàng, phí vận chuyển, phương thức thanh toán và số hóa đơn do Shopee cung cấp."
+        "text": "Trong Đối soát, lọc theo nền tảng, ngày hoặc trạng thái, mở sản phẩm hoặc toàn bộ đơn để xem phân loại, phí vận chuyển, phương thức thanh toán và số hóa đơn do nền tảng cung cấp."
       },
       {
         "when": "Theo dõi chi tiêu",
-        "title": "Tháng này bạn đã chi bao nhiêu trên Shopee?",
-        "text": "Trang tổng quan cho thấy xu hướng chi tiêu, tháng chi nhiều nhất và đơn lớn nhất. Chọn nhiều tháng để xem lại bất kỳ giai đoạn nào."
+        "title": "Tháng này bạn chi nhiều nhất ở trang nào?",
+        "text": "Phân tích chi tiêu so sánh tỷ trọng từng nền tảng và xu hướng chi tiêu ròng. Chọn nhiều tháng để xem lại bất kỳ giai đoạn nào."
       },
       {
         "when": "Đổi máy hoặc cài lại trình duyệt",
@@ -149,15 +176,15 @@
     "items": [
       {
         "title": "Số tiền đã trả tính một lần",
-        "text": "Phí vận chuyển, voucher và Shopee Xu chỉ giải thích phần chênh lệch, không bị cộng thêm."
+        "text": "Phí vận chuyển, mã giảm giá và Shopee Xu giải thích phần chênh lệch, không bị cộng lại vào số tiền đã trả."
       },
       {
         "title": "Loại trùng theo ID đơn hàng",
         "text": "Quét lại hay nhập lại bản sao lưu đều không làm tăng số đơn; khi tải lại, đơn cũ được cập nhật."
       },
       {
-        "title": "Chưa có dữ liệu thì để trống",
-        "text": "Chi tiêu ròng trừ các khoản hoàn tiền đã xác nhận. Có thể đồng bộ hoàn tiền Shopee và nhập thủ công cho PChome."
+        "title": "Trừ hoàn tiền",
+        "text": "Hoàn tiền đã xác nhận được trừ khỏi số tiền đã trả để ra chi tiêu ròng. Hoàn tiền Shopee có thể đồng bộ; hoàn tiền PChome có thể ghi trong chi tiết đơn."
       }
     ],
     "calc": {
@@ -171,23 +198,23 @@
   },
   "how": {
     "kicker": "Bắt đầu",
-    "title": "Ba bước từ lịch sử mua hàng thành sổ ghi chép",
-    "lead": "Đăng nhập Shopee Đài Loan rồi mở tiện ích trên thanh công cụ. Lần sau, các đơn đã có chi tiết sẽ tự động được bỏ qua.",
+    "title": "Ba bước biến lịch sử mua hàng thành sổ chi tiêu",
+    "lead": "Đăng nhập Shopee Đài Loan hoặc PChome 24h, mở trang đơn hàng rồi mở tiện ích từ thanh công cụ. Lần sau, đơn đã có chi tiết sẽ được bỏ qua.",
     "steps": [
       {
         "title": "Tìm đơn hàng",
-        "text": "Mở tab Tất cả trong Đơn mua (我的購買) và bắt đầu quét. Đơn tìm được sẽ lưu trên máy trước. Lần sau chỉ cần một cú nhấp để thêm đơn mới.",
+        "text": "Trên Shopee, mở tab Tất cả trong Đơn mua và nhấn “掃描購買清單”. Trên PChome, nhấn “採集全部訂單頁面” ở trang tra cứu đơn. Đơn được lưu cục bộ.",
         "button": "掃描購買清單"
       },
       {
         "title": "Bổ sung chi tiết",
-        "text": "Tiện ích đọc chi tiết từng đơn: phân loại hàng, số tiền đã trả, phương thức thanh toán và số hóa đơn. Dừng bất cứ lúc nào, kể cả đóng trình duyệt, lần sau sẽ tiếp tục từ hàng chờ mà không phải cuộn lại từ đầu.",
+        "text": "Công cụ mở từng đơn đang chờ để đọc phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn. Nếu dừng giữa chừng hoặc mở lại trình duyệt, lượt sau sẽ tiếp tục.",
         "button": "補齊明細"
       },
       {
         "title": "Xem và xuất dữ liệu",
-        "text": "Mở bảng điều khiển để xem tổng quan và danh sách đơn, rồi tải CSV đối soát hoặc bản sao lưu JSON khi cần.",
-        "button": "開啟管理後台"
+        "text": "Nhấn “後台” (bảng điều khiển) ở góc trên bên phải cửa sổ bật lên để xem phân tích và đối soát, rồi tải CSV hoặc xuất bản sao lưu JSON.",
+        "button": "後台"
       }
     ]
   },
@@ -198,18 +225,18 @@
     "files": [
       {
         "title": "CSV đối soát",
-        "text": "Dùng cho ghi chép chi tiêu và bảng tổng hợp (PivotTable), mở được ngay trong Excel. Mỗi sản phẩm một dòng; ba cột đầu là mã đơn, ngày đặt và trạng thái; số tiền đã trả chỉ ghi một lần mỗi đơn. Tiêu đề cột bằng tiếng Trung phồn thể.",
-        "where": "Đơn hàng (訂單明細) → Tải CSV"
+        "text": "Dùng để ghi sổ và lập bảng tổng hợp, mở thẳng bằng Excel. Mỗi sản phẩm một dòng, cột đầu là nền tảng, có cột riêng cho số tiền đã trả, hoàn tiền và chi tiêu ròng. Số tiền đã trả chỉ ghi một lần mỗi đơn.",
+        "where": "Đối soát → Xuất danh sách này hoặc đơn đã chọn"
       },
       {
         "title": "Sao lưu đơn hàng",
         "text": "Lưu đơn hàng, sản phẩm, mã định danh, mã trạng thái và phí vận chuyển. Khi nhập, dữ liệu gộp theo ID đơn và giữ bản mới hơn, không lo trùng.",
-        "where": "Sao lưu (備份與還原) → Xuất / nhập sao lưu đơn hàng"
+        "where": "Xuất & sao lưu → Sao lưu dữ liệu đơn"
       },
       {
         "title": "Tùy chọn",
         "text": "Lưu giao diện, giới hạn quét và số đơn mỗi lượt. Có thể chỉ chuyển cài đặt, hoặc chỉ khôi phục đơn hàng.",
-        "where": "Sao lưu (備份與還原) → Xuất / nhập tùy chọn"
+        "where": "Xuất & sao lưu → Sao lưu tùy chọn"
       }
     ]
   },
@@ -221,8 +248,8 @@
     "title": "Bốn lý do để yên tâm",
     "items": [
       {
-        "title": "Sổ chi tiêu mua sắm",
-        "text": "Chrome hỗ trợ Shopee Đài Loan và PChome 24h. momo và mo Shop+ chỉ dùng để thử thu dữ liệu thô."
+        "title": "Không cần mật khẩu",
+        "text": "Đăng nhập Shopee hoặc PChome trên Chrome như bình thường. Công cụ chỉ đọc trang đơn hàng bạn đã đăng nhập, không bao giờ hỏi hay lưu mật khẩu."
       },
       {
         "title": "Lưu trên máy",
@@ -255,7 +282,7 @@
       },
       {
         "term": "Trang web hỗ trợ",
-        "desc": "Shopee Taiwan · PChome 24h"
+        "desc": "Shopee Đài Loan · PChome 24h · momo sắp có"
       },
       {
         "term": "Giao diện",
@@ -270,8 +297,8 @@
   "compare": {
     "kicker": "Cách làm nhẹ nhàng hơn",
     "title": "Không còn chụp màn hình và chép tay",
-    "lead": "Đơn mua phù hợp để xem từng đơn. Khi cần ghi chép hay đối soát, tiện ích giúp bạn khỏi phải cuộn và chép tay.",
-    "caption": "So sánh ghi chép đơn Shopee thủ công với Sổ chi tiêu mua sắm",
+    "lead": "Trang đơn hàng của từng trang phù hợp để xem một đơn. Khi cần ghi sổ hay đối soát nhiều trang, tiện ích giúp bạn khỏi tìm và chép tay.",
+    "caption": "So sánh sắp xếp đơn mua sắm online thủ công với Sổ chi tiêu mua sắm",
     "head": [
       "Nhu cầu",
       "Chụp màn hình thủ công",
@@ -280,13 +307,13 @@
     "rows": [
       {
         "task": "Tìm khoản trừ tiền là mua gì",
-        "manual": "Cuộn từng trang, mở từng đơn",
-        "ours": "Tìm theo ngày, sản phẩm hoặc mã đơn"
+        "manual": "Đăng nhập từng trang, cuộn ngược từng trang",
+        "ours": "Tìm theo nền tảng, ngày, sản phẩm hoặc mã đơn"
       },
       {
-        "task": "Chi tiêu Shopee mỗi tháng",
+        "task": "Chi tiêu mỗi tháng ở từng trang",
         "manual": "Tự cộng; dễ trùng hoặc sót",
-        "ours": "Tự động tính, mỗi đơn một lần"
+        "ours": "Tính theo nền tảng, mỗi đơn chỉ tính một lần"
       },
       {
         "task": "Đưa vào Excel",
@@ -311,51 +338,59 @@
     "items": [
       {
         "q": "Có xuất được lịch sử mua hàng Shopee không?",
-        "a": "Shopee không cho người mua tải lịch sử mua hàng. Với Sổ chi tiêu mua sắm, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng."
+        "a": "Shopee không cho người mua tải lịch sử mua hàng. Với Sổ chi tiêu mua sắm, bạn có thể xuất thành CSV đối soát (mỗi sản phẩm một dòng) và bản sao lưu JSON."
       },
       {
-        "q": "Tệp CSV có mở được bằng Excel không?",
-        "a": "Được. CSV dùng mã hóa UTF-8 có BOM, nên Excel và Google Trang tính mở trực tiếp và hiển thị đúng chữ Trung. Rất hợp để làm bảng tổng hợp."
+        "q": "Có xuất được đơn PChome 24h không?",
+        "a": "Có. Ở trang tra cứu đơn PChome, nhấn “採集全部訂單頁面” để lưu đơn theo đợt, rồi “補齊 PChome 訂單細項” để đọc chi tiết. Đơn PChome và Shopee nằm chung một CSV, cột đầu ghi nền tảng."
       },
       {
-        "q": "Làm sao biết một tháng đã chi bao nhiêu trên Shopee?",
-        "a": "Mở Tổng quan trong bảng điều khiển và chọn tháng để xem tổng số tiền đã trả, số đơn và biểu đồ xu hướng. Chọn nhiều tháng để so sánh."
+        "q": "Có hỗ trợ momo Shopping và momo Shop+ không?",
+        "a": "Đang phát triển. Hiện chỉ có thể xuất dữ liệu thô để thử nghiệm, chưa tính vào thống kê hay CSV. Khi hoàn tất sẽ gộp vào cùng bảng điều khiển."
       },
       {
-        "q": "Có cần cung cấp mật khẩu Shopee không?",
-        "a": "Không. Bạn vẫn đăng nhập Shopee Đài Loan trên Chrome như bình thường, tiện ích đọc từ trang Đơn mua đang đăng nhập. Tiện ích không bao giờ hỏi hay lưu mật khẩu."
+        "q": "CSV có mở được bằng Excel không?",
+        "a": "Có. CSV đối soát dùng UTF-8 có BOM nên Excel và Google Sheets mở trực tiếp và hiển thị đúng chữ Trung. Phù hợp để lập bảng tổng hợp."
+      },
+      {
+        "q": "Làm sao biết một tháng đã chi bao nhiêu ở từng trang?",
+        "a": "Mở Phân tích chi tiêu trong bảng điều khiển và chọn tháng để xem tỷ trọng từng nền tảng, tổng chi tiêu ròng và xu hướng. Chọn nhiều tháng để so sánh."
+      },
+      {
+        "q": "Có cần cung cấp mật khẩu không?",
+        "a": "Không. Bạn đăng nhập Shopee hoặc PChome trên Chrome như bình thường; tiện ích đọc trang đơn hàng đã đăng nhập và không bao giờ hỏi hay lưu mật khẩu."
       },
       {
         "q": "Tổng chi tiêu được tính thế nào?",
-        "a": "Tổng là cộng số tiền đã trả của từng đơn, nên đơn có nhiều sản phẩm hoặc nhiều kiện hàng chỉ tính một lần. Mặc định chỉ tính đơn còn hiệu lực: chờ lấy hàng, chờ giao hàng, đã giao và hoàn thành."
+        "a": "Cộng số tiền đã trả của từng đơn; một đơn chỉ tính một lần dù có nhiều sản phẩm hay kiện hàng. Sau đó trừ hoàn tiền đã xác nhận để ra chi tiêu ròng."
       },
       {
-        "q": "Tổng đã trừ tiền hoàn chưa?",
-        "a": "Chi tiêu ròng trừ các khoản hoàn tiền đã xác nhận. Có thể đồng bộ hoàn tiền Shopee và nhập thủ công cho PChome."
+        "q": "Có trừ hoàn tiền không?",
+        "a": "Có. Hoàn tiền đã xác nhận được trừ khỏi số tiền đã trả. Trả hàng/hoàn tiền Shopee có thể đồng bộ từ cửa sổ bật lên; hoàn tiền PChome có thể ghi trong chi tiết đơn."
       },
       {
-        "q": "Vì sao có đơn bị đánh dấu chưa đầy đủ?",
-        "a": "Đó là các đơn mới tìm thấy trong danh sách nhưng chưa tải chi tiết. Sau khi bổ sung chi tiết, đơn sẽ được tính vào thống kê và tệp xuất."
+        "q": "Vì sao một số đơn bị đánh dấu chưa đầy đủ?",
+        "a": "Đơn mới tìm thấy trong danh sách nhưng chưa bổ sung chi tiết sẽ có nhãn này. Sau khi bổ sung, sản phẩm và thông tin thanh toán sẽ được thêm. Số tiền trong danh sách PChome có thể dùng để đối soát trước."
       },
       {
         "q": "Có xử lý được hàng nghìn đơn cũ không?",
-        "a": "Được. Tiện ích đọc theo lượt, mặc định tối đa 50 đơn mỗi lượt; khi dừng, nhấp tiếp tục. Có thể đổi hoặc tắt giới hạn trong cài đặt nâng cao. Nếu dừng giữa chừng, lượt sau sẽ tiếp tục từ hàng chờ."
+        "a": "Có. Công cụ đọc theo đợt: Shopee mặc định tối đa 50 đơn mỗi lượt (chỉnh hoặc tắt trong cài đặt nâng cao), PChome tối đa 10 đơn mỗi đợt. Nếu dừng, lượt sau sẽ tiếp tục."
       },
       {
         "q": "Phương thức thanh toán hoặc số hóa đơn bị trống?",
-        "a": "Dùng chức năng tải lại đơn đã thu thập trong cài đặt nâng cao. Có bổ sung được hay không tùy vào trang chi tiết của Shopee có cung cấp dữ liệu đó không."
+        "a": "Dùng “Tải lại đơn đã thu thập” trong cài đặt nâng cao. Có bổ sung được hay không tùy vào trang chi tiết của nền tảng có cung cấp dữ liệu đó."
       },
       {
-        "q": "Đổi máy thì dữ liệu có theo không?",
-        "a": "Dữ liệu nằm trong trình duyệt cũ và không tự đồng bộ. Trước khi đổi máy, hãy xuất hai tệp JSON sao lưu đơn hàng và tùy chọn từ tab Sao lưu, rồi nhập trên máy mới."
+        "q": "Đổi máy tính thì dữ liệu còn không?",
+        "a": "Dữ liệu ở trong trình duyệt cũ và không tự đồng bộ. Trước khi đổi máy, hãy tải sao lưu dữ liệu đơn và sao lưu tùy chọn trong Xuất & sao lưu rồi nhập vào máy mới."
       },
       {
         "q": "Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?",
-        "a": "Chrome hỗ trợ Shopee Đài Loan và PChome 24h. momo và mo Shop+ chỉ dùng để thử thu dữ liệu thô."
+        "a": "Hiện hỗ trợ Shopee Đài Loan và PChome 24h trên Chrome, momo Shopping và momo Shop+ đang phát triển. Shopee các nước khác và trình duyệt khác chưa được hỗ trợ."
       },
       {
         "q": "Có mất phí không?",
-        "a": "Không. Sổ chi tiêu mua sắm miễn phí, và mã nguồn được công khai trên GitHub."
+        "a": "Không. Sổ chi tiêu mua sắm miễn phí và mã nguồn được công khai trên GitHub."
       }
     ]
   },
@@ -367,40 +402,43 @@
   "footer": {
     "label": "Điều hướng chân trang",
     "issues": "Báo lỗi",
-    "legal": "Dự án độc lập có mã nguồn công khai, không liên kết hay được Shopee bảo trợ. “Shopee” và “蝦皮” là nhãn hiệu của chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn hàng, địa chỉ, số điện thoại và mã nhận hàng trước.",
+    "legal": "Dự án độc lập, mã nguồn công khai, không liên kết hay được bảo trợ bởi Shopee, PChome Online hay momo. Tên và nhãn hiệu của các nền tảng thuộc về chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn, địa chỉ, số điện thoại và mã nhận hàng.",
     "updated": "Cập nhật lần cuối: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
   },
   "app": {
-    "description": "Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.",
+    "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và momo Shop+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
     "features": [
-      "Quét danh sách mua hàng từ Đơn mua",
-      "Bổ sung chi tiết đơn: phân loại hàng, số tiền đã trả, phương thức thanh toán, số hóa đơn",
-      "Tìm đơn theo ngày, sản phẩm, mã đơn hoặc trạng thái",
-      "Xu hướng chi tiêu theo tháng và các đơn lớn nhất",
-      "Xuất CSV đối soát (UTF-8 có BOM, mở trực tiếp trong Excel)",
-      "Xuất và nhập JSON sao lưu đơn hàng",
-      "Dữ liệu chỉ lưu trong IndexedDB của trình duyệt"
+      "Sổ đơn hàng đa nền tảng: Shopee Đài Loan và PChome 24h; momo Shopping và momo Shop+ đang phát triển",
+      "Shopee: quét danh sách Đơn mua và bổ sung chi tiết",
+      "PChome 24h: thu thập trang tra cứu đơn theo đợt và bổ sung chi tiết",
+      "Chi tiết gồm phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn",
+      "Phân tích chi tiêu: tỷ trọng theo nền tảng và xu hướng chi tiêu ròng",
+      "Đối soát theo nền tảng, ngày, trạng thái và từ khóa",
+      "Trừ hoàn tiền đã xác nhận để ra chi tiêu ròng",
+      "Xuất CSV đối soát (UTF-8 có BOM, mở được bằng Excel)",
+      "Xuất và nhập bản sao lưu đơn JSON",
+      "Dữ liệu chỉ lưu trong IndexedDB cục bộ của trình duyệt"
     ]
   },
   "howto": {
-    "name": "Cách xuất lịch sử mua hàng Shopee",
-    "description": "Dùng tiện ích Chrome Sổ chi tiêu mua sắm để xuất lịch sử mua hàng Shopee Đài Loan thành CSV đối soát.",
+    "name": "Cách xuất lịch sử mua hàng Shopee và PChome 24h",
+    "description": "Dùng tiện ích Chrome Sổ chi tiêu mua sắm để chuyển lịch sử mua hàng Shopee Đài Loan và PChome 24h thành CSV đối soát.",
     "steps": [
       {
         "name": "Cài tiện ích",
         "text": "Tải và giải nén mã nguồn. Bật chế độ nhà phát triển tại chrome://extensions/ và tải thư mục browser-extension."
       },
       {
-        "name": "Quét danh sách mua hàng",
-        "text": "Đăng nhập Shopee Đài Loan, mở tab Tất cả trong Đơn mua, rồi nhấp Quét danh sách (掃描購買清單) trong tiện ích."
+        "name": "Thu thập danh sách đơn",
+        "text": "Đăng nhập Shopee Đài Loan, mở tab Tất cả trong Đơn mua và nhấn “掃描購買清單”; hoặc đăng nhập PChome 24h và nhấn “採集全部訂單頁面” ở trang tra cứu đơn."
       },
       {
         "name": "Bổ sung chi tiết",
-        "text": "Nhấp Bổ sung chi tiết (補齊明細) để đọc phân loại hàng, số tiền đã trả, phương thức thanh toán và số hóa đơn của từng đơn."
+        "text": "Nhấn “補齊明細” hoặc “補齊 PChome 訂單細項” để đọc chi tiết từng đơn: phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn."
       },
       {
         "name": "Tải CSV",
-        "text": "Mở bảng điều khiển (開啟管理後台) và nhấp Tải CSV (下載對帳 CSV) ở tab Đơn hàng."
+        "text": "Nhấn “後台” ở góc trên bên phải cửa sổ bật lên, rồi xuất danh sách trong Đối soát hoặc tải báo cáo đầy đủ trong Xuất & sao lưu."
       }
     ]
   }

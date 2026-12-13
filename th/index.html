@@ -4,8 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>บัญชีค่าใช้จ่ายช้อปปิ้ง | จัดการคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h</title>
-<meta name="description" content="ส่วนขยาย Chrome ฟรีสำหรับค้นหาคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h วิเคราะห์ยอดสุทธิ ส่งออก CSV และสำรอง JSON ข้อมูลเก็บในเบราว์เซอร์">
+<title>บัญชีค่าใช้จ่ายช้อปปิ้ง | คำสั่งซื้อ Shopee ไต้หวัน, PChome 24h และ momo</title>
+<meta name="description" content="ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ในบัญชีเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ส่วน momo Shopping และ momo Shop+ กำลังพัฒนา ข้อมูลอยู่ในเบราว์เซอร์">
+<meta name="keywords" content="ส่งออกประวัติ Shopee,ประวัติการซื้อ Shopee ไต้หวัน,ส่งออกคำสั่งซื้อ PChome 24h,momo shopping,บันทึกค่าใช้จ่ายช้อปออนไลน์ไต้หวัน,CSV กระทบยอด,ส่วนขยาย Chrome">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
@@ -32,8 +33,8 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://shopee-expense.stack-base.com/th/">
-<meta property="og:title" content="บัญชีค่าใช้จ่ายช้อปปิ้ง | จัดการคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h">
-<meta property="og:description" content="ส่วนขยาย Chrome ฟรีสำหรับค้นหาคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h วิเคราะห์ยอดสุทธิ ส่งออก CSV และสำรอง JSON ข้อมูลเก็บในเบราว์เซอร์">
+<meta property="og:title" content="บัญชีค่าใช้จ่ายช้อปปิ้ง | คำสั่งซื้อ Shopee ไต้หวัน, PChome 24h และ momo">
+<meta property="og:description" content="ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ในบัญชีเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ส่วน momo Shopping และ momo Shop+ กำลังพัฒนา ข้อมูลอยู่ในเบราว์เซอร์">
 <meta property="og:image" content="https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
@@ -73,8 +74,8 @@
       "@type": "WebPage",
       "@id": "https://shopee-expense.stack-base.com/th/#webpage",
       "url": "https://shopee-expense.stack-base.com/th/",
-      "name": "บัญชีค่าใช้จ่ายช้อปปิ้ง | จัดการคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h",
-      "description": "ส่วนขยาย Chrome ฟรีสำหรับค้นหาคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h วิเคราะห์ยอดสุทธิ ส่งออก CSV และสำรอง JSON ข้อมูลเก็บในเบราว์เซอร์",
+      "name": "บัญชีค่าใช้จ่ายช้อปปิ้ง | คำสั่งซื้อ Shopee ไต้หวัน, PChome 24h และ momo",
+      "description": "ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ในบัญชีเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ส่วน momo Shopping และ momo Shop+ กำลังพัฒนา ข้อมูลอยู่ในเบราว์เซอร์",
       "inLanguage": "th",
       "isPartOf": {
         "@id": "https://shopee-expense.stack-base.com/#website"
@@ -98,7 +99,7 @@
         "온라인 쇼핑 지출 장부",
         "电商消费账本"
       ],
-      "description": "ส่วนขยาย Chrome ฟรีสำหรับค้นหาคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h วิเคราะห์ยอดสุทธิ ส่งออก CSV และสำรอง JSON ข้อมูลเก็บในเบราว์เซอร์",
+      "description": "ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ในบัญชีเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ส่วน momo Shopping และ momo Shop+ กำลังพัฒนา ข้อมูลอยู่ในเบราว์เซอร์",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
@@ -106,14 +107,18 @@
       "softwareVersion": "0.1.8",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
-        "สแกนรายการซื้อจากหน้าการซื้อของฉัน",
-        "เติมรายละเอียดคำสั่งซื้อ: ตัวเลือกสินค้า ยอดที่ชำระ ช่องทางชำระเงิน เลขที่ใบกำกับภาษี",
-        "ค้นหาคำสั่งซื้อตามวันที่ สินค้า หมายเลขคำสั่งซื้อ หรือสถานะ",
-        "แนวโน้มการใช้จ่ายรายเดือนและคำสั่งซื้อที่ยอดสูงสุด",
-        "ส่งออก CSV กระทบยอด (UTF-8 พร้อม BOM เปิดใน Excel ได้ทันที)",
-        "ส่งออกและนำเข้า JSON สำรองคำสั่งซื้อ",
-        "เก็บข้อมูลใน IndexedDB ของเบราว์เซอร์เท่านั้น"
+        "บัญชีคำสั่งซื้อหลายแพลตฟอร์ม: Shopee ไต้หวันและ PChome 24h; momo Shopping และ momo Shop+ กำลังพัฒนา",
+        "Shopee: สแกนรายการการซื้อของฉันและเติมรายละเอียด",
+        "PChome 24h: เก็บหน้าค้นหาคำสั่งซื้อเป็นชุดและเติมรายละเอียด",
+        "รายละเอียดมีตัวเลือกสินค้า ยอดที่จ่าย วิธีชำระเงิน และเลขใบกำกับภาษี",
+        "วิเคราะห์ค่าใช้จ่าย: สัดส่วนแต่ละแพลตฟอร์มและแนวโน้มสุทธิ",
+        "กระทบยอดตามแพลตฟอร์ม วันที่ สถานะ และคำค้น",
+        "หักเงินคืนที่ยืนยันแล้วเป็นค่าใช้จ่ายสุทธิ",
+        "ส่งออก CSV กระทบยอด (UTF-8 พร้อม BOM เปิดใน Excel ได้)",
+        "ส่งออกและนำเข้าไฟล์สำรองคำสั่งซื้อ JSON",
+        "ข้อมูลเก็บเฉพาะใน IndexedDB ของเบราว์เซอร์"
       ],
+      "keywords": "ส่งออกประวัติ Shopee,ประวัติการซื้อ Shopee ไต้หวัน,ส่งออกคำสั่งซื้อ PChome 24h,momo shopping,บันทึกค่าใช้จ่ายช้อปออนไลน์ไต้หวัน,CSV กระทบยอด,ส่วนขยาย Chrome",
       "image": "https://shopee-expense.stack-base.com/site/assets/images/logo.svg",
       "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
       "installUrl": "https://shopee-expense.stack-base.com/th/#install",
@@ -134,8 +139,8 @@
     {
       "@type": "HowTo",
       "@id": "https://shopee-expense.stack-base.com/th/#howto",
-      "name": "วิธีส่งออกประวัติการซื้อ Shopee",
-      "description": "ใช้ส่วนขยาย Chrome บัญชีค่าใช้จ่ายช้อปปิ้ง เพื่อส่งออกประวัติการซื้อ Shopee ไต้หวันเป็น CSV กระทบยอด",
+      "name": "วิธีส่งออกประวัติการซื้อ Shopee และ PChome 24h",
+      "description": "ใช้ส่วนขยาย Chrome บัญชีค่าใช้จ่ายช้อปปิ้ง เปลี่ยนประวัติการซื้อ Shopee ไต้หวันและ PChome 24h เป็น CSV กระทบยอด",
       "inLanguage": "th",
       "tool": [
         {
@@ -153,20 +158,20 @@
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "สแกนรายการซื้อ",
-          "text": "เข้าสู่ระบบ Shopee ไต้หวัน เปิดแท็บทั้งหมดในการซื้อของฉัน แล้วคลิกสแกนรายการซื้อ (掃描購買清單) ในส่วนขยาย"
+          "name": "เก็บรายการคำสั่งซื้อ",
+          "text": "เข้าสู่ระบบ Shopee ไต้หวัน เปิดแท็บทั้งหมดในการซื้อของฉันแล้วกด “掃描購買清單” หรือเข้าสู่ระบบ PChome 24h แล้วกด “採集全部訂單頁面” ที่หน้าค้นหาคำสั่งซื้อ"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "เติมรายละเอียด",
-          "text": "คลิกเติมรายละเอียด (補齊明細) เพื่ออ่านตัวเลือกสินค้า ยอดที่ชำระ ช่องทางชำระเงิน และเลขที่ใบกำกับภาษีของแต่ละคำสั่งซื้อ"
+          "text": "กด “補齊明細” หรือ “補齊 PChome 訂單細項” เพื่ออ่านรายละเอียดแต่ละคำสั่งซื้อ: ตัวเลือกสินค้า ยอดที่จ่าย วิธีชำระเงิน และเลขใบกำกับภาษี"
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "ดาวน์โหลด CSV",
-          "text": "เปิดแดชบอร์ด (開啟管理後台) แล้วคลิกดาวน์โหลด CSV (下載對帳 CSV) ในแท็บคำสั่งซื้อ"
+          "text": "กด “後台” ที่มุมขวาบนของป๊อปอัป แล้วส่งออกรายการในหน้ากระทบยอด หรือดาวน์โหลดรายงานทั้งหมดในส่งออกและสำรอง"
         }
       ]
     },
@@ -177,98 +182,114 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "ส่งออกประวัติการซื้อ Shopee ได้ไหม",
+          "name": "ส่งออกประวัติการซื้อ Shopee ได้ไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Shopee ไม่มีฟีเจอร์ให้ผู้ซื้อดาวน์โหลดประวัติการซื้อ แต่ด้วย บัญชีค่าใช้จ่ายช้อปปิ้ง คุณส่งออกเป็น CSV กระทบยอด (หนึ่งแถวต่อสินค้า) และ JSON สำรองคำสั่งซื้อได้"
+            "text": "Shopee ไม่มีให้ผู้ซื้อดาวน์โหลดประวัติการซื้อ ด้วยบัญชีค่าใช้จ่ายช้อปปิ้ง คุณส่งออกเป็น CSV กระทบยอด (สินค้าละหนึ่งแถว) และไฟล์สำรอง JSON ได้"
           }
         },
         {
           "@type": "Question",
-          "name": "เปิดไฟล์ CSV ใน Excel ได้ไหม",
+          "name": "ส่งออกคำสั่งซื้อ PChome 24h ได้ด้วยไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ได้ ไฟล์ CSV ใช้ UTF-8 พร้อม BOM จึงเปิดใน Excel และ Google ชีตได้ทันทีและแสดงอักษรจีนถูกต้อง เหมาะกับการทำตาราง Pivot"
+            "text": "ได้ ที่หน้าค้นหาคำสั่งซื้อของ PChome กด “採集全部訂單頁面” เพื่อบันทึกเป็นชุด แล้วกด “補齊 PChome 訂單細項” เพื่ออ่านรายละเอียด คำสั่งซื้อ PChome และ Shopee อยู่ใน CSV เดียวกัน โดยคอลัมน์แรกระบุแพลตฟอร์ม"
           }
         },
         {
           "@type": "Question",
-          "name": "ดูได้อย่างไรว่าเดือนหนึ่งใช้จ่ายใน Shopee ไปเท่าไร",
+          "name": "รองรับ momo Shopping และ momo Shop+ ไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "เปิดหน้าภาพรวมในแดชบอร์ดแล้วเลือกเดือน จะเห็นยอดชำระรวม จำนวนคำสั่งซื้อ และกราฟแนวโน้ม เลือกหลายเดือนเพื่อเปรียบเทียบได้"
+            "text": "กำลังพัฒนา ตอนนี้ส่งออกได้เฉพาะข้อมูลดิบเพื่อทดสอบ และยังไม่นับในสถิติหรือ CSV เมื่อพร้อมจะรวมเข้าแดชบอร์ดเดียวกัน"
           }
         },
         {
           "@type": "Question",
-          "name": "ต้องให้รหัสผ่าน Shopee ไหม",
+          "name": "เปิด CSV ด้วย Excel ได้ไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ไม่ต้อง คุณเข้าสู่ระบบ Shopee ไต้หวันใน Chrome ตามปกติ ส่วนขยายอ่านข้อมูลจากหน้าการซื้อของฉันที่เข้าสู่ระบบอยู่แล้ว และจะไม่ขอหรือเก็บรหัสผ่าน"
+            "text": "ได้ CSV กระทบยอดเข้ารหัส UTF-8 พร้อม BOM จึงเปิดใน Excel และ Google Sheets ได้ทันทีและแสดงภาษาจีนถูกต้อง เหมาะสำหรับทำ PivotTable"
           }
         },
         {
           "@type": "Question",
-          "name": "ยอดรวมคำนวณอย่างไร",
+          "name": "จะรู้ได้อย่างไรว่าแต่ละเดือนใช้จ่ายแต่ละเว็บเท่าไร?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ยอดรวมคือผลรวมของยอดที่ชำระต่อคำสั่งซื้อ คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุจึงนับครั้งเดียว ค่าเริ่มต้นนับเฉพาะคำสั่งซื้อที่มีผล ได้แก่ ที่ต้องจัดส่ง ที่ต้องได้รับ จัดส่งสำเร็จ และสำเร็จแล้ว"
+            "text": "เปิดการวิเคราะห์ค่าใช้จ่ายในแดชบอร์ดแล้วเลือกเดือน จะเห็นสัดส่วนแต่ละแพลตฟอร์ม ยอดค่าใช้จ่ายสุทธิ และแนวโน้ม เลือกหลายเดือนเพื่อเปรียบเทียบได้"
           }
         },
         {
           "@type": "Question",
-          "name": "ยอดรวมหักเงินคืนแล้วหรือยัง",
+          "name": "ต้องให้รหัสผ่านไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ยอดสุทธิหักเงินคืนที่ยืนยันแล้ว ซิงก์เงินคืน Shopee ได้ และบันทึกเงินคืน PChome ด้วยตนเองได้"
+            "text": "ไม่ต้อง เข้าสู่ระบบ Shopee หรือ PChome ใน Chrome ตามปกติ ส่วนขยายอ่านหน้าคำสั่งซื้อที่เข้าสู่ระบบไว้ และไม่เคยขอหรือเก็บรหัสผ่าน"
           }
         },
         {
           "@type": "Question",
-          "name": "ทำไมบางคำสั่งซื้อถูกระบุว่าข้อมูลไม่ครบ",
+          "name": "ยอดใช้จ่ายรวมคำนวณอย่างไร?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "คือคำสั่งซื้อที่พบในรายการแต่ยังไม่ได้ดึงรายละเอียด เมื่อเติมรายละเอียดแล้วจะถูกนับในสถิติและการส่งออก"
+            "text": "รวมยอดที่จ่ายของแต่ละคำสั่งซื้อ นับคำสั่งซื้อละครั้งเดียวแม้มีหลายสินค้าหรือหลายพัสดุ จากนั้นหักเงินคืนที่ยืนยันแล้วเป็นค่าใช้จ่ายสุทธิ"
           }
         },
         {
           "@type": "Question",
-          "name": "รองรับคำสั่งซื้อย้อนหลังหลายพันรายการไหม",
+          "name": "หักเงินคืนหรือไม่?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "รองรับ ส่วนขยายอ่านเป็นรอบ ค่าเริ่มต้นสูงสุด 50 รายการต่อรอบ เมื่อหยุดให้คลิกสแกนต่อ ปรับหรือปิดการจำกัดได้ในการตั้งค่าขั้นสูง ถ้าหยุดกลางทาง รอบถัดไปจะทำต่อจากคิว"
+            "text": "หัก เงินคืนที่ยืนยันแล้วจะถูกหักจากยอดที่จ่าย การคืนสินค้าและเงินคืนของ Shopee ซิงก์จากป๊อปอัปได้ ส่วน PChome บันทึกในรายละเอียดคำสั่งซื้อได้"
           }
         },
         {
           "@type": "Question",
-          "name": "ช่องทางชำระเงินหรือเลขที่ใบกำกับภาษีว่างเปล่า",
+          "name": "ทำไมบางคำสั่งซื้อขึ้นว่าข้อมูลไม่ครบ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ใช้ฟังก์ชันดึงคำสั่งซื้อที่เก็บแล้วใหม่ในการตั้งค่าขั้นสูง จะเติมได้หรือไม่ขึ้นอยู่กับว่าหน้ารายละเอียดของ Shopee มีข้อมูลนั้นหรือเปล่า"
+            "text": "คำสั่งซื้อที่พบในรายการแต่ยังไม่ได้เติมรายละเอียดจะมีป้ายนี้ เมื่อเติมแล้วจะได้ข้อมูลสินค้าและการชำระเงิน ยอดเงินในรายการ PChome ใช้กระทบยอดไปก่อนได้"
           }
         },
         {
           "@type": "Question",
-          "name": "เปลี่ยนคอมพิวเตอร์แล้วข้อมูลยังอยู่ไหม",
+          "name": "จัดการคำสั่งซื้อเก่าหลายพันรายการได้ไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ข้อมูลอยู่ในเบราว์เซอร์เดิมและไม่ซิงค์อัตโนมัติ ก่อนเปลี่ยนเครื่อง ให้ส่งออก JSON สำรองคำสั่งซื้อและการตั้งค่าจากแท็บสำรองข้อมูล แล้วนำเข้าที่เครื่องใหม่"
+            "text": "ได้ ระบบอ่านเป็นชุด Shopee ค่าเริ่มต้นสูงสุด 50 รายการต่อรอบ (ปรับหรือปิดได้ในการตั้งค่าขั้นสูง) ส่วน PChome สูงสุด 10 รายการต่อชุด หากหยุด รอบถัดไปจะทำต่อ"
           }
         },
         {
           "@type": "Question",
-          "name": "รองรับ Shopee ประเทศไทยหรือเบราว์เซอร์อื่นไหม",
+          "name": "วิธีชำระเงินหรือเลขใบกำกับภาษีว่าง?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chrome รองรับ Shopee ไต้หวันและ PChome 24h ส่วน momo และ mo Shop+ ใช้ทดสอบการเก็บข้อมูลดิบเท่านั้น"
+            "text": "ใช้ “ดึงคำสั่งซื้อที่เก็บแล้วอีกครั้ง” ในการตั้งค่าขั้นสูง จะเติมได้หรือไม่ขึ้นกับว่าหน้ารายละเอียดของแพลตฟอร์มมีข้อมูลนั้นหรือไม่"
           }
         },
         {
           "@type": "Question",
-          "name": "มีค่าใช้จ่ายไหม",
+          "name": "เปลี่ยนคอมพิวเตอร์แล้วข้อมูลยังอยู่ไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ไม่มี บัญชีค่าใช้จ่ายช้อปปิ้ง ใช้ได้ฟรี และเปิดเผยซอร์สโค้ดบน GitHub"
+            "text": "ข้อมูลอยู่ในเบราว์เซอร์เดิมและไม่ซิงก์อัตโนมัติ ก่อนเปลี่ยนเครื่องให้ดาวน์โหลดไฟล์สำรองข้อมูลคำสั่งซื้อและการตั้งค่าในส่งออกและสำรอง แล้วนำเข้าในเครื่องใหม่"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "รองรับ Shopee ประเทศไทยหรือเบราว์เซอร์อื่นไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ตอนนี้รองรับ Shopee ไต้หวันและ PChome 24h บน Chrome ส่วน momo Shopping และ momo Shop+ กำลังพัฒนา Shopee ประเทศอื่นและเบราว์เซอร์อื่นยังไม่รองรับ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "มีค่าใช้จ่ายไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ไม่มี บัญชีค่าใช้จ่ายช้อปปิ้งใช้ฟรี และซอร์สโค้ดเปิดเผยบน GitHub"
           }
         }
       ]
@@ -295,6 +316,7 @@
   <div class="wrap site-header__inner">
     <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">บัญชีค่าใช้จ่ายช้อปปิ้ง</span></a>
     <nav class="site-nav" aria-label="เมนูหลัก">
+      <a class="site-nav__link" href="#platforms">แพลตฟอร์ม</a>
       <a class="site-nav__link" href="#features">ฟีเจอร์</a>
       <a class="site-nav__link" href="#how">วิธีใช้</a>
       <a class="site-nav__link" href="#privacy">ความเป็นส่วนตัว</a>
@@ -323,9 +345,9 @@
   <section class="hero" id="top">
     <div class="wrap hero__grid">
       <div>
-        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome · Shopee Taiwan · PChome 24h</p>
-        <h1 class="hero__title">จัดการคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h</h1>
-        <p class="hero__lead">ส่วนขยาย Chrome ฟรีสำหรับค้นหาคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h วิเคราะห์ยอดสุทธิ ส่งออก CSV และสำรอง JSON ข้อมูลเก็บในเบราว์เซอร์</p>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome · Shopee ไต้หวัน · PChome 24h · momo เร็ว ๆ นี้</p>
+        <h1 class="hero__title">คำสั่งซื้อ Shopee และ PChome ในบัญชีเดียว</h1>
+        <p class="hero__lead">ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ในแดชบอร์ดเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ข้อมูลอยู่ในเบราว์เซอร์ของคุณ</p>
         <div class="btn-group hero__cta">
           <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ติดตั้งฟรี</a>
           <a class="btn btn--ghost" href="#how">ดูวิธีการทำงาน</a>
@@ -339,10 +361,10 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" role="img" aria-label="ภาพตัวอย่างแดชบอร์ด แสดงยอดใช้จ่ายรวม จำนวนคำสั่งซื้อ กราฟแท่งยอดใช้จ่ายรายเดือน และคำสั่งซื้อล่าสุด">
+        <div class="mock" role="img" aria-label="ภาพจำลองแดชบอร์ด: วิเคราะห์ค่าใช้จ่าย แสดงยอดใช้จ่าย จำนวนคำสั่งซื้อ กราฟแท่งรายเดือน และคำสั่งซื้อล่าสุด">
           <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">บัญชีค่าใช้จ่ายช้อปปิ้ง</span></div>
           <div class="mock__body">
-            <div class="mock__tabs"><span class="mock__tab mock__tab--active">ภาพรวม</span><span class="mock__tab">คำสั่งซื้อ</span><span class="mock__tab">สำรองข้อมูล</span></div>
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">วิเคราะห์</span><span class="mock__tab">กระทบยอด</span><span class="mock__tab">ส่งออก</span></div>
             <div class="mock__stats">
               <div class="mock__stat mock__stat--featured"><small>ยอดใช้จ่ายรวม</small><strong>NT$12,486</strong></div>
               <div class="mock__stat"><small>คำสั่งซื้อ</small><strong>37</strong></div>
@@ -374,27 +396,44 @@
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">เคยเจอแบบนี้ไหม</p>
-        <h2 class="section-head__title" id="problem-title">Shopee ไม่มีปุ่ม “ดาวน์โหลดประวัติการซื้อ”</h2>
-        <p class="section-head__lead">ผู้ซื้อบน Shopee ไม่สามารถดาวน์โหลดประวัติการซื้อได้โดยตรง ถ้าจะจดรายจ่ายหรือกระทบยอด ต้องเปิดคำสั่งซื้อทีละรายการบนมือถือหรือคอมพิวเตอร์</p>
+        <h2 class="section-head__title" id="problem-title">เว็บช้อปปิ้งไม่มีปุ่ม “ดาวน์โหลดประวัติการใช้จ่าย”</h2>
+        <p class="section-head__lead">ทั้ง Shopee และ PChome ไม่มีให้ผู้ซื้อดาวน์โหลดประวัติการซื้อ หากต้องการจดบัญชีหรือกระทบยอด ต้องเข้าแต่ละเว็บแล้วเปิดคำสั่งซื้อทีละรายการ</p>
       </header>
       <ul class="pain-points">
         <li class="pain-points__item reveal"><h3 class="pain-points__title">ต้องแคปหน้าจอทีละรายการ</h3><p class="pain-points__text">เปิดคำสั่งซื้อทีละรายการ แคปหน้าจอ แล้วคัดลอกวันที่ สินค้า และยอดชำระลงสเปรดชีต</p></li>
         <li class="pain-points__item reveal"><h3 class="pain-points__title">ภาพแคปค้นหาไม่ได้</h3><p class="pain-points__text">เมื่อคำสั่งซื้อเยอะ ภาพแคปหน้าจอค้นหาและกรองได้ยาก และรวมยอดไม่ได้</p></li>
-        <li class="pain-points__item reveal"><h3 class="pain-points__title">ตกหล่นได้ง่าย</h3><p class="pain-points__text">เลื่อนย้อนหลังหลายสิบหน้า ยากที่จะมั่นใจว่าจดครบทุกรายการ</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">ตกหล่นได้ง่าย</h3><p class="pain-points__text">แต่ละเว็บมีรายการคำสั่งซื้อของตัวเอง เลื่อนย้อนหลายหน้าแล้วยากจะมั่นใจว่าจดครบทุกรายการ</p></li>
         <li class="pain-points__item reveal"><h3 class="pain-points__title">ยอดเดียวถูกนับซ้ำ</h3><p class="pain-points__text">คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุ มักถูกนับซ้ำเมื่อจดด้วยมือ</p></li>
         
       </ul>
       <div class="pain__card reveal">
-        <div class="statement" role="img" aria-label="ตัวอย่างใบแจ้งยอดบัตร: 05/12 Shopee NT$1,948">
+        <div class="statement" role="img" aria-label="ภาพจำลองใบแจ้งยอดบัตรเครดิต: 05/12 Shopee 1,948, 06/12 PChome 1,490">
           <div class="statement__row"><span>03/12 ซูเปอร์มาร์เก็ต</span><span>386</span></div>
           <div class="statement__row statement__row--hit"><span>05/12 Shopee</span><span>1,948</span></div>
-          <div class="statement__row"><span>06/12 รถไฟความเร็วสูง</span><span>1,490</span></div>
+          <div class="statement__row"><span>06/12 PChome</span><span>1,490</span></div>
         </div>
         <div>
-          <h3 class="pain__title">ใบแจ้งยอดเขียนแค่ “Shopee” แล้วนี่ซื้ออะไร</h3>
-          <p class="pain__text">เทียบวันที่ชำระและยอดเงินกับใบแจ้งยอด แล้วค้นหาจากวันที่ ชื่อสินค้า หรือหมายเลขคำสั่งซื้อ แดชบอร์ดจะแสดงคำสั่งซื้อที่ตรงกัน พร้อมร้านค้า ตัวเลือกสินค้า และยอดที่ชำระทั้งหมด</p>
+          <h3 class="pain__title">ใบแจ้งยอดเขียนแค่ “Shopee” หรือ “PChome” แล้วซื้ออะไรไป?</h3>
+          <p class="pain__text">จับคู่วันที่และยอดชำระกับใบแจ้งยอด แล้วค้นหาในแดชบอร์ดตามแพลตฟอร์ม วันที่ ชื่อสินค้า หรือเลขคำสั่งซื้อ เพื่อดูตัวเลือกสินค้าและยอดที่จ่ายทั้งคำสั่งซื้อ</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 支援平台 -->
+  <section class="section section--alt" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">แพลตฟอร์มที่รองรับ</p>
+        <h2 class="section-head__title" id="platforms-title">สี่เว็บช้อปปิ้งยอดนิยมในไต้หวัน ในบัญชีเดียว</h2>
+        <p class="section-head__lead">Shopee ไต้หวันและ PChome 24h รองรับเต็มรูปแบบแล้ว ส่วน momo Shopping และ momo Shop+ กำลังพัฒนา และจะรวมเข้าบัญชีเดียวกันเมื่อพร้อม</p>
+      </header>
+      <ul class="platform-grid">
+        <li class="platform reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">Shopee ไต้หวัน</h3><span class="platform__badge platform__badge--ready">รองรับแล้ว</span><p class="platform__text">สแกนรายการการซื้อของฉันแล้วเติมรายละเอียด เช่น ตัวเลือกสินค้า ยอดที่จ่าย วิธีชำระเงิน และเลขใบกำกับภาษี ซิงก์เงินคืนที่เสร็จแล้วได้</p></div></li>
+        <li class="platform reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h</h3><span class="platform__badge platform__badge--ready">รองรับแล้ว</span><p class="platform__text">เก็บคำสั่งซื้อทั้งหมดจากหน้าค้นหาคำสั่งซื้อเป็นชุด แล้วเติมรายละเอียดทีละรายการ บันทึกเงินคืนที่ยืนยันแล้วในรายละเอียดคำสั่งซื้อได้</p></div></li>
+        <li class="platform platform--soon reveal"><span class="platform__logo platform__logo--text" aria-hidden="true">m</span><div><h3 class="platform__name">momo Shopping</h3><span class="platform__badge">กำลังพัฒนา</span><p class="platform__text">กำลังพัฒนาการอ่านคำสั่งซื้อ ตอนนี้ส่งออกข้อมูลดิบเพื่อทดสอบได้ แต่ยังไม่นับรวมในสถิติ</p></div></li>
+        <li class="platform platform--soon reveal"><span class="platform__logo platform__logo--text" aria-hidden="true">m+</span><div><h3 class="platform__name">momo Shop+</h3><span class="platform__badge">กำลังพัฒนา</span><p class="platform__text">พัฒนาไปพร้อมกับ momo Shopping และจะแสดงในแดชบอร์ดเดียวกันเมื่อพร้อม</p></div></li>
+      </ul>
     </div>
   </section>
 
@@ -404,26 +443,26 @@
       <header class="section-head reveal">
         <p class="section-head__kicker">ฟีเจอร์เด่น</p>
         <h2 class="section-head__title">จดรายจ่าย กระทบยอด และทบทวนการใช้จ่ายในแดชบอร์ดเดียว</h2>
-        <p class="section-head__lead">ส่วนขยาย Chrome ฟรีสำหรับค้นหาคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h วิเคราะห์ยอดสุทธิ ส่งออก CSV และสำรอง JSON ข้อมูลเก็บในเบราว์เซอร์</p>
+        <p class="section-head__lead">คำสั่งซื้อ Shopee และ PChome ในแดชบอร์ดเดียว สำหรับจดบัญชี กระทบยอด และทบทวนค่าใช้จ่าย ข้อมูลอยู่ในเบราว์เซอร์</p>
       </header>
       <div class="feature-grid">
         <article class="feature reveal">
           <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
           <p class="feature__when">จดรายจ่ายประจำวัน</p>
           <h3 class="feature__title">ดาวน์โหลด CSV ลงสเปรดชีตได้เลย</h3>
-          <p class="feature__text">หนึ่งแถวต่อหนึ่งสินค้า จัดกลุ่มตามวันที่ ร้านค้า หรือสินค้าได้ทันที คำสั่งซื้อที่มีหลายสินค้าจะกรอกยอดชำระเพียงครั้งเดียว ยอดรวมจึงไม่ซ้ำ</p>
+          <p class="feature__text">สินค้าหนึ่งรายการต่อหนึ่งแถว คอลัมน์แรกเป็นแพลตฟอร์ม จัดค่าใช้จ่ายตามแพลตฟอร์ม วันที่ หรือสินค้าได้ คำสั่งซื้อที่มีหลายสินค้าจะกรอก “ยอดที่จ่าย (รวมได้)” เพียงครั้งเดียว</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
           <p class="feature__when">เมื่อใบแจ้งยอดบัตรมาถึง</p>
           <h3 class="feature__title">กรองตามช่วงเวลา เปิดดู แล้วกระทบยอด</h3>
-          <p class="feature__text">กรองตามวันที่สั่งซื้อ สินค้า หรือสถานะ เปิดคำสั่งซื้อเพื่อดูตัวเลือกสินค้า ค่าจัดส่ง ช่องทางชำระเงิน และเลขที่ใบกำกับภาษีที่ Shopee ให้มา</p>
+          <p class="feature__text">ในหน้ากระทบยอด กรองตามแพลตฟอร์ม วันที่ หรือสถานะ แล้วเปิดดูสินค้าหรือรายละเอียดทั้งคำสั่งซื้อ เช่น ตัวเลือก ค่าส่ง วิธีชำระเงิน และเลขใบกำกับภาษีที่แพลตฟอร์มให้มา</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">ติดตามการใช้จ่าย</p>
-          <h3 class="feature__title">เดือนนี้ใช้จ่ายใน Shopee ไปเท่าไร</h3>
-          <p class="feature__text">หน้าภาพรวมแสดงแนวโน้มการใช้จ่าย เดือนที่ใช้มากที่สุด และคำสั่งซื้อที่ยอดสูงสุด เลือกหลายเดือนเพื่อย้อนดูช่วงใดก็ได้</p>
+          <h3 class="feature__title">เดือนนี้ใช้จ่ายเว็บไหนมากที่สุด?</h3>
+          <p class="feature__text">การวิเคราะห์ค่าใช้จ่ายเปรียบเทียบสัดส่วนแต่ละแพลตฟอร์มและแนวโน้มค่าใช้จ่ายสุทธิ เลือกได้หลายเดือนเพื่อทบทวนช่วงใดก็ได้</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
@@ -445,9 +484,9 @@
           <p class="section-head__lead">บัตรของคุณถูกตัดตามยอดที่ชำระของทั้งคำสั่งซื้อ สถิติและ CSV จึงใช้ตัวเลขนี้ คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุจะไม่ถูกรวมซ้ำ</p>
         </header>
         <ul class="checklist">
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ยอดที่ชำระนับครั้งเดียว</h3><p class="checklist__text">ค่าจัดส่ง โค้ดส่วนลด และ Shopee Coins ใช้อธิบายส่วนต่าง แต่จะไม่ถูกบวกเพิ่มอีก</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ยอดที่ชำระนับครั้งเดียว</h3><p class="checklist__text">ค่าส่ง คูปอง และ Shopee Coins ใช้อธิบายส่วนต่าง จะไม่ถูกบวกซ้ำเข้ายอดที่จ่าย</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ตัดรายการซ้ำด้วย ID คำสั่งซื้อ</h3><p class="checklist__text">สแกนซ้ำหรือนำเข้าข้อมูลสำรองซ้ำ จำนวนคำสั่งซื้อจะไม่เพิ่ม การดึงข้อมูลใหม่จะอัปเดตคำสั่งซื้อเดิม</p></div></li>
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ไม่มีข้อมูลก็เว้นว่าง</h3><p class="checklist__text">ยอดสุทธิหักเงินคืนที่ยืนยันแล้ว ซิงก์เงินคืน Shopee ได้ และบันทึกเงินคืน PChome ด้วยตนเองได้</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">หักเงินคืนแยกต่างหาก</h3><p class="checklist__text">เงินคืนที่ยืนยันแล้วจะถูกหักจากยอดที่จ่ายเป็นค่าใช้จ่ายสุทธิ Shopee ซิงก์เงินคืนได้ ส่วน PChome บันทึกเงินคืนในรายละเอียดคำสั่งซื้อได้</p></div></li>
           
         </ul>
       </div>
@@ -468,24 +507,24 @@
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">เริ่มต้นใช้งาน</p>
-        <h2 class="section-head__title">สามขั้นตอน เปลี่ยนประวัติการซื้อเป็นสมุดบันทึก</h2>
-        <p class="section-head__lead">เข้าสู่ระบบ Shopee ไต้หวัน แล้วเปิดส่วนขยายจากแถบเครื่องมือ ครั้งต่อไป คำสั่งซื้อที่มีรายละเอียดแล้วจะถูกข้ามโดยอัตโนมัติ</p>
+        <h2 class="section-head__title">สามขั้นตอน เปลี่ยนประวัติการซื้อเป็นบัญชี</h2>
+        <p class="section-head__lead">เข้าสู่ระบบ Shopee ไต้หวันหรือ PChome 24h เปิดหน้าคำสั่งซื้อ แล้วเปิดส่วนขยายจากแถบเครื่องมือ ครั้งต่อไปคำสั่งซื้อที่มีรายละเอียดแล้วจะถูกข้าม</p>
       </header>
       <ol class="steps">
         <li class="step reveal">
           <h3 class="step__title">ค้นหาคำสั่งซื้อ</h3>
-          <p class="step__text">เปิดแท็บทั้งหมดในการซื้อของฉัน (我的購買) แล้วเริ่มสแกน คำสั่งซื้อที่พบจะถูกบันทึกไว้ในเครื่องก่อน ครั้งต่อไปคลิกเดียวก็เพิ่มคำสั่งซื้อใหม่ได้</p>
+          <p class="step__text">ใน Shopee เปิดแท็บทั้งหมดในการซื้อของฉันแล้วกด “掃描購買清單” ใน PChome กด “採集全部訂單頁面” ที่หน้าค้นหาคำสั่งซื้อ คำสั่งซื้อจะถูกเก็บไว้ในเครื่อง</p>
           <span class="step__pill" lang="zh-Hant-TW">掃描購買清單</span>
         </li>
         <li class="step reveal">
           <h3 class="step__title">เติมรายละเอียด</h3>
-          <p class="step__text">ส่วนขยายจะอ่านรายละเอียดของแต่ละคำสั่งซื้อ ได้แก่ ตัวเลือกสินค้า ยอดที่ชำระ ช่องทางชำระเงิน และเลขที่ใบกำกับภาษี หยุดเมื่อไรก็ได้ แม้ปิดเบราว์เซอร์ รอบถัดไปจะทำต่อจากคิวโดยไม่ต้องเลื่อนรายการจากด้านบนใหม่</p>
+          <p class="step__text">เครื่องมือจะเปิดคำสั่งซื้อที่รอเติมทีละรายการเพื่ออ่านตัวเลือกสินค้า ยอดที่จ่าย วิธีชำระเงิน และเลขใบกำกับภาษี หากหยุดกลางทางหรือเปิดเบราว์เซอร์ใหม่ รอบถัดไปจะทำต่อ</p>
           <span class="step__pill" lang="zh-Hant-TW">補齊明細</span>
         </li>
         <li class="step reveal">
           <h3 class="step__title">ตรวจสอบและส่งออก</h3>
-          <p class="step__text">เปิดแดชบอร์ดเพื่อดูภาพรวมและรายการคำสั่งซื้อ แล้วดาวน์โหลด CSV กระทบยอดหรือไฟล์สำรอง JSON เมื่อต้องการ</p>
-          <span class="step__pill" lang="zh-Hant-TW">開啟管理後台</span>
+          <p class="step__text">กด “後台” (แดชบอร์ด) ที่มุมขวาบนของป๊อปอัป เพื่อดูการวิเคราะห์และกระทบยอด แล้วดาวน์โหลด CSV หรือส่งออกไฟล์สำรอง JSON</p>
+          <span class="step__pill" lang="zh-Hant-TW">後台</span>
         </li>
         
       </ol>
@@ -504,24 +543,24 @@
         <article class="file-card reveal">
           <span class="file-card__ext tone-green">.CSV</span>
           <h3 class="file-card__title">CSV กระทบยอด</h3>
-          <p class="file-card__text">เหมาะกับการจดรายจ่ายและตาราง Pivot เปิดใน Excel ได้ทันที หนึ่งแถวต่อหนึ่งสินค้า สามคอลัมน์แรกคือหมายเลขคำสั่งซื้อ วันที่ และสถานะ ยอดที่ชำระกรอกครั้งเดียวต่อคำสั่งซื้อ หัวคอลัมน์เป็นภาษาจีนตัวเต็ม</p>
-<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
-2412…A1,2026-12-05,訂單已完成,…,1290
-2412…A1,2026-12-05,訂單已完成,…,
-2412…B7,2026-12-02,待收貨,…,658</pre>
-          <p class="file-card__where">คำสั่งซื้อ (訂單明細) → ดาวน์โหลด CSV</p>
+          <p class="file-card__text">เหมาะสำหรับจดบัญชีและทำ PivotTable เปิดใน Excel ได้ทันที สินค้าหนึ่งรายการต่อแถว คอลัมน์แรกเป็นแพลตฟอร์ม และแยกคอลัมน์ยอดที่จ่าย เงินคืน และค่าใช้จ่ายสุทธิ ยอดที่จ่ายแสดงครั้งเดียวต่อคำสั่งซื้อ</p>
+<pre class="csv-preview" lang="zh-Hant-TW">購物平台,訂單編號,訂單日期,訂單狀態,實付金額（可加總）,…
+蝦皮購物,2412…A1,2026-12-05,訂單已完成,1290,…
+蝦皮購物,2412…A1,2026-12-05,訂單已完成,,…
+PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
+          <p class="file-card__where">กระทบยอด → ส่งออกรายการนี้หรือคำสั่งซื้อที่เลือก</p>
         </article>
         <article class="file-card reveal">
           <span class="file-card__ext tone-orange">.JSON</span>
           <h3 class="file-card__title">สำรองคำสั่งซื้อ</h3>
           <p class="file-card__text">เก็บคำสั่งซื้อ สินค้า รหัสอ้างอิง รหัสสถานะ และค่าจัดส่ง การนำเข้าจะรวมตาม ID คำสั่งซื้อและเก็บข้อมูลที่ใหม่กว่า ไม่ต้องกังวลเรื่องรายการซ้ำ</p>
-          <p class="file-card__where">สำรองข้อมูล (備份與還原) → ส่งออก / นำเข้าข้อมูลสำรองคำสั่งซื้อ</p>
+          <p class="file-card__where">ส่งออกและสำรอง → สำรองข้อมูลคำสั่งซื้อ</p>
         </article>
         <article class="file-card reveal">
           <span class="file-card__ext tone-indigo">.JSON</span>
           <h3 class="file-card__title">การตั้งค่า</h3>
           <p class="file-card__text">เก็บธีม การจำกัดการสแกน และจำนวนต่อรอบ ย้ายเฉพาะการตั้งค่า หรือกู้คืนเฉพาะคำสั่งซื้อก็ได้</p>
-          <p class="file-card__where">สำรองข้อมูล (備份與還原) → ส่งออก / นำเข้าการตั้งค่า</p>
+          <p class="file-card__where">ส่งออกและสำรอง → สำรองการตั้งค่า</p>
         </article>
       </div>
     </div>
@@ -544,7 +583,7 @@
           <h2 class="section-head__title">สี่เหตุผลที่ใช้งานได้อย่างสบายใจ</h2>
         </header>
         <ul class="checklist">
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">บัญชีค่าใช้จ่ายช้อปปิ้ง</h3><p class="checklist__text">Chrome รองรับ Shopee ไต้หวันและ PChome 24h ส่วน momo และ mo Shop+ ใช้ทดสอบการเก็บข้อมูลดิบเท่านั้น</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ไม่ต้องใช้รหัสผ่าน</h3><p class="checklist__text">เข้าสู่ระบบ Shopee หรือ PChome ใน Chrome ตามปกติ เครื่องมืออ่านเฉพาะหน้าคำสั่งซื้อที่คุณเข้าสู่ระบบไว้ และไม่เคยขอหรือเก็บรหัสผ่าน</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">เก็บไว้ในเครื่อง</h3><p class="checklist__text">คำสั่งซื้ออยู่ใน IndexedDB ส่วนการตั้งค่าใช้พื้นที่จัดเก็บในเครื่องของส่วนขยาย Chrome</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ไฟล์ส่งออกอยู่กับคุณ</h3><p class="checklist__text">ไฟล์ CSV และ JSON ดาวน์โหลดลงเครื่องของคุณ อาจมีรายละเอียดการซื้อและเลขที่ใบกำกับภาษี โปรดเก็บรักษาให้ดี</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">เปิดเผยซอร์สโค้ด</h3><p class="checklist__text">โค้ดอยู่บน GitHub ใคร ๆ ก็ตรวจสอบได้ว่าส่วนขยายทำอะไรบ้าง</p></div></li>
@@ -576,7 +615,7 @@
           </div>
           <dl class="install__meta">
             <dt>เบราว์เซอร์</dt><dd>Google Chrome (Manifest V3)</dd>
-            <dt>เว็บไซต์ที่รองรับ</dt><dd>Shopee Taiwan · PChome 24h</dd>
+            <dt>เว็บไซต์ที่รองรับ</dt><dd>Shopee ไต้หวัน · PChome 24h · momo เร็ว ๆ นี้</dd>
             <dt>หน้าจอ</dt><dd>ภาษาจีนตัวเต็ม</dd>
             <dt>เวอร์ชัน</dt><dd>v0.1.8</dd>
             
@@ -592,17 +631,17 @@
       <header class="section-head reveal">
         <p class="section-head__kicker">วิธีที่ง่ายกว่า</p>
         <h2 class="section-head__title" id="compare-title">เลิกแคปหน้าจอและคัดลอกด้วยมือ</h2>
-        <p class="section-head__lead">หน้าการซื้อของฉันเหมาะกับการดูคำสั่งซื้อทีละรายการ แต่เมื่อต้องจดรายจ่ายหรือกระทบยอด ส่วนขยายช่วยประหยัดเวลาเลื่อนหาและคัดลอก</p>
+        <p class="section-head__lead">หน้าคำสั่งซื้อของแต่ละเว็บเหมาะกับการดูทีละรายการ เมื่อต้องจดบัญชีหรือกระทบยอดข้ามเว็บ ส่วนขยายช่วยประหยัดเวลาค้นหาและคัดลอก</p>
       </header>
       <div class="compare reveal">
         <table class="compare__table">
-          <caption class="visually-hidden">เปรียบเทียบการจดคำสั่งซื้อ Shopee ด้วยมือกับ บัญชีค่าใช้จ่ายช้อปปิ้ง</caption>
+          <caption class="visually-hidden">เปรียบเทียบการจัดการคำสั่งซื้อออนไลน์ด้วยมือกับบัญชีค่าใช้จ่ายช้อปปิ้ง</caption>
           <thead>
             <tr><th scope="col">สิ่งที่ต้องทำ</th><th scope="col">แคปหน้าจอเอง</th><th scope="col" class="compare__ours">บัญชีค่าใช้จ่ายช้อปปิ้ง</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">หาว่ายอดตัดเงินนี้ซื้ออะไร</th><td>เลื่อนทีละหน้า เปิดทีละคำสั่งซื้อ</td><td class="compare__ours">ค้นจากวันที่ สินค้า หรือหมายเลขคำสั่งซื้อ</td></tr>
-            <tr><th scope="row">ยอดใช้จ่าย Shopee รายเดือน</th><td>รวมเอง เสี่ยงนับซ้ำหรือตกหล่น</td><td class="compare__ours">คำนวณอัตโนมัติ นับครั้งเดียวต่อคำสั่งซื้อ</td></tr>
+            <tr><th scope="row">หาว่ายอดตัดเงินนี้ซื้ออะไร</th><td>เข้าแต่ละเว็บแล้วเลื่อนย้อนทีละหน้า</td><td class="compare__ours">ค้นหาตามแพลตฟอร์ม วันที่ สินค้า หรือเลขคำสั่งซื้อ</td></tr>
+            <tr><th scope="row">ค่าใช้จ่ายรายเดือนของแต่ละเว็บ</th><td>รวมเอง เสี่ยงนับซ้ำหรือตกหล่น</td><td class="compare__ours">คำนวณตามแพลตฟอร์ม นับคำสั่งซื้อละครั้งเดียว</td></tr>
             <tr><th scope="row">นำเข้า Excel</th><td>คัดลอกจากภาพแคปด้วยมือ</td><td class="compare__ours">CSV ในคลิกเดียว หนึ่งแถวต่อสินค้า</td></tr>
             <tr><th scope="row">ช่องทางชำระเงิน เลขที่ใบกำกับภาษี</th><td>เปิดรายละเอียดทีละคำสั่งซื้อ</td><td class="compare__ours">รวมไว้ในตารางเดียว</td></tr>
             <tr><th scope="row">เก็บข้อมูลเมื่อเปลี่ยนเครื่อง</th><td>โฟลเดอร์ที่เต็มไปด้วยภาพแคป</td><td class="compare__ours">สำรองเป็น JSON แล้วนำเข้าเครื่องใหม่</td></tr>
@@ -622,52 +661,60 @@
       </header>
       <div class="faq">
         <details class="faq__item reveal">
-          <summary class="faq__q">ส่งออกประวัติการซื้อ Shopee ได้ไหม</summary>
-          <p class="faq__a">Shopee ไม่มีฟีเจอร์ให้ผู้ซื้อดาวน์โหลดประวัติการซื้อ แต่ด้วย บัญชีค่าใช้จ่ายช้อปปิ้ง คุณส่งออกเป็น CSV กระทบยอด (หนึ่งแถวต่อสินค้า) และ JSON สำรองคำสั่งซื้อได้</p>
+          <summary class="faq__q">ส่งออกประวัติการซื้อ Shopee ได้ไหม?</summary>
+          <p class="faq__a">Shopee ไม่มีให้ผู้ซื้อดาวน์โหลดประวัติการซื้อ ด้วยบัญชีค่าใช้จ่ายช้อปปิ้ง คุณส่งออกเป็น CSV กระทบยอด (สินค้าละหนึ่งแถว) และไฟล์สำรอง JSON ได้</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">เปิดไฟล์ CSV ใน Excel ได้ไหม</summary>
-          <p class="faq__a">ได้ ไฟล์ CSV ใช้ UTF-8 พร้อม BOM จึงเปิดใน Excel และ Google ชีตได้ทันทีและแสดงอักษรจีนถูกต้อง เหมาะกับการทำตาราง Pivot</p>
+          <summary class="faq__q">ส่งออกคำสั่งซื้อ PChome 24h ได้ด้วยไหม?</summary>
+          <p class="faq__a">ได้ ที่หน้าค้นหาคำสั่งซื้อของ PChome กด “採集全部訂單頁面” เพื่อบันทึกเป็นชุด แล้วกด “補齊 PChome 訂單細項” เพื่ออ่านรายละเอียด คำสั่งซื้อ PChome และ Shopee อยู่ใน CSV เดียวกัน โดยคอลัมน์แรกระบุแพลตฟอร์ม</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">ดูได้อย่างไรว่าเดือนหนึ่งใช้จ่ายใน Shopee ไปเท่าไร</summary>
-          <p class="faq__a">เปิดหน้าภาพรวมในแดชบอร์ดแล้วเลือกเดือน จะเห็นยอดชำระรวม จำนวนคำสั่งซื้อ และกราฟแนวโน้ม เลือกหลายเดือนเพื่อเปรียบเทียบได้</p>
+          <summary class="faq__q">รองรับ momo Shopping และ momo Shop+ ไหม?</summary>
+          <p class="faq__a">กำลังพัฒนา ตอนนี้ส่งออกได้เฉพาะข้อมูลดิบเพื่อทดสอบ และยังไม่นับในสถิติหรือ CSV เมื่อพร้อมจะรวมเข้าแดชบอร์ดเดียวกัน</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">ต้องให้รหัสผ่าน Shopee ไหม</summary>
-          <p class="faq__a">ไม่ต้อง คุณเข้าสู่ระบบ Shopee ไต้หวันใน Chrome ตามปกติ ส่วนขยายอ่านข้อมูลจากหน้าการซื้อของฉันที่เข้าสู่ระบบอยู่แล้ว และจะไม่ขอหรือเก็บรหัสผ่าน</p>
+          <summary class="faq__q">เปิด CSV ด้วย Excel ได้ไหม?</summary>
+          <p class="faq__a">ได้ CSV กระทบยอดเข้ารหัส UTF-8 พร้อม BOM จึงเปิดใน Excel และ Google Sheets ได้ทันทีและแสดงภาษาจีนถูกต้อง เหมาะสำหรับทำ PivotTable</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">ยอดรวมคำนวณอย่างไร</summary>
-          <p class="faq__a">ยอดรวมคือผลรวมของยอดที่ชำระต่อคำสั่งซื้อ คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุจึงนับครั้งเดียว ค่าเริ่มต้นนับเฉพาะคำสั่งซื้อที่มีผล ได้แก่ ที่ต้องจัดส่ง ที่ต้องได้รับ จัดส่งสำเร็จ และสำเร็จแล้ว</p>
+          <summary class="faq__q">จะรู้ได้อย่างไรว่าแต่ละเดือนใช้จ่ายแต่ละเว็บเท่าไร?</summary>
+          <p class="faq__a">เปิดการวิเคราะห์ค่าใช้จ่ายในแดชบอร์ดแล้วเลือกเดือน จะเห็นสัดส่วนแต่ละแพลตฟอร์ม ยอดค่าใช้จ่ายสุทธิ และแนวโน้ม เลือกหลายเดือนเพื่อเปรียบเทียบได้</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">ยอดรวมหักเงินคืนแล้วหรือยัง</summary>
-          <p class="faq__a">ยอดสุทธิหักเงินคืนที่ยืนยันแล้ว ซิงก์เงินคืน Shopee ได้ และบันทึกเงินคืน PChome ด้วยตนเองได้</p>
+          <summary class="faq__q">ต้องให้รหัสผ่านไหม?</summary>
+          <p class="faq__a">ไม่ต้อง เข้าสู่ระบบ Shopee หรือ PChome ใน Chrome ตามปกติ ส่วนขยายอ่านหน้าคำสั่งซื้อที่เข้าสู่ระบบไว้ และไม่เคยขอหรือเก็บรหัสผ่าน</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">ทำไมบางคำสั่งซื้อถูกระบุว่าข้อมูลไม่ครบ</summary>
-          <p class="faq__a">คือคำสั่งซื้อที่พบในรายการแต่ยังไม่ได้ดึงรายละเอียด เมื่อเติมรายละเอียดแล้วจะถูกนับในสถิติและการส่งออก</p>
+          <summary class="faq__q">ยอดใช้จ่ายรวมคำนวณอย่างไร?</summary>
+          <p class="faq__a">รวมยอดที่จ่ายของแต่ละคำสั่งซื้อ นับคำสั่งซื้อละครั้งเดียวแม้มีหลายสินค้าหรือหลายพัสดุ จากนั้นหักเงินคืนที่ยืนยันแล้วเป็นค่าใช้จ่ายสุทธิ</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">รองรับคำสั่งซื้อย้อนหลังหลายพันรายการไหม</summary>
-          <p class="faq__a">รองรับ ส่วนขยายอ่านเป็นรอบ ค่าเริ่มต้นสูงสุด 50 รายการต่อรอบ เมื่อหยุดให้คลิกสแกนต่อ ปรับหรือปิดการจำกัดได้ในการตั้งค่าขั้นสูง ถ้าหยุดกลางทาง รอบถัดไปจะทำต่อจากคิว</p>
+          <summary class="faq__q">หักเงินคืนหรือไม่?</summary>
+          <p class="faq__a">หัก เงินคืนที่ยืนยันแล้วจะถูกหักจากยอดที่จ่าย การคืนสินค้าและเงินคืนของ Shopee ซิงก์จากป๊อปอัปได้ ส่วน PChome บันทึกในรายละเอียดคำสั่งซื้อได้</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">ช่องทางชำระเงินหรือเลขที่ใบกำกับภาษีว่างเปล่า</summary>
-          <p class="faq__a">ใช้ฟังก์ชันดึงคำสั่งซื้อที่เก็บแล้วใหม่ในการตั้งค่าขั้นสูง จะเติมได้หรือไม่ขึ้นอยู่กับว่าหน้ารายละเอียดของ Shopee มีข้อมูลนั้นหรือเปล่า</p>
+          <summary class="faq__q">ทำไมบางคำสั่งซื้อขึ้นว่าข้อมูลไม่ครบ?</summary>
+          <p class="faq__a">คำสั่งซื้อที่พบในรายการแต่ยังไม่ได้เติมรายละเอียดจะมีป้ายนี้ เมื่อเติมแล้วจะได้ข้อมูลสินค้าและการชำระเงิน ยอดเงินในรายการ PChome ใช้กระทบยอดไปก่อนได้</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">เปลี่ยนคอมพิวเตอร์แล้วข้อมูลยังอยู่ไหม</summary>
-          <p class="faq__a">ข้อมูลอยู่ในเบราว์เซอร์เดิมและไม่ซิงค์อัตโนมัติ ก่อนเปลี่ยนเครื่อง ให้ส่งออก JSON สำรองคำสั่งซื้อและการตั้งค่าจากแท็บสำรองข้อมูล แล้วนำเข้าที่เครื่องใหม่</p>
+          <summary class="faq__q">จัดการคำสั่งซื้อเก่าหลายพันรายการได้ไหม?</summary>
+          <p class="faq__a">ได้ ระบบอ่านเป็นชุด Shopee ค่าเริ่มต้นสูงสุด 50 รายการต่อรอบ (ปรับหรือปิดได้ในการตั้งค่าขั้นสูง) ส่วน PChome สูงสุด 10 รายการต่อชุด หากหยุด รอบถัดไปจะทำต่อ</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">รองรับ Shopee ประเทศไทยหรือเบราว์เซอร์อื่นไหม</summary>
-          <p class="faq__a">Chrome รองรับ Shopee ไต้หวันและ PChome 24h ส่วน momo และ mo Shop+ ใช้ทดสอบการเก็บข้อมูลดิบเท่านั้น</p>
+          <summary class="faq__q">วิธีชำระเงินหรือเลขใบกำกับภาษีว่าง?</summary>
+          <p class="faq__a">ใช้ “ดึงคำสั่งซื้อที่เก็บแล้วอีกครั้ง” ในการตั้งค่าขั้นสูง จะเติมได้หรือไม่ขึ้นกับว่าหน้ารายละเอียดของแพลตฟอร์มมีข้อมูลนั้นหรือไม่</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">มีค่าใช้จ่ายไหม</summary>
-          <p class="faq__a">ไม่มี บัญชีค่าใช้จ่ายช้อปปิ้ง ใช้ได้ฟรี และเปิดเผยซอร์สโค้ดบน GitHub</p>
+          <summary class="faq__q">เปลี่ยนคอมพิวเตอร์แล้วข้อมูลยังอยู่ไหม?</summary>
+          <p class="faq__a">ข้อมูลอยู่ในเบราว์เซอร์เดิมและไม่ซิงก์อัตโนมัติ ก่อนเปลี่ยนเครื่องให้ดาวน์โหลดไฟล์สำรองข้อมูลคำสั่งซื้อและการตั้งค่าในส่งออกและสำรอง แล้วนำเข้าในเครื่องใหม่</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">รองรับ Shopee ประเทศไทยหรือเบราว์เซอร์อื่นไหม?</summary>
+          <p class="faq__a">ตอนนี้รองรับ Shopee ไต้หวันและ PChome 24h บน Chrome ส่วน momo Shopping และ momo Shop+ กำลังพัฒนา Shopee ประเทศอื่นและเบราว์เซอร์อื่นยังไม่รองรับ</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">มีค่าใช้จ่ายไหม?</summary>
+          <p class="faq__a">ไม่มี บัญชีค่าใช้จ่ายช้อปปิ้งใช้ฟรี และซอร์สโค้ดเปิดเผยบน GitHub</p>
         </details>
         
       </div>
@@ -695,6 +742,7 @@
     <div class="site-footer__top">
       <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">บัญชีค่าใช้จ่ายช้อปปิ้ง</a>
       <nav class="site-footer__nav" aria-label="เมนูท้ายหน้า">
+        <a href="#platforms">แพลตฟอร์ม</a>
         <a href="#features">ฟีเจอร์</a>
         <a href="#how">วิธีใช้</a>
         <a href="#privacy">ความเป็นส่วนตัว</a>
@@ -703,7 +751,7 @@
       </nav>
     </div>
     <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th" aria-current="page">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
-    <p class="site-footer__legal">โปรเจกต์อิสระที่เปิดเผยซอร์สโค้ด ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Shopee “Shopee” และ “蝦皮” เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย เมื่อแจ้งปัญหา โปรดปิดบังหมายเลขคำสั่งซื้อ ที่อยู่ เบอร์โทรศัพท์ และรหัสรับสินค้าก่อน</p>
+    <p class="site-footer__legal">โปรเจกต์อิสระที่เปิดเผยซอร์สโค้ด ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Shopee, PChome Online หรือ momo ชื่อและเครื่องหมายการค้าของแพลตฟอร์มเป็นของเจ้าของแต่ละราย เมื่อรายงานปัญหา โปรดปิดเลขคำสั่งซื้อ ที่อยู่ เบอร์โทร และรหัสรับสินค้าก่อน</p>
     <p class="site-footer__updated">อัปเดตล่าสุด: <time datetime="2026-12-13">13 ธันวาคม 2569</time> · v0.1.8</p>
   </div>
 </footer>

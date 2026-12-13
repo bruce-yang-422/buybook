@@ -13,7 +13,14 @@
   <img src="https://img.shields.io/badge/Storage-IndexedDB-4B5563?style=flat-square" alt="IndexedDB">
 </p>
 
-把蝦皮購物與 PChome 24h 的訂單整理成可搜尋的本機帳本，方便記帳和對帳。管理後台提供跨平台統計、訂單明細、CSV 和備份 JSON。momo 購物與 momo 店+ 目前可匯出原始攔截資料供開發測試。
+把台灣常用電商的訂單整理成可搜尋的本機帳本，方便記帳和對帳。管理後台提供跨平台統計、訂單明細、CSV 和備份 JSON。
+
+| 平台 | 狀態 | 可以做什麼 |
+| --- | --- | --- |
+| 蝦皮購物（台灣） | ✅ 已支援 | 掃描購買清單、補齊明細、更新近期訂單、同步已完成退款 |
+| PChome 24h | ✅ 已支援 | 分批採集訂單查詢頁、逐筆補齊細項、手動登記已確認退款 |
+| momo 購物 | 🚧 開發中 | 目前可匯出原始攔截資料供開發測試，尚不計入統計 |
+| momo 店+ | 🚧 開發中 | 同上 |
 
 <p align="center">
   <b>官網</b>：
@@ -32,7 +39,7 @@
 1. 複製或下載本儲存庫的原始碼。本頁的多平台操作以目前原始碼為準。舊版 [v0.1.0 ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1)提供蝦皮功能。
 2. 在 Chrome 開啟 `chrome://extensions/`，啟用右上角的「開發人員模式」。
 3. 點選「載入未封裝項目」，選擇解壓後內含 `manifest.json` 的資料夾。若使用 Git 複製原始碼，請選擇 [browser-extension/](./browser-extension/)。
-4. 從 Chrome 工具列的擴充功能選單開啟「蝦皮消費紀錄採集」。
+4. 從 Chrome 工具列的擴充功能選單開啟「電商消費帳本」。
 
 擴充功能可直接載入，無需安裝 Python 或執行建置指令。
 

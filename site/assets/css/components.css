@@ -100,6 +100,24 @@
 .statement__row { display: flex; justify-content: space-between; gap: 24px; padding: 3px 0; color: var(--muted); }
 .statement__row--hit { margin: 2px -8px; padding: 3px 8px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-ink); font-weight: 700; }
 
+/* ===== 支援平台 ===== */
+.platform-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 0; list-style: none; }
+.platform {
+  display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+}
+.platform--soon { background: var(--surface-muted); box-shadow: none; }
+.platform__logo { width: 44px; height: 44px; border-radius: 12px; }
+.platform__logo--text { display: grid; place-items: center; background: #d6006f; color: #fff; font-weight: 900; font-size: 1.05rem; }
+.platform--soon .platform__logo--text { opacity: .7; }
+.platform__name { font-size: 1.12rem; font-weight: 800; }
+.platform__badge {
+  display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 99px;
+  background: var(--amber-soft); color: var(--amber); font-size: .78rem; font-weight: 700;
+}
+.platform__badge--ready { background: var(--green-soft); color: var(--green-ink); }
+.platform__text { margin-top: 10px; color: var(--muted); font-size: .94rem; }
+
 /* ===== 功能 ===== */
 .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .feature {
@@ -249,6 +267,7 @@
   .accuracy { grid-template-columns: 1fr; }
   .pain-points { grid-template-columns: 1fr 1fr; }
   .file-grid { grid-template-columns: 1fr; }
+  .platform-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
   .hero__eyebrow { border-radius: 14px; font-size: .82rem; }
@@ -261,6 +280,7 @@
   .pain__card { grid-template-columns: 1fr; padding: 24px; }
   .statement { min-width: 0; }
   .pain-points { grid-template-columns: 1fr; }
+  .platform-grid { grid-template-columns: 1fr; }
   .float-chip { display: none; }
   .mock__stats { grid-template-columns: 1fr 1fr; }
   .mock__stat:last-child { display: none; }

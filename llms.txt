@@ -1,17 +1,29 @@
 # 電商消費帳本 | E-commerce Expense Ledger
 
-> 免費、開源的 Chrome 擴充功能。將蝦皮台灣與 PChome 24h 訂單整理成瀏覽器本機帳本，提供消費分析、訂單對帳、CSV 與 JSON 備份。
+> 免費、原始碼公開的 Chrome 擴充功能。把台灣電商的訂單整理成瀏覽器本機帳本，提供跨平台消費分析、訂單對帳、對帳 CSV 與 JSON 備份。已支援蝦皮購物（台灣）與 PChome 24h；momo 購物與 momo 店+ 開發中。
 
-> A free, open-source Chrome extension for Shopee Taiwan and PChome 24h order reconciliation, net spending analysis, CSV export, and JSON backup. Orders stay in the browser.
+> A free Chrome extension with public source code that turns Taiwan online shopping orders into a local ledger in the browser: cross-platform spending analysis, order reconciliation, reconciliation CSV export and JSON backup. Supports Shopee Taiwan and PChome 24h; momo Shopping and momo Shop+ are in development.
 
-## 支援範圍與使用方式
+## 支援平台 Supported platforms
 
-- 蝦皮台灣可掃描購買清單、補明細、更新近期訂單與同步已完成退款。
-- PChome 24h 可分批採集訂單主檔，再逐筆開頁補明細。已確認退款可手動登記。
-- momo 購物與 mo 店+ 目前僅供原始攔截測試。正式訂單解析仍待樣本。
-- 淨支出扣除已確認退款，整單金額只計一次。對帳 CSV 可依篩選結果、勾選訂單或全部本機訂單主檔匯出。
-- 使用已登入的購物網站。訂單保存在 IndexedDB，偏好保存在擴充功能的本機儲存。通用原始攔截功能可觀察 HTTP／HTTPS 頁面回應，匯出為本機測試檔。
-- 安裝時下載並解壓原始碼，於 chrome://extensions/ 啟用開發人員模式，載入 browser-extension。舊版 v0.1.0 ZIP 屬於蝦皮版本。
+| 平台 Platform | 狀態 Status | 功能 What it does |
+| --- | --- | --- |
+| 蝦皮購物（Shopee Taiwan） | 已支援 Supported | 掃描「我的購買」清單、補齊明細（商品規格、實付金額、付款方式、發票號碼）、更新近期訂單、同步已完成退款 |
+| PChome 24h | 已支援 Supported | 在訂單查詢頁分批採集全部訂單（每批最多 10 筆），逐筆補齊細項；已確認退款可在訂單明細手動登記 |
+| momo 購物（momo Shopping） | 開發中 In development | 目前只能匯出原始攔截資料供開發測試，不計入統計與 CSV |
+| momo 店+（momo Shop+） | 開發中 In development | 同上 |
+
+不支援其他國家的蝦皮，也不支援 Chrome 以外的瀏覽器。Shopee outside Taiwan and browsers other than Chrome are not supported.
+
+## 重點事實 Key facts
+
+- 淨支出 = 整單實付 − 已確認退款；同一筆訂單即使有多項商品或多個包裹，實付金額只計一次。
+- 管理後台有「消費分析」（各平台花費占比、淨支出趨勢）與「訂單對帳」（依平台、日期、狀態篩選）。
+- 對帳 CSV 為 UTF-8 含 BOM，每項商品一列，第一欄為購物平台，Excel 可直接開啟。可匯出目前篩選結果、勾選訂單或全部本機訂單。
+- 訂單保存在瀏覽器的 IndexedDB，偏好保存在擴充功能本機儲存；沒有帳號註冊、雲端同步或外部伺服器。工具讀取已登入的訂單頁，不要求也不保存密碼。
+- 使用權限：activeTab、scripting、storage、downloads。
+- 安裝：下載原始碼並解壓，於 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。舊版 v0.1.0 ZIP 只有蝦皮功能。
+- 與蝦皮購物（Shopee）、PChome 網路家庭、momo 購物網皆無隸屬或合作關係。
 
 ## 官網 Website
 
@@ -26,9 +38,10 @@
 
 ## 文件 Docs
 
-- [README](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/README.md)：安裝、使用、匯出格式與資料存放。
-- [消費紀錄採集概念筆記](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/消費紀錄採集概念筆記.md)：要解決的問題、使用情境與對帳原則。
+- [README](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/README.md)：安裝、各平台使用方式、匯出格式與資料存放。
+- [消費紀錄採集概念筆記](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/消費紀錄採集概念筆記.md)：要解決的問題、使用情境、平台支援狀態與對帳原則。
 - [開發架構與串接規格](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/開發架構與串接規格.md)：檔案結構、資料流與備份格式。
+- [平台攔截參數地圖](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/平台攔截參數地圖.md)：各平台 API、欄位對應與金額單位。
 
 ## 原始碼 Source
 

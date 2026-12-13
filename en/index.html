@@ -4,8 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-commerce Expense Ledger | Shopee Taiwan and PChome 24h order tracking</title>
-<meta name="description" content="A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.">
+<title>E-commerce Expense Ledger | Shopee Taiwan, PChome 24h and momo order tracking</title>
+<meta name="description" content="A free Chrome extension that turns your Shopee Taiwan and PChome 24h orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo Shopping and momo Shop+ are in development. Data stays in your browser.">
+<meta name="keywords" content="Shopee order history export,Shopee Taiwan purchase history,PChome 24h order export,momo shopping,Taiwan online shopping expense tracker,order reconciliation CSV,credit card reconciliation,Chrome extension">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
@@ -32,8 +33,8 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://shopee-expense.stack-base.com/en/">
-<meta property="og:title" content="E-commerce Expense Ledger | Shopee Taiwan and PChome 24h order tracking">
-<meta property="og:description" content="A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.">
+<meta property="og:title" content="E-commerce Expense Ledger | Shopee Taiwan, PChome 24h and momo order tracking">
+<meta property="og:description" content="A free Chrome extension that turns your Shopee Taiwan and PChome 24h orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo Shopping and momo Shop+ are in development. Data stays in your browser.">
 <meta property="og:image" content="https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
@@ -73,8 +74,8 @@
       "@type": "WebPage",
       "@id": "https://shopee-expense.stack-base.com/en/#webpage",
       "url": "https://shopee-expense.stack-base.com/en/",
-      "name": "E-commerce Expense Ledger | Shopee Taiwan and PChome 24h order tracking",
-      "description": "A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.",
+      "name": "E-commerce Expense Ledger | Shopee Taiwan, PChome 24h and momo order tracking",
+      "description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo Shopping and momo Shop+ are in development. Data stays in your browser.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://shopee-expense.stack-base.com/#website"
@@ -98,7 +99,7 @@
         "온라인 쇼핑 지출 장부",
         "电商消费账本"
       ],
-      "description": "A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.",
+      "description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo Shopping and momo Shop+ are in development. Data stays in your browser.",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
@@ -106,14 +107,18 @@
       "softwareVersion": "0.1.8",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
-        "Scan the purchase list from My Purchase",
-        "Fetch order details: item options, amount paid, payment method, invoice number",
-        "Search orders by date, product, order number or status",
-        "Monthly spending trend and largest orders",
-        "Reconciliation CSV export (UTF-8 with BOM, opens directly in Excel)",
+        "Cross-platform order ledger: Shopee Taiwan and PChome 24h; momo Shopping and momo Shop+ in development",
+        "Shopee: scan the My Purchase list and fill in order details",
+        "PChome 24h: capture order lookup pages in batches and fill in details",
+        "Details include item variants, amount paid, payment method and invoice number",
+        "Spending analysis: share by platform and net spending trend",
+        "Reconcile orders by platform, date, status and keyword",
+        "Confirmed refunds deducted for net spending",
+        "Reconciliation CSV export (UTF-8 with BOM, opens in Excel)",
         "Order backup JSON export and import",
-        "Data stored only in the browser’s IndexedDB"
+        "Data stays in the browser's local IndexedDB"
       ],
+      "keywords": "Shopee order history export,Shopee Taiwan purchase history,PChome 24h order export,momo shopping,Taiwan online shopping expense tracker,order reconciliation CSV,credit card reconciliation,Chrome extension",
       "image": "https://shopee-expense.stack-base.com/site/assets/images/logo.svg",
       "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
       "installUrl": "https://shopee-expense.stack-base.com/en/#install",
@@ -134,8 +139,8 @@
     {
       "@type": "HowTo",
       "@id": "https://shopee-expense.stack-base.com/en/#howto",
-      "name": "How to export your Shopee purchase history",
-      "description": "Use the E-commerce Expense Ledger Chrome extension to export Shopee Taiwan purchase history to a reconciliation CSV.",
+      "name": "How to export Shopee and PChome 24h purchase history",
+      "description": "Use the E-commerce Expense Ledger Chrome extension to turn Shopee Taiwan and PChome 24h purchase history into a reconciliation CSV.",
       "inLanguage": "en",
       "tool": [
         {
@@ -153,20 +158,20 @@
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Scan the purchase list",
-          "text": "Sign in to Shopee Taiwan, open the All tab of My Purchase, and click Scan purchase list (掃描購買清單) in the extension."
+          "name": "Capture the order list",
+          "text": "Log in to Shopee Taiwan, open the All tab in My Purchase and press “掃描購買清單”; or log in to PChome 24h and press “採集全部訂單頁面” on the order lookup page."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Fetch order details",
-          "text": "Click Fetch details (補齊明細) to read each order page for item options, amount paid, payment method and invoice number."
+          "text": "Press “補齊明細” or “補齊 PChome 訂單細項” to read each order's details: item variants, amount paid, payment method and invoice number."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Download the CSV",
-          "text": "Open the dashboard (開啟管理後台) and click Download CSV (下載對帳 CSV) on the Orders tab."
+          "text": "Press “後台” at the top right of the popup, then export the list in Reconcile, or download the full reconciliation report in Export & backup."
         }
       ]
     },
@@ -180,7 +185,23 @@
           "name": "Can I export my Shopee purchase history?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Shopee doesn’t offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON."
+            "text": "Shopee doesn't offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export PChome 24h orders too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On the PChome order lookup page, press “採集全部訂單頁面” to save orders in batches, then “補齊 PChome 訂單細項” to read each order's details. PChome and Shopee orders share one reconciliation CSV, with the platform in the first column."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support momo Shopping and momo Shop+?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are in development. For now, raw captured data can only be exported for testing and is not counted in statistics or the CSV. When ready, they will join the same dashboard."
           }
         },
         {
@@ -188,47 +209,47 @@
           "name": "Does the CSV open in Excel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The CSV is UTF-8 with a BOM, so Excel and Google Sheets open it directly and show Chinese text correctly. It works well with pivot tables."
+            "text": "Yes. The reconciliation CSV is UTF-8 with BOM, so Excel and Google Sheets open it directly with Chinese text displayed correctly. It works well for pivot tables."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I see how much I spent on Shopee in a month?",
+          "name": "How do I see how much I spent on each site in a month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open the dashboard’s Overview and pick a month to see total amount paid, number of orders and the trend chart. Select several months to compare periods."
+            "text": "Open Spending analysis in the dashboard and pick a month to see each platform's share, total net spending and the trend. Select several months to compare periods."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I need to give it my Shopee password?",
+          "name": "Do I need to give my password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. You sign in to Shopee Taiwan in Chrome as usual, and the extension reads from the My Purchase pages you are already signed in to. It never asks for or stores your password."
+            "text": "No. Log in to Shopee or PChome in Chrome as usual; the extension reads the order pages you're already signed in to and never asks for or stores a password."
           }
         },
         {
           "@type": "Question",
-          "name": "How are totals calculated?",
+          "name": "How is total spending calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Totals add up the amount paid per order, so an order with several items or parcels counts once. By default they include active orders: to ship, to receive, delivered and completed."
+            "text": "It adds up each order's amount paid, counting an order once even if it has several items or packages. Confirmed refunds are then subtracted to give net spending."
           }
         },
         {
           "@type": "Question",
-          "name": "Do totals subtract refunds?",
+          "name": "Are refunds deducted?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Net spending subtracts confirmed refunds. Shopee refunds can be synced, and PChome refunds can be entered manually."
+            "text": "Yes. Confirmed refunds are deducted from the amount paid. Shopee returns and refunds can be synced from the popup; PChome refunds can be recorded in the order details."
           }
         },
         {
           "@type": "Question",
-          "name": "Why are some orders marked as incomplete?",
+          "name": "Why are some orders marked incomplete or pending details?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Orders found in the list whose details haven’t been fetched yet are marked this way. Fetch their details and they are included in totals and exports."
+            "text": "Orders found in the list but not yet filled in show this label. Once details are filled in, items and payment info are added. Amounts already shown in the PChome list can be used for reconciling in the meantime."
           }
         },
         {
@@ -236,23 +257,23 @@
           "name": "Can it handle thousands of past orders?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. It reads in batches of up to 50 orders by default; when a batch ends, click continue. You can change or turn off the limit in the advanced settings. If you stop midway, the next run picks up from the queue."
+            "text": "Yes. It reads in batches: Shopee checks up to 50 orders per round by default (adjustable or removable in advanced settings), and PChome up to 10 per batch. If you stop, the next round continues from pending orders."
           }
         },
         {
           "@type": "Question",
-          "name": "The payment method or invoice number is blank.",
+          "name": "Why is the payment method or invoice number empty?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use re-fetch collected orders in the advanced settings. Whether the fields fill in depends on whether Shopee’s order page provides them."
+            "text": "Use “Re-fetch captured orders” in advanced settings to read them again. Whether they can be filled in depends on whether the platform's order page provides them."
           }
         },
         {
           "@type": "Question",
-          "name": "Will my data move with me to a new computer?",
+          "name": "Will my data move to a new computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Data stays in the original browser and doesn’t sync. Before switching, export the order backup and preferences JSON files from the Backup tab, then import them on the new computer."
+            "text": "Data stays in the original browser and doesn't sync. Before switching, download the order data backup and preferences backup JSON files in Export & backup, then import them on the new computer."
           }
         },
         {
@@ -260,7 +281,7 @@
           "name": "Does it work with other Shopee countries or browsers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chrome supports Shopee Taiwan and PChome 24h. momo Shopping and mo Shop+ are available for raw capture testing only."
+            "text": "It currently supports Shopee Taiwan and PChome 24h in Chrome, with momo Shopping and momo Shop+ in development. Shopee in other countries and other browsers are not supported yet."
           }
         },
         {
@@ -295,6 +316,7 @@
   <div class="wrap site-header__inner">
     <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">E-commerce Expense Ledger</span></a>
     <nav class="site-nav" aria-label="Main">
+      <a class="site-nav__link" href="#platforms">Platforms</a>
       <a class="site-nav__link" href="#features">Features</a>
       <a class="site-nav__link" href="#how">How it works</a>
       <a class="site-nav__link" href="#privacy">Privacy</a>
@@ -323,9 +345,9 @@
   <section class="hero" id="top">
     <div class="wrap hero__grid">
       <div>
-        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome · Shopee Taiwan · PChome 24h</p>
-        <h1 class="hero__title">Shopee Taiwan and PChome 24h order tracking</h1>
-        <p class="hero__lead">A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.</p>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome · Shopee Taiwan · PChome 24h · momo coming soon</p>
+        <h1 class="hero__title">Shopee and PChome orders in one ledger</h1>
+        <p class="hero__lead">A free Chrome extension that brings your Shopee Taiwan and PChome 24h orders into one dashboard. Compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.</p>
         <div class="btn-group hero__cta">
           <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Get it free</a>
           <a class="btn btn--ghost" href="#how">See how it works</a>
@@ -339,10 +361,10 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" role="img" aria-label="Illustration of the dashboard: total spend, order count, a monthly spending bar chart and recent orders">
+        <div class="mock" role="img" aria-label="Dashboard mockup: spending analysis with total spent, order count, a monthly paid-amount bar chart and recent orders">
           <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">E-commerce Expense Ledger</span></div>
           <div class="mock__body">
-            <div class="mock__tabs"><span class="mock__tab mock__tab--active">Overview</span><span class="mock__tab">Orders</span><span class="mock__tab">Backup</span></div>
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">Spending</span><span class="mock__tab">Reconcile</span><span class="mock__tab">Export</span></div>
             <div class="mock__stats">
               <div class="mock__stat mock__stat--featured"><small>Total spent</small><strong>NT$12,486</strong></div>
               <div class="mock__stat"><small>Orders</small><strong>37</strong></div>
@@ -374,27 +396,44 @@
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">Sound familiar?</p>
-        <h2 class="section-head__title" id="problem-title">Shopee has no “download my purchases” button</h2>
-        <p class="section-head__lead">Shopee doesn’t let buyers download their purchase history. To budget or reconcile, you have to open orders one by one on your phone or computer.</p>
+        <h2 class="section-head__title" id="problem-title">Shopping sites have no “download my spending” button</h2>
+        <p class="section-head__lead">Neither Shopee nor PChome lets buyers download their purchase history. To budget or reconcile, you have to log in to each site and open orders one by one.</p>
       </header>
       <ul class="pain-points">
         <li class="pain-points__item reveal"><h3 class="pain-points__title">Screenshot after screenshot</h3><p class="pain-points__text">Open each order, take a screenshot, then copy the date, items and amount paid into a spreadsheet.</p></li>
         <li class="pain-points__item reveal"><h3 class="pain-points__title">Screenshots can’t be searched</h3><p class="pain-points__text">With many orders, screenshots are hard to search or filter, and impossible to add up.</p></li>
-        <li class="pain-points__item reveal"><h3 class="pain-points__title">Easy to miss orders</h3><p class="pain-points__text">Scrolling back through dozens of pages, it’s hard to be sure you got every one.</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Easy to miss orders</h3><p class="pain-points__text">Each site has its own purchase list. Scrolling back through pages, it's hard to be sure you got every order.</p></li>
         <li class="pain-points__item reveal"><h3 class="pain-points__title">One charge counted twice</h3><p class="pain-points__text">When an order has several items or parcels, manual tallies easily count it more than once.</p></li>
         
       </ul>
       <div class="pain__card reveal">
-        <div class="statement" role="img" aria-label="Sample card statement: 12/05 Shopee NT$1,948">
+        <div class="statement" role="img" aria-label="Credit card statement mockup: 12/05 Shopee 1,948, 12/06 PChome 1,490">
           <div class="statement__row"><span>12/03 Supermarket</span><span>386</span></div>
           <div class="statement__row statement__row--hit"><span>12/05 Shopee</span><span>1,948</span></div>
-          <div class="statement__row"><span>12/06 High-speed rail</span><span>1,490</span></div>
+          <div class="statement__row"><span>12/06 PChome</span><span>1,490</span></div>
         </div>
         <div>
-          <h3 class="pain__title">Your statement just says “Shopee”. What was it?</h3>
-          <p class="pain__text">Match the payment date and amount to your statement, then search by date, product name or order number. The dashboard brings up the matching order with its shop, item options and total paid.</p>
+          <h3 class="pain__title">Your statement just says “Shopee” or “PChome”. What did you buy?</h3>
+          <p class="pain__text">Match the statement by payment date and amount, then search the dashboard by platform, date, product name or order number to find the order and check the item variant and total paid.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 支援平台 -->
+  <section class="section section--alt" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Supported platforms</p>
+        <h2 class="section-head__title" id="platforms-title">Four popular Taiwan shopping sites, one ledger</h2>
+        <p class="section-head__lead">Shopee Taiwan and PChome 24h are fully supported for capture and reconciliation. momo Shopping and momo Shop+ are in development and will join the same ledger.</p>
+      </header>
+      <ul class="platform-grid">
+        <li class="platform reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">Shopee Taiwan</h3><span class="platform__badge platform__badge--ready">Supported</span><p class="platform__text">Scan your My Purchase list and fill in details: item variants, amount paid, payment method and invoice number. Completed refunds can be synced.</p></div></li>
+        <li class="platform reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h</h3><span class="platform__badge platform__badge--ready">Supported</span><p class="platform__text">Capture all orders from the order lookup page in batches, then fill in each order's details. Confirmed refunds can be recorded in the order details.</p></div></li>
+        <li class="platform platform--soon reveal"><span class="platform__logo platform__logo--text" aria-hidden="true">m</span><div><h3 class="platform__name">momo Shopping</h3><span class="platform__badge">In development</span><p class="platform__text">Order parsing is in development. Raw captured data can be exported for testing, but it is not counted in the statistics yet.</p></div></li>
+        <li class="platform platform--soon reveal"><span class="platform__logo platform__logo--text" aria-hidden="true">m+</span><div><h3 class="platform__name">momo Shop+</h3><span class="platform__badge">In development</span><p class="platform__text">In development alongside momo Shopping. It will appear in the same dashboard when ready.</p></div></li>
+      </ul>
     </div>
   </section>
 
@@ -404,26 +443,26 @@
       <header class="section-head reveal">
         <p class="section-head__kicker">Features</p>
         <h2 class="section-head__title">Budgeting, reconciling and reviewing, in one dashboard</h2>
-        <p class="section-head__lead">A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.</p>
+        <p class="section-head__lead">Shopee and PChome orders in one dashboard, for budgeting, reconciling and reviewing your spending. Data stays in your browser.</p>
       </header>
       <div class="feature-grid">
         <article class="feature reveal">
           <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
           <p class="feature__when">Everyday budgeting</p>
           <h3 class="feature__title">Download a CSV straight into your spreadsheet</h3>
-          <p class="feature__text">One row per item, ready to group by date, shop or product. When an order has several items, the amount-paid column is filled once per order, so totals never double count.</p>
+          <p class="feature__text">One row per item, with the shopping platform in the first column, so you can organize spending by platform, date or product. When an order has several items, “Amount paid (summable)” is filled in once, so totals never double count.</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
           <p class="feature__when">When the card bill arrives</p>
           <h3 class="feature__title">Filter by period, open an order, check it off</h3>
-          <p class="feature__text">Filter by order date, product or status. Open any order to see item options, shipping fees, and the payment method and invoice number Shopee provides.</p>
+          <p class="feature__text">In Reconcile, filter by platform, date or status, expand items or open the full order to see variants, shipping fees, and the payment method and invoice number the platform provides.</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">Tracking your spending</p>
-          <h3 class="feature__title">How much did you spend on Shopee this month?</h3>
-          <p class="feature__text">The overview shows your spending trend, your highest month and your largest order. Select several months to look back over any period.</p>
+          <h3 class="feature__title">Which site did you spend the most on this month?</h3>
+          <p class="feature__text">Spending analysis compares each platform's share and your net spending trend. Select multiple months to review any period.</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
@@ -445,9 +484,9 @@
           <p class="section-head__lead">Your card is charged the amount paid for the whole order, so statistics and the CSV use that figure. Orders with several items or parcels are never added up twice.</p>
         </header>
         <ul class="checklist">
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Each order’s amount paid counts once</h3><p class="checklist__text">Shipping, vouchers and Shopee Coins explain the difference but are never added on top.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Each order’s amount paid counts once</h3><p class="checklist__text">Shipping, coupons and Shopee Coins explain the difference; they are never added to the amount paid again.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Duplicates removed by order ID</h3><p class="checklist__text">Scanning again or re-importing a backup never inflates your order count; re-fetching updates the same order.</p></div></li>
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Unknown stays blank</h3><p class="checklist__text">Net spending subtracts confirmed refunds. Shopee refunds can be synced, and PChome refunds can be entered manually.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Refunds are subtracted</h3><p class="checklist__text">Confirmed refunds are deducted from the amount paid to give net spending. Shopee refunds can be synced; PChome refunds can be recorded in the order details.</p></div></li>
           
         </ul>
       </div>
@@ -468,24 +507,24 @@
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">Getting started</p>
-        <h2 class="section-head__title">Three steps from purchase history to ledger</h2>
-        <p class="section-head__lead">Sign in to Shopee Taiwan and open the extension from the toolbar. Next time, orders you already have details for are skipped automatically.</p>
+        <h2 class="section-head__title">Three steps from purchase history to a ledger</h2>
+        <p class="section-head__lead">Log in to Shopee Taiwan or PChome 24h, open the orders page, then open the extension from the toolbar. Next time, orders that already have details are skipped.</p>
       </header>
       <ol class="steps">
         <li class="step reveal">
           <h3 class="step__title">Find orders</h3>
-          <p class="step__text">Open the All tab of My Purchase (我的購買) and start a scan. Orders found are saved locally first. Later, one click picks up new orders.</p>
+          <p class="step__text">On Shopee, open the All tab in My Purchase and press “掃描購買清單” (scan list). On PChome, press “採集全部訂單頁面” (capture all order pages) on the order lookup page. Orders are saved locally.</p>
           <span class="step__pill" lang="zh-Hant-TW">掃描購買清單</span>
         </li>
         <li class="step reveal">
           <h3 class="step__title">Fill in details</h3>
-          <p class="step__text">It reads each saved order’s details: item options, amount paid, payment method and invoice number. Stop at any point, even close the browser, and the next run continues from the queue without scrolling the list from the top.</p>
+          <p class="step__text">The tool opens each pending order to read item variants, amount paid, payment method and invoice number. If you stop or restart the browser, the next round continues from the pending orders.</p>
           <span class="step__pill" lang="zh-Hant-TW">補齊明細</span>
         </li>
         <li class="step reveal">
           <h3 class="step__title">Review and export</h3>
-          <p class="step__text">Open the dashboard for the overview and order list, then download the reconciliation CSV or a JSON backup whenever you need one.</p>
-          <span class="step__pill" lang="zh-Hant-TW">開啟管理後台</span>
+          <p class="step__text">Press “後台” (dashboard) at the top right of the popup to see spending analysis and reconcile orders, then download a CSV or export a JSON backup.</p>
+          <span class="step__pill" lang="zh-Hant-TW">後台</span>
         </li>
         
       </ol>
@@ -504,24 +543,24 @@
         <article class="file-card reveal">
           <span class="file-card__ext tone-green">.CSV</span>
           <h3 class="file-card__title">Reconciliation CSV</h3>
-          <p class="file-card__text">Built for budgeting and pivot tables, and opens directly in Excel. One row per item; the first three columns are order number, order date and status; the amount paid appears once per order. Column headers are in Traditional Chinese.</p>
-<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
-2412…A1,2026-12-05,訂單已完成,…,1290
-2412…A1,2026-12-05,訂單已完成,…,
-2412…B7,2026-12-02,待收貨,…,658</pre>
-          <p class="file-card__where">Orders (訂單明細) → Download CSV</p>
+          <p class="file-card__text">Ready for budgeting and pivot tables, and opens directly in Excel. One row per item, with the platform in the first column and separate columns for amount paid, confirmed refunds and net spending. The amount paid appears once per order.</p>
+<pre class="csv-preview" lang="zh-Hant-TW">購物平台,訂單編號,訂單日期,訂單狀態,實付金額（可加總）,…
+蝦皮購物,2412…A1,2026-12-05,訂單已完成,1290,…
+蝦皮購物,2412…A1,2026-12-05,訂單已完成,,…
+PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
+          <p class="file-card__where">Reconcile → Export this list or selected orders</p>
         </article>
         <article class="file-card reveal">
           <span class="file-card__ext tone-orange">.JSON</span>
           <h3 class="file-card__title">Order backup</h3>
           <p class="file-card__text">Keeps orders, items, identifiers, status codes and shipping fees. Imports merge by order ID and keep the newer record, so nothing is duplicated.</p>
-          <p class="file-card__where">Backup (備份與還原) → Export / import order backup</p>
+          <p class="file-card__where">Export & backup → Order data backup</p>
         </article>
         <article class="file-card reveal">
           <span class="file-card__ext tone-indigo">.JSON</span>
           <h3 class="file-card__title">Preferences</h3>
           <p class="file-card__text">Keeps your theme, scan limit setting and batch size. Move just your settings, or just your orders.</p>
-          <p class="file-card__where">Backup (備份與還原) → Export / import preferences</p>
+          <p class="file-card__where">Export & backup → Preferences backup</p>
         </article>
       </div>
     </div>
@@ -544,7 +583,7 @@
           <h2 class="section-head__title">Four reasons to feel at ease</h2>
         </header>
         <ul class="checklist">
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">E-commerce Expense Ledger</h3><p class="checklist__text">Chrome supports Shopee Taiwan and PChome 24h. momo Shopping and mo Shop+ are available for raw capture testing only.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">No password needed</h3><p class="checklist__text">Log in to Shopee or PChome in Chrome as usual. The tool only reads the order pages you're signed in to and never asks for or stores a password.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Stored locally</h3><p class="checklist__text">Orders live in IndexedDB; preferences use Chrome’s local extension storage.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">You keep the exports</h3><p class="checklist__text">CSV and JSON files download to your computer. They may include purchase details and invoice numbers, so store them safely.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Public source code</h3><p class="checklist__text">The code is on GitHub, so anyone can check exactly what the extension does.</p></div></li>
@@ -576,7 +615,7 @@
           </div>
           <dl class="install__meta">
             <dt>Browser</dt><dd>Google Chrome (Manifest V3)</dd>
-            <dt>Works on</dt><dd>Shopee Taiwan · PChome 24h</dd>
+            <dt>Works on</dt><dd>Shopee Taiwan · PChome 24h · momo coming soon</dd>
             <dt>Interface</dt><dd>Traditional Chinese</dd>
             <dt>Version</dt><dd>v0.1.8</dd>
             
@@ -592,17 +631,17 @@
       <header class="section-head reveal">
         <p class="section-head__kicker">A better way</p>
         <h2 class="section-head__title" id="compare-title">Skip the screenshots and copying</h2>
-        <p class="section-head__lead">My Purchase works for looking at one order. For budgeting and reconciling, the extension saves the scrolling and copying.</p>
+        <p class="section-head__lead">Each site's order pages work for checking one order. For budgeting or reconciling across sites, the extension saves the searching and copying.</p>
       </header>
       <div class="compare reveal">
         <table class="compare__table">
-          <caption class="visually-hidden">Tracking Shopee orders by hand compared with E-commerce Expense Ledger</caption>
+          <caption class="visually-hidden">Organizing online shopping orders by hand compared with E-commerce Expense Ledger</caption>
           <thead>
             <tr><th scope="col">Task</th><th scope="col">Screenshots by hand</th><th scope="col" class="compare__ours">E-commerce Expense Ledger</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Find what a charge was for</th><td>Scroll back page by page, open each order</td><td class="compare__ours">Search by date, product or order number</td></tr>
-            <tr><th scope="row">Monthly Shopee spending</th><td>Add it up yourself; easy to double count or miss</td><td class="compare__ours">Calculated automatically, each order counted once</td></tr>
+            <tr><th scope="row">Find what a charge was for</th><td>Log in to each site and scroll back page by page</td><td class="compare__ours">Search by platform, date, product or order number</td></tr>
+            <tr><th scope="row">Monthly spending on each site</th><td>Add it up yourself; easy to double count or miss</td><td class="compare__ours">Calculated per platform, each order counted once</td></tr>
             <tr><th scope="row">Get it into Excel</th><td>Copy from screenshots by hand</td><td class="compare__ours">One-click CSV, one row per item</td></tr>
             <tr><th scope="row">Payment method, invoice number</th><td>Open each order’s details</td><td class="compare__ours">Collected into one table</td></tr>
             <tr><th scope="row">Keep records on a new computer</th><td>A folder full of screenshots</td><td class="compare__ours">JSON backup, import on the new computer</td></tr>
@@ -623,47 +662,55 @@
       <div class="faq">
         <details class="faq__item reveal">
           <summary class="faq__q">Can I export my Shopee purchase history?</summary>
-          <p class="faq__a">Shopee doesn’t offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON.</p>
+          <p class="faq__a">Shopee doesn't offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Can I export PChome 24h orders too?</summary>
+          <p class="faq__a">Yes. On the PChome order lookup page, press “採集全部訂單頁面” to save orders in batches, then “補齊 PChome 訂單細項” to read each order's details. PChome and Shopee orders share one reconciliation CSV, with the platform in the first column.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Does it support momo Shopping and momo Shop+?</summary>
+          <p class="faq__a">They are in development. For now, raw captured data can only be exported for testing and is not counted in statistics or the CSV. When ready, they will join the same dashboard.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Does the CSV open in Excel?</summary>
-          <p class="faq__a">Yes. The CSV is UTF-8 with a BOM, so Excel and Google Sheets open it directly and show Chinese text correctly. It works well with pivot tables.</p>
+          <p class="faq__a">Yes. The reconciliation CSV is UTF-8 with BOM, so Excel and Google Sheets open it directly with Chinese text displayed correctly. It works well for pivot tables.</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">How do I see how much I spent on Shopee in a month?</summary>
-          <p class="faq__a">Open the dashboard’s Overview and pick a month to see total amount paid, number of orders and the trend chart. Select several months to compare periods.</p>
+          <summary class="faq__q">How do I see how much I spent on each site in a month?</summary>
+          <p class="faq__a">Open Spending analysis in the dashboard and pick a month to see each platform's share, total net spending and the trend. Select several months to compare periods.</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">Do I need to give it my Shopee password?</summary>
-          <p class="faq__a">No. You sign in to Shopee Taiwan in Chrome as usual, and the extension reads from the My Purchase pages you are already signed in to. It never asks for or stores your password.</p>
+          <summary class="faq__q">Do I need to give my password?</summary>
+          <p class="faq__a">No. Log in to Shopee or PChome in Chrome as usual; the extension reads the order pages you're already signed in to and never asks for or stores a password.</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">How are totals calculated?</summary>
-          <p class="faq__a">Totals add up the amount paid per order, so an order with several items or parcels counts once. By default they include active orders: to ship, to receive, delivered and completed.</p>
+          <summary class="faq__q">How is total spending calculated?</summary>
+          <p class="faq__a">It adds up each order's amount paid, counting an order once even if it has several items or packages. Confirmed refunds are then subtracted to give net spending.</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">Do totals subtract refunds?</summary>
-          <p class="faq__a">Net spending subtracts confirmed refunds. Shopee refunds can be synced, and PChome refunds can be entered manually.</p>
+          <summary class="faq__q">Are refunds deducted?</summary>
+          <p class="faq__a">Yes. Confirmed refunds are deducted from the amount paid. Shopee returns and refunds can be synced from the popup; PChome refunds can be recorded in the order details.</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">Why are some orders marked as incomplete?</summary>
-          <p class="faq__a">Orders found in the list whose details haven’t been fetched yet are marked this way. Fetch their details and they are included in totals and exports.</p>
+          <summary class="faq__q">Why are some orders marked incomplete or pending details?</summary>
+          <p class="faq__a">Orders found in the list but not yet filled in show this label. Once details are filled in, items and payment info are added. Amounts already shown in the PChome list can be used for reconciling in the meantime.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Can it handle thousands of past orders?</summary>
-          <p class="faq__a">Yes. It reads in batches of up to 50 orders by default; when a batch ends, click continue. You can change or turn off the limit in the advanced settings. If you stop midway, the next run picks up from the queue.</p>
+          <p class="faq__a">Yes. It reads in batches: Shopee checks up to 50 orders per round by default (adjustable or removable in advanced settings), and PChome up to 10 per batch. If you stop, the next round continues from pending orders.</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">The payment method or invoice number is blank.</summary>
-          <p class="faq__a">Use re-fetch collected orders in the advanced settings. Whether the fields fill in depends on whether Shopee’s order page provides them.</p>
+          <summary class="faq__q">Why is the payment method or invoice number empty?</summary>
+          <p class="faq__a">Use “Re-fetch captured orders” in advanced settings to read them again. Whether they can be filled in depends on whether the platform's order page provides them.</p>
         </details>
         <details class="faq__item reveal">
-          <summary class="faq__q">Will my data move with me to a new computer?</summary>
-          <p class="faq__a">Data stays in the original browser and doesn’t sync. Before switching, export the order backup and preferences JSON files from the Backup tab, then import them on the new computer.</p>
+          <summary class="faq__q">Will my data move to a new computer?</summary>
+          <p class="faq__a">Data stays in the original browser and doesn't sync. Before switching, download the order data backup and preferences backup JSON files in Export & backup, then import them on the new computer.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Does it work with other Shopee countries or browsers?</summary>
-          <p class="faq__a">Chrome supports Shopee Taiwan and PChome 24h. momo Shopping and mo Shop+ are available for raw capture testing only.</p>
+          <p class="faq__a">It currently supports Shopee Taiwan and PChome 24h in Chrome, with momo Shopping and momo Shop+ in development. Shopee in other countries and other browsers are not supported yet.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Is it free?</summary>
@@ -695,6 +742,7 @@
     <div class="site-footer__top">
       <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">E-commerce Expense Ledger</a>
       <nav class="site-footer__nav" aria-label="Footer">
+        <a href="#platforms">Platforms</a>
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
@@ -703,7 +751,7 @@
       </nav>
     </div>
     <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
-    <p class="site-footer__legal">An independent project with public source code, not affiliated with or endorsed by Shopee. “Shopee” and “蝦皮” are trademarks of their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.</p>
+    <p class="site-footer__legal">An independent project with public source code, not affiliated with or endorsed by Shopee, PChome Online or momo. All platform names and trademarks belong to their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.</p>
     <p class="site-footer__updated">Last updated: <time datetime="2026-12-13">December 13, 2026</time> · v0.1.8</p>
   </div>
 </footer>
