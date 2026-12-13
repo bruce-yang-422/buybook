@@ -1,6 +1,6 @@
 # 官網
 
-電商消費帳本（蝦皮購物、PChome 24h，momo 購物與 mo店+ 開發中）的多語系行銷網站。版型與文案分開維護，由建置腳本產生純靜態 HTML，GitHub Pages 從儲存庫根目錄發布。
+電商消費帳本（蝦皮購物、PChome 24h購物，momo購物網與 mo店+ 開發中）的多語系行銷網站。版型與文案分開維護，由建置腳本產生純靜態 HTML，GitHub Pages 從儲存庫根目錄發布。
 
 網址：<https://shopee-expense.stack-base.com/>
 
@@ -90,7 +90,7 @@
 - 使用當地慣用詞彙，例如簡體中文用「扩展程序、导出、数据、默认、登录」，日文用「家計簿、デベロッパー モード」，各語系的 Chrome 設定名稱沿用該語言 Chrome 介面的實際字樣。
 - 擴充功能介面為繁體中文。非中文語系提到按鈕或頁面時，以當地語言說明，並在括號附上中文原文，例如 `My Purchase (我的購買)`；步驟卡片的按鈕標籤直接顯示中文原文，方便對照畫面。
 - 印尼、越南、泰國也有當地的蝦皮網站，FAQ 需明確說明目前只支援 shopee.tw。
-- 金額維持新台幣 `NT$`，因為資料來自蝦皮台灣。
+- 金額維持新台幣 `NT$`，因為資料來自蝦皮購物。
 
 新增語系：
 
@@ -104,7 +104,7 @@
 
 GEO（Generative Engine Optimization）的目標是讓 ChatGPT、Claude、Perplexity、Google AI 摘要等生成式引擎能正確理解並引用本站；做法同時符合傳統 SEO。
 
-多平台版本的產品定位為「電商消費帳本」。官網下載連結與 `SoftwareApplication.downloadUrl` 指向主分支原始碼 ZIP。各語系的標題、摘要、`meta keywords`、「支援平台」區塊與 FAQ 一致說明四個平台的狀態：蝦皮台灣、PChome 24h 已支援；momo 購物、mo店+ 開發中。平台狀態改變時，改 `platforms.items`、`install.meta`、FAQ 與 `app.features`，並同步 `llms.txt` 與 README 的支援表。
+多平台版本的產品定位為「電商消費帳本」。官網下載連結與 `SoftwareApplication.downloadUrl` 指向主分支原始碼 ZIP。各語系的標題、摘要、`meta keywords`、「支援平台」區塊與 FAQ 一致說明四個平台的狀態：蝦皮購物、PChome 24h購物已支援；momo購物網、mo店+ 開發中。平台狀態改變時，改 `platforms.items`、`install.meta`、FAQ 與 `app.features`，並同步 `llms.txt` 與 README 的支援表。
 
 | 項目 | 位置 | 作用 |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ GEO（Generative Engine Optimization）的目標是讓 ChatGPT、Claude、Perple
 | 支援平台 | 「支援平台」區塊（`#platforms`） | 四個平台各一張卡片，標示已支援或開發中，回答「支援哪些網站」 |
 | 痛點與比較表 | 「痛點」「比較」區塊 | 以具體情境與表格回答「為什麼需要」 |
 | 金額計算範例 | 「金額怎麼算」區塊 | 可驗證的具體數字（NT$99 × 2 → 實付 NT$197） |
-| 問句式 FAQ | 「常見問題」 | 對應使用者實際會問 AI 的問題，含「PChome 能匯出嗎」「支援 momo 嗎」 |
+| 問句式 FAQ | 「常見問題」 | 對應使用者實際會問 AI 的問題，含「PChome 能匯出嗎」「支援 momo購物網嗎」 |
 | 關鍵字 | `<meta name="keywords">`、`SoftwareApplication.keywords` | 取自 `meta.keywords`，列出各平台的常見搜尋詞 |
 | JSON-LD | 每頁 `<head>` | `SoftwareApplication`、`FAQPage`、`HowTo`、`WebPage`、`WebSite`，內容與頁面可見文字一致 |
 | 多語系標記 | `hreflang`、`canonical`、`og:locale`、`sitemap.xml` | 讓各語系頁面互相對應，避免被視為重複內容 |

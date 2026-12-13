@@ -80,7 +80,7 @@ function pchomeOrders(responses) {
       if (url.pathname.endsWith('/main') && !entry.products.length && data.FirstProdName) {
         entry.products = [{
           key: JSON.stringify([entry.id, 'preview', 0]), name: data.FirstProdName,
-          variant: '', shopName: 'PChome 24h', quantity: 1, unitPrice: '',
+          variant: '', shopName: 'PChome 24h購物', quantity: 1, unitPrice: '',
           parcelNo: '', lineIndex: 0, itemId: ''
         }];
         entry.detailComplete = false;
@@ -89,7 +89,7 @@ function pchomeOrders(responses) {
         const items = Object.values(data.Detail || {}).filter(item => item && typeof item === 'object');
         entry.products = items.map((item, index) => ({
           key: JSON.stringify([entry.id, item.Id || item.ProdId || index]),
-          name: item.ProdName || '', variant: item.SpecName || '', shopName: item.Platshop || 'PChome 24h',
+          name: item.ProdName || '', variant: item.SpecName || '', shopName: item.Platshop || 'PChome 24h購物',
           quantity: Number(item.Qty ?? item.ActualQty) || 0,
           unitPrice: item.ProdPrice == null ? '' : String(item.ProdPrice), parcelNo: item.ShipId || '',
           lineIndex: index, itemId: item.ProdId || item.Id || ''
@@ -325,7 +325,7 @@ function historyPurchaseCsv(orders) {
     });
     for (const [index, line] of lines.entries()) {
       rows.push([
-        {shopee: '蝦皮購物', pchome: 'PChome 24h', momo: 'momo 購物', momoshopplus: 'mo店+'}[order.platform || 'shopee'] || order.platform,
+        {shopee: '蝦皮購物', pchome: 'PChome 24h購物', momo: 'momo購物網', momoshopplus: 'mo店+'}[order.platform || 'shopee'] || order.platform,
         order.orderNumber, order.orderedAt, orderStatusLabel(order) || line[1],
         index === 0 ? order.paidTotal : '', order.currency || 'TWD', line[19],
         orderPaymentMethod(order) || line[25], line[16], order.invoiceNumbers?.join('、') || line[26],

@@ -80,7 +80,7 @@ const captureStageLabels = {
   index: '僅舊版索引 · 資料不完整'
 };
 const platformLabels = {
-  shopee: '蝦皮購物', pchome: 'PChome 24h', momo: 'momo 購物', momoshopplus: 'mo店+'
+  shopee: '蝦皮購物', pchome: 'PChome 24h購物', momo: 'momo購物網', momoshopplus: 'mo店+'
 };
 const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Taipei', dateStyle: 'short'}).format(new Date());
 const [currentYear, currentMonth, currentDay] = today.split('-');
@@ -577,7 +577,7 @@ function showOrder(order, trigger) {
 function cleanShopName(name, platform) {
   const trimmed = typeof name === 'string' ? name.trim() : '';
   if (!trimmed || trimmed.toLowerCase() === 'none') {
-    return platform === 'pchome' ? 'PChome 24h' : '';
+    return platform === 'pchome' ? 'PChome 24h購物' : '';
   }
   return trimmed;
 }

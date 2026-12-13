@@ -270,8 +270,8 @@ async function readActiveTab() {
 
   const platformMeta = {
     shopee: {name: '蝦皮購物', icon: '../../assets/brand/platform-shopee.svg'},
-    pchome: {name: 'PChome 24h', icon: '../../assets/brand/platform-pchome.svg'},
-    momo: {name: 'momo 購物', icon: ''},
+    pchome: {name: 'PChome 24h購物', icon: '../../assets/brand/platform-pchome.svg'},
+    momo: {name: 'momo購物網', icon: ''},
     momoshopplus: {name: 'mo店+', icon: ''},
     other: {name: hostname || '一般網頁', icon: ''}
   }[platform];
