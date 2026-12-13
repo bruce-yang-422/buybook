@@ -5,14 +5,14 @@
     "og_locale": "ja_JP",
     "path": "ja/",
     "native_name": "日本語",
-    "title": "Shopee Expense Exporter｜台湾Shopeeの購入履歴をCSVで書き出せる無料のChrome拡張機能",
-    "description": "台湾Shopee（shopee.tw）の購入履歴を、パソコン内の家計簿として整理する無料のChrome拡張機能。注文の検索、月ごとの支出集計、Excelでそのまま開けるCSVの書き出しができ、家計簿づけやクレジットカード明細との照合に使えます。データはブラウザ内だけに保存されます。",
-    "og_title": "Shopee Expense Exporter｜家計簿とカード明細の照合に",
-    "og_description": "カード明細に「Shopee」とだけ書かれていて、何を買ったか分からない。注文を検索して、照合用CSVを書き出せます。",
+    "title": "EC支出台帳 | 台湾ShopeeとPChome 24hの注文管理",
+    "description": "台湾ShopeeとPChome 24hの注文検索、純支出の分析、照合用CSVとJSONバックアップに対応する無料Chrome拡張機能です。データはブラウザに保存されます。",
+    "og_title": "EC支出台帳 | 台湾ShopeeとPChome 24hの注文管理",
+    "og_description": "台湾ShopeeとPChome 24hの注文検索、純支出の分析、照合用CSVとJSONバックアップに対応する無料Chrome拡張機能です。データはブラウザに保存されます。",
     "skip": "本文へスキップ"
   },
   "brand": {
-    "name": "Shopee Expense Exporter"
+    "name": "EC支出台帳"
   },
   "nav": {
     "label": "メインメニュー",
@@ -24,9 +24,9 @@
     "install": "無料で導入"
   },
   "hero": {
-    "eyebrow": "Chrome拡張機能・台湾Shopeeの購入者向け",
-    "title": "Shopeeの引き落とし、<br><span class=\"hero__highlight\">何を買ったか</span>すぐ分かる",
-    "lead": "Shopeeの購入履歴を、検索できる家計簿としてパソコン内に整理します。注文の検索、支出の推移の確認、照合用CSVの書き出しまで。家計簿づけもカード明細のチェックも、ずっと手早くなります。",
+    "eyebrow": "Chrome · Shopee Taiwan · PChome 24h",
+    "title": "台湾ShopeeとPChome 24hの注文管理",
+    "lead": "台湾ShopeeとPChome 24hの注文検索、純支出の分析、照合用CSVとJSONバックアップに対応する無料Chrome拡張機能です。データはブラウザに保存されます。",
     "cta_primary": "無料で導入",
     "cta_secondary": "使い方を見る",
     "notes": [
@@ -37,7 +37,7 @@
   },
   "mock": {
     "aria": "管理画面のイメージ：支出合計、注文数、月別の支出棒グラフ、最近の注文",
-    "window": "Shopee購入履歴",
+    "window": "EC支出台帳",
     "tabs": [
       "概要",
       "注文明細",
@@ -118,7 +118,7 @@
   "features": {
     "kicker": "主な機能",
     "title": "家計簿づけ、照合、支出の振り返りをひとつの画面で",
-    "lead": "<strong>Shopee Expense Exporter</strong>は、ソースコードを公開している無料のChrome拡張機能です。台湾Shopee（shopee.tw）の購入者アカウントの購入履歴をブラウザ内の家計簿として整理し、CSVで書き出せます。ExcelやGoogleスプレッドシートで家計簿をつけたり、クレジットカード明細や銀行の引き落としと照合したりするのに役立ちます。",
+    "lead": "台湾ShopeeとPChome 24hの注文検索、純支出の分析、照合用CSVとJSONバックアップに対応する無料Chrome拡張機能です。データはブラウザに保存されます。",
     "items": [
       {
         "when": "日々の家計簿に",
@@ -157,7 +157,7 @@
       },
       {
         "title": "分からない値は空欄のまま",
-        "text": "明細が未取得の注文は「データ不完全」と表示し、推測の金額で埋めません。現在の合計は返金を差し引いていません。"
+        "text": "確定した返金を差し引きます。Shopeeは返金を同期でき、PChomeは手動で登録できます。"
       }
     ],
     "calc": {
@@ -221,8 +221,8 @@
     "title": "安心して使える4つの理由",
     "items": [
       {
-        "title": "Shopeeの購入履歴ページでのみ動作",
-        "text": "ログイン中のshopee.tw「購入履歴」ページで、あなたがすでに見られる情報だけを読み取ります。"
+        "title": "EC支出台帳",
+        "text": "Chromeで台湾ShopeeとPChome 24hに対応します。momoとmo店+は生データ取得テストのみです。"
       },
       {
         "title": "データはローカル保存",
@@ -243,14 +243,11 @@
     "title": "1分ほどで導入完了",
     "lead": "Chromeにそのまま読み込むだけ。Pythonもビルドも不要です。",
     "steps": [
-      "拡張機能のZIPをダウンロードして展開します。",
-      "Chromeで <code>chrome://extensions/</code> を開き、右上の「デベロッパー モード」をオンにします。",
-      "「パッケージ化されていない拡張機能を読み込む」をクリックし、<code>manifest.json</code> を含むフォルダを選びます。",
-      "ツールバーの拡張機能メニューから「蝦皮消費紀錄採集」を開き、スキャンを始めます。"
+      "ソースコードを解凍し、chrome://extensions/でデベロッパーモードを有効にしてbrowser-extensionフォルダーを読み込みます。"
     ],
     "card_title": "無料ダウンロード",
     "card_text": "ソースコード公開。ダウンロードしてすぐ読み込めます。コードの確認、更新のチェック、不具合の報告はGitHubへ。",
-    "download": "ZIPをダウンロード",
+    "download": "ソースコードを入手",
     "meta": [
       {
         "term": "ブラウザ",
@@ -258,7 +255,7 @@
       },
       {
         "term": "対応サイト",
-        "desc": "台湾Shopee（shopee.tw）の購入者アカウント"
+        "desc": "Shopee Taiwan · PChome 24h"
       },
       {
         "term": "画面の言語",
@@ -274,11 +271,11 @@
     "kicker": "もっと手軽に",
     "title": "スクショと書き写しは、もう必要ありません",
     "lead": "購入履歴ページは1件ずつ確認するには十分ですが、家計簿や照合には拡張機能のほうがスクロールと書き写しの手間を省けます。",
-    "caption": "Shopeeの注文を手作業で整理する場合とShopee Expense Exporterの比較",
+    "caption": "Shopeeの注文を手作業で整理する場合とEC支出台帳の比較",
     "head": [
       "やりたいこと",
       "手作業のスクショ",
-      "Shopee Expense Exporter"
+      "EC支出台帳"
     ],
     "rows": [
       {
@@ -314,7 +311,7 @@
     "items": [
       {
         "q": "Shopeeの購入履歴は書き出せますか？",
-        "a": "Shopeeには購入者が購入履歴をダウンロードする機能がありません。Shopee Expense Exporterを使えば、照合用CSV（商品ごとに1行）と注文バックアップJSONとして書き出せます。"
+        "a": "Shopeeには購入者が購入履歴をダウンロードする機能がありません。EC支出台帳を使えば、照合用CSV（商品ごとに1行）と注文バックアップJSONとして書き出せます。"
       },
       {
         "q": "CSVはExcelで開けますか？",
@@ -334,7 +331,7 @@
       },
       {
         "q": "合計は返金を差し引いていますか？",
-        "a": "現時点では差し引いていません。合計は各注文の支払額の合計で、返金後の実質支出ではありません。"
+        "a": "確定した返金を差し引きます。Shopeeは返金を同期でき、PChomeは手動で登録できます。"
       },
       {
         "q": "「データ不完全」と表示される注文があるのはなぜ？",
@@ -354,11 +351,11 @@
       },
       {
         "q": "日本のShopeeやほかのブラウザに対応していますか？",
-        "a": "現在は台湾Shopee（shopee.tw）のみ対応しており、Google Chromeを正式な対応ブラウザとしています。ほかの国・地域のShopeeやほかのブラウザは未対応・未検証です。"
+        "a": "Chromeで台湾ShopeeとPChome 24hに対応します。momoとmo店+は生データ取得テストのみです。"
       },
       {
         "q": "料金はかかりますか？",
-        "a": "かかりません。Shopee Expense Exporterは無料で、ソースコードはGitHubで公開しています。"
+        "a": "かかりません。EC支出台帳は無料で、ソースコードはGitHubで公開しています。"
       }
     ]
   },
@@ -374,7 +371,7 @@
     "updated": "最終更新：<time datetime=\"{iso_date}\">{date}</time>・v{version}"
   },
   "app": {
-    "description": "Shopee Expense Exporterは、ソースコードを公開している無料のChrome拡張機能です。台湾Shopee（shopee.tw）の購入者の購入履歴をブラウザ内の家計簿に整理し、注文検索、支出集計、照合用CSVの書き出し、JSONバックアップを提供します。",
+    "description": "台湾ShopeeとPChome 24hの注文検索、純支出の分析、照合用CSVとJSONバックアップに対応する無料Chrome拡張機能です。データはブラウザに保存されます。",
     "features": [
       "「購入履歴」から購入一覧をスキャン",
       "注文明細を補完：商品のバリエーション、支払額、支払方法、発票番号",
@@ -387,11 +384,11 @@
   },
   "howto": {
     "name": "Shopeeの購入履歴を書き出す方法",
-    "description": "Chrome拡張機能Shopee Expense Exporterで、台湾Shopeeの購入履歴を照合用CSVに書き出します。",
+    "description": "Chrome拡張機能EC支出台帳で、台湾Shopeeの購入履歴を照合用CSVに書き出します。",
     "steps": [
       {
         "name": "拡張機能を導入",
-        "text": "拡張機能のZIPをダウンロードして展開し、chrome://extensions/ でデベロッパー モードをオンにして manifest.json を含むフォルダを読み込みます。"
+        "text": "ソースコードを解凍し、chrome://extensions/でデベロッパーモードを有効にしてbrowser-extensionフォルダーを読み込みます。"
       },
       {
         "name": "購入一覧をスキャン",

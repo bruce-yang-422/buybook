@@ -37,7 +37,7 @@
         └── images/            logo、favicon、apple-touch-icon、og-image
 ```
 
-`logo.svg`、`favicon-32.png`、`apple-touch-icon.png` 複製自 `browser-extension/assets/`。更新品牌圖時請一併更新。
+`logo.svg`、`favicon-32.png`、`apple-touch-icon.png` 複製自 `browser-extension/assets/`。分享預覽直接使用擴充功能的 `icon-512.png`。
 
 ## 修改內容與建置
 
@@ -103,6 +103,8 @@
 ## SEO 與 GEO
 
 GEO（Generative Engine Optimization）的目標是讓 ChatGPT、Claude、Perplexity、Google AI 摘要等生成式引擎能正確理解並引用本站；做法同時符合傳統 SEO。
+
+多平台版本的產品定位為「電商消費帳本」。官網下載連結與 `SoftwareApplication.downloadUrl` 指向主分支原始碼 ZIP。各語系的標題、摘要與 FAQ 分別說明蝦皮台灣、PChome 24h 的訂單支援，以及 momo 購物、mo 店+ 的原始攔截測試範圍。
 
 | 項目 | 位置 | 作用 |
 | --- | --- | --- |

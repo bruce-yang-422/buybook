@@ -5,14 +5,14 @@
     "og_locale": "id_ID",
     "path": "id/",
     "native_name": "Bahasa Indonesia",
-    "title": "Shopee Expense Exporter | Ekstensi Chrome gratis untuk ekspor riwayat belanja Shopee Taiwan ke CSV",
-    "description": "Ekstensi Chrome gratis yang mengubah riwayat belanja Shopee Taiwan (shopee.tw) menjadi buku catatan di komputer Anda: cari pesanan, lihat pengeluaran bulanan, dan ekspor CSV siap Excel untuk pencatatan keuangan dan pencocokan tagihan kartu kredit. Data tetap di browser Anda.",
-    "og_title": "Shopee Expense Exporter | Catat pengeluaran dan cocokkan tagihan kartu",
-    "og_description": "Di tagihan kartu hanya tertulis “Shopee”? Temukan apa yang Anda beli: cari pesanan dan ekspor CSV untuk rekonsiliasi.",
+    "title": "Buku Belanja Online | Kelola pesanan Shopee Taiwan dan PChome 24h",
+    "description": "Ekstensi Chrome gratis untuk mencari pesanan Shopee Taiwan dan PChome 24h, menganalisis belanja bersih, serta mengekspor CSV dan cadangan JSON. Data disimpan di browser.",
+    "og_title": "Buku Belanja Online | Kelola pesanan Shopee Taiwan dan PChome 24h",
+    "og_description": "Ekstensi Chrome gratis untuk mencari pesanan Shopee Taiwan dan PChome 24h, menganalisis belanja bersih, serta mengekspor CSV dan cadangan JSON. Data disimpan di browser.",
     "skip": "Langsung ke konten"
   },
   "brand": {
-    "name": "Shopee Expense Exporter"
+    "name": "Buku Belanja Online"
   },
   "nav": {
     "label": "Navigasi utama",
@@ -24,9 +24,9 @@
     "install": "Pasang gratis"
   },
   "hero": {
-    "eyebrow": "Ekstensi Chrome · Untuk pembeli Shopee Taiwan",
-    "title": "Setiap tagihan Shopee,<br>langsung ketahuan <span class=\"hero__highlight\">belanja apa</span>",
-    "lead": "Ubah riwayat belanja Shopee menjadi buku catatan yang bisa dicari dan tersimpan di komputer Anda. Cari pesanan, lihat tren pengeluaran, dan ekspor CSV untuk rekonsiliasi. Mencatat keuangan dan mencocokkan tagihan kartu kredit jadi jauh lebih cepat.",
+    "eyebrow": "Chrome · Shopee Taiwan · PChome 24h",
+    "title": "Kelola pesanan Shopee Taiwan dan PChome 24h",
+    "lead": "Ekstensi Chrome gratis untuk mencari pesanan Shopee Taiwan dan PChome 24h, menganalisis belanja bersih, serta mengekspor CSV dan cadangan JSON. Data disimpan di browser.",
     "cta_primary": "Pasang gratis",
     "cta_secondary": "Lihat cara kerjanya",
     "notes": [
@@ -37,7 +37,7 @@
   },
   "mock": {
     "aria": "Ilustrasi dasbor: total pengeluaran, jumlah pesanan, grafik batang pengeluaran bulanan, dan pesanan terbaru",
-    "window": "Catatan belanja Shopee",
+    "window": "Buku Belanja Online",
     "tabs": [
       "Ringkasan",
       "Pesanan",
@@ -118,7 +118,7 @@
   "features": {
     "kicker": "Fitur unggulan",
     "title": "Catat, cocokkan, dan tinjau pengeluaran dalam satu dasbor",
-    "lead": "<strong>Shopee Expense Exporter</strong> adalah ekstensi Chrome gratis dengan kode sumber terbuka untuk umum. Ekstensi ini mengubah riwayat belanja akun pembeli Shopee Taiwan (shopee.tw) menjadi buku catatan di browser Anda, lalu mengekspornya ke CSV untuk dipakai di Excel atau Google Spreadsheet saat mencatat keuangan dan mencocokkan tagihan kartu kredit maupun mutasi rekening.",
+    "lead": "Ekstensi Chrome gratis untuk mencari pesanan Shopee Taiwan dan PChome 24h, menganalisis belanja bersih, serta mengekspor CSV dan cadangan JSON. Data disimpan di browser.",
     "items": [
       {
         "when": "Pencatatan harian",
@@ -157,7 +157,7 @@
       },
       {
         "title": "Yang belum diketahui dibiarkan kosong",
-        "text": "Pesanan tanpa detail ditandai belum lengkap, bukan diisi tebakan. Total belum dikurangi pengembalian dana."
+        "text": "Belanja bersih dikurangi pengembalian dana terkonfirmasi. Refund Shopee bisa disinkronkan dan refund PChome dicatat manual."
       }
     ],
     "calc": {
@@ -221,8 +221,8 @@
     "title": "Empat alasan untuk merasa tenang",
     "items": [
       {
-        "title": "Hanya berjalan di halaman pembelian Shopee",
-        "text": "Ekstensi hanya membaca apa yang sudah bisa Anda lihat di halaman Pesanan Saya shopee.tw saat login."
+        "title": "Buku Belanja Online",
+        "text": "Chrome mendukung Shopee Taiwan dan PChome 24h. momo dan mo Shop+ hanya untuk pengujian tangkapan mentah."
       },
       {
         "title": "Tersimpan lokal",
@@ -243,14 +243,11 @@
     "title": "Siap dalam sekitar satu menit",
     "lead": "Muat langsung ke Chrome. Tanpa Python, tanpa proses build.",
     "steps": [
-      "Unduh ZIP ekstensi lalu ekstrak.",
-      "Di Chrome, buka <code>chrome://extensions/</code> lalu aktifkan Mode developer di kanan atas.",
-      "Klik Muat yang belum dibuka, lalu pilih folder yang berisi <code>manifest.json</code>.",
-      "Buka “蝦皮消費紀錄採集” dari menu ekstensi di toolbar, lalu mulai memindai."
+      "Unduh dan ekstrak kode sumber. Aktifkan Mode developer di chrome://extensions/ dan muat folder browser-extension."
     ],
     "card_title": "Unduh gratis",
     "card_text": "Kode sumber terbuka untuk umum dan siap dimuat. Kunjungi GitHub untuk membaca kode, mengikuti pembaruan, atau melaporkan masalah.",
-    "download": "Unduh ZIP",
+    "download": "Unduh kode sumber",
     "meta": [
       {
         "term": "Browser",
@@ -258,7 +255,7 @@
       },
       {
         "term": "Situs",
-        "desc": "Akun pembeli Shopee Taiwan (shopee.tw)"
+        "desc": "Shopee Taiwan · PChome 24h"
       },
       {
         "term": "Antarmuka",
@@ -274,11 +271,11 @@
     "kicker": "Cara yang lebih praktis",
     "title": "Tak perlu lagi tangkapan layar dan salin manual",
     "lead": "Pesanan Saya cocok untuk melihat satu pesanan. Untuk pencatatan dan rekonsiliasi, ekstensi menghemat waktu menggulir dan menyalin.",
-    "caption": "Perbandingan mencatat pesanan Shopee secara manual dengan Shopee Expense Exporter",
+    "caption": "Perbandingan mencatat pesanan Shopee secara manual dengan Buku Belanja Online",
     "head": [
       "Kebutuhan",
       "Tangkapan layar manual",
-      "Shopee Expense Exporter"
+      "Buku Belanja Online"
     ],
     "rows": [
       {
@@ -314,7 +311,7 @@
     "items": [
       {
         "q": "Bisakah riwayat belanja Shopee diekspor?",
-        "a": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Shopee Expense Exporter, riwayat itu bisa diekspor menjadi CSV rekonsiliasi (satu baris per barang) dan JSON cadangan pesanan."
+        "a": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Buku Belanja Online, riwayat itu bisa diekspor menjadi CSV rekonsiliasi (satu baris per barang) dan JSON cadangan pesanan."
       },
       {
         "q": "Apakah CSV-nya bisa dibuka di Excel?",
@@ -334,7 +331,7 @@
       },
       {
         "q": "Apakah total sudah dikurangi pengembalian dana?",
-        "a": "Belum. Total adalah jumlah dibayar per pesanan dan bukan pengeluaran bersih setelah pengembalian dana."
+        "a": "Belanja bersih dikurangi pengembalian dana terkonfirmasi. Refund Shopee bisa disinkronkan dan refund PChome dicatat manual."
       },
       {
         "q": "Kenapa ada pesanan bertanda belum lengkap?",
@@ -354,11 +351,11 @@
       },
       {
         "q": "Apakah mendukung Shopee negara lain, misalnya Shopee Indonesia?",
-        "a": "Belum. Saat ini hanya Shopee Taiwan (shopee.tw) yang didukung, dengan Google Chrome sebagai browser resmi. Situs Shopee lain, termasuk shopee.co.id, dan browser lain belum didukung atau diuji."
+        "a": "Chrome mendukung Shopee Taiwan dan PChome 24h. momo dan mo Shop+ hanya untuk pengujian tangkapan mentah."
       },
       {
         "q": "Apakah berbayar?",
-        "a": "Tidak. Shopee Expense Exporter gratis, dan kode sumbernya terbuka untuk umum di GitHub."
+        "a": "Tidak. Buku Belanja Online gratis, dan kode sumbernya terbuka untuk umum di GitHub."
       }
     ]
   },
@@ -374,7 +371,7 @@
     "updated": "Terakhir diperbarui: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
   },
   "app": {
-    "description": "Shopee Expense Exporter adalah ekstensi Chrome gratis dengan kode sumber terbuka untuk umum yang mengubah riwayat belanja pembeli Shopee Taiwan (shopee.tw) menjadi buku catatan di browser, dengan pencarian pesanan, statistik pengeluaran, ekspor CSV rekonsiliasi, dan cadangan JSON.",
+    "description": "Ekstensi Chrome gratis untuk mencari pesanan Shopee Taiwan dan PChome 24h, menganalisis belanja bersih, serta mengekspor CSV dan cadangan JSON. Data disimpan di browser.",
     "features": [
       "Memindai daftar pembelian dari Pesanan Saya",
       "Melengkapi detail pesanan: varian, jumlah dibayar, metode pembayaran, nomor faktur",
@@ -387,11 +384,11 @@
   },
   "howto": {
     "name": "Cara mengekspor riwayat belanja Shopee",
-    "description": "Gunakan ekstensi Chrome Shopee Expense Exporter untuk mengekspor riwayat belanja Shopee Taiwan menjadi CSV rekonsiliasi.",
+    "description": "Gunakan ekstensi Chrome Buku Belanja Online untuk mengekspor riwayat belanja Shopee Taiwan menjadi CSV rekonsiliasi.",
     "steps": [
       {
         "name": "Pasang ekstensi",
-        "text": "Unduh dan ekstrak ZIP ekstensi, aktifkan Mode developer di chrome://extensions/, lalu muat folder yang berisi manifest.json."
+        "text": "Unduh dan ekstrak kode sumber. Aktifkan Mode developer di chrome://extensions/ dan muat folder browser-extension."
       },
       {
         "name": "Pindai daftar pembelian",

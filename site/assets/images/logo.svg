@@ -1,47 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-labelledby="logo-title logo-desc">
-  <title id="logo-title">蝦皮消費紀錄匯出小工具 Logo</title>
-  <desc id="logo-desc">蝦皮珊瑚橘圓角方形底圖上，結合購物袋、白色鋸齒消費明細帳單與深靛藍匯出箭頭徽章的向量標誌。</desc>
+  <title id="logo-title">電商消費帳本標誌</title>
+  <desc id="logo-desc">石板藍底圖上的橘色購物袋、白色帳單、柔桃紅金額圖塊和灰紫色匯出徽章，帳單以四個平台色標示明細。</desc>
 
   <defs>
-    <!-- Primary tile gradient: luminous Shopee vermilion-coral -->
-    <linearGradient id="tile-bg" x1="120" y1="68" x2="904" y2="956" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF7043"/>
-      <stop offset="50%" stop-color="#EE4D2D"/>
-      <stop offset="100%" stop-color="#C2240F"/>
+    <linearGradient id="tile-bg" x1="130" y1="76" x2="900" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#465E75"/>
+      <stop offset="100%" stop-color="#26394E"/>
     </linearGradient>
 
     <!-- Soft studio highlight on upper-left of tile -->
     <radialGradient id="tile-glow" cx="270" cy="190" r="680" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFB892" stop-opacity="0.44"/>
-      <stop offset="50%" stop-color="#FF7B52" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#FF7B52" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#C3D0DE" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#A8BACD" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#A8BACD" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Subtle bottom-right depth vignette -->
     <radialGradient id="tile-shade" cx="850" cy="870" r="560" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#751104" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#751104" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#141D42" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#141D42" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Crisp inner glass rim stroke -->
     <linearGradient id="tile-rim" x1="512" y1="48" x2="512" y2="976" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
       <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.06"/>
-      <stop offset="75%" stop-color="#5E0D03" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#5E0D03" stop-opacity="0.24"/>
+      <stop offset="75%" stop-color="#182349" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#182349" stop-opacity="0.24"/>
     </linearGradient>
 
     <!-- Bag handle gradient -->
     <linearGradient id="handle-grad" x1="368" y1="164" x2="368" y2="332" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#FFD8C7"/>
+      <stop offset="100%" stop-color="#F6E3D8"/>
     </linearGradient>
 
     <!-- Shopping bag body gradient -->
     <linearGradient id="bag-grad" x1="200" y1="286" x2="500" y2="728" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFEDE4"/>
-      <stop offset="55%" stop-color="#FFD2BE"/>
-      <stop offset="100%" stop-color="#FFB192"/>
+      <stop offset="0%" stop-color="#F9EBE3"/>
+      <stop offset="55%" stop-color="#EAC4AF"/>
+      <stop offset="100%" stop-color="#DDA88C"/>
     </linearGradient>
 
     <!-- Shopping bag top-edge sheen -->
@@ -53,14 +51,14 @@
     <!-- Crisp white receipt paper gradient -->
     <linearGradient id="receipt-grad" x1="544" y1="234" x2="544" y2="830" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="74%" stop-color="#FFFDFB"/>
-      <stop offset="100%" stop-color="#F6EEF5"/>
+      <stop offset="74%" stop-color="#FAFCFF"/>
+      <stop offset="100%" stop-color="#E9EFF8"/>
     </linearGradient>
 
     <!-- Receipt icon tile gradient -->
     <linearGradient id="coin-bg" x1="382" y1="286" x2="486" y2="390" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFF2EB"/>
-      <stop offset="100%" stop-color="#FFDFD0"/>
+      <stop offset="0%" stop-color="#F5E9EF"/>
+      <stop offset="100%" stop-color="#ECD4E0"/>
     </linearGradient>
 
     <!-- Clip path for squircle tile -->
@@ -68,17 +66,17 @@
       <rect x="48" y="48" width="928" height="928" rx="224"/>
     </clipPath>
 
-    <!-- Soft warm drop shadows -->
+    <!-- Soft cool drop shadows -->
     <filter id="shadow-bag" x="96" y="120" width="560" height="680" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#7A1405" flood-opacity="0.32"/>
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#1D2C59" flood-opacity="0.22"/>
     </filter>
 
     <filter id="shadow-receipt" x="260" y="196" width="580" height="700" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="-8" dy="22" stdDeviation="24" flood-color="#661004" flood-opacity="0.28"/>
+      <feDropShadow dx="-8" dy="22" stdDeviation="24" flood-color="#18274D" flood-opacity="0.20"/>
     </filter>
 
     <filter id="shadow-badge" x="540" y="540" width="400" height="400" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="-6" dy="14" stdDeviation="16" flood-color="#1E1047" flood-opacity="0.28"/>
+      <feDropShadow dx="-6" dy="14" stdDeviation="16" flood-color="#143547" flood-opacity="0.20"/>
     </filter>
   </defs>
 
@@ -88,7 +86,8 @@
     <rect x="48" y="48" width="928" height="928" rx="224" fill="url(#tile-glow)"/>
     <rect x="48" y="48" width="928" height="928" rx="224" fill="url(#tile-shade)"/>
   </g>
-  <rect x="51" y="51" width="922" height="922" rx="221" stroke="url(#tile-rim)" stroke-width="6"/>
+  <rect x="54" y="54" width="916" height="916" rx="218" stroke="#23374D" stroke-width="12"/>
+  <rect x="65" y="65" width="894" height="894" rx="207" stroke="url(#tile-rim)" stroke-width="6"/>
 
   <!-- Layer 1: Shopping Bag (Optically balanced back-left anchor) -->
   <g filter="url(#shadow-bag)">
@@ -105,12 +104,12 @@
           fill="url(#bag-sheen)"/>
 
     <!-- Subtle bag side gusset crease -->
-    <path d="M 226 352 L 206 664" stroke="#E6987A" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 226 352 L 206 664" stroke="#9E6550" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
 
     <!-- Handle grommet eyelet -->
-    <circle cx="288" cy="340" r="15" fill="#DC3E1F" opacity="0.9"/>
-    <circle cx="288" cy="340" r="6" fill="#FFEDE4"/>
-    <circle cx="452" cy="340" r="15" fill="#DC3E1F" opacity="0.9"/>
+    <circle cx="288" cy="340" r="15" fill="#905C4C" opacity="0.9"/>
+    <circle cx="288" cy="340" r="6" fill="#F9EBE3"/>
+    <circle cx="452" cy="340" r="15" fill="#905C4C" opacity="0.9"/>
   </g>
 
   <!-- Layer 2: Crisp White Expense Receipt / Ledger Card (Center Hero) -->
@@ -140,46 +139,51 @@
     <rect x="382" y="286" width="104" height="104" rx="28" fill="url(#coin-bg)"/>
 
     <!-- Pure vector "$" currency emblem -->
-    <g stroke="#EE4D2D" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#874965" stroke-linecap="round" stroke-linejoin="round">
       <line x1="434" y1="304" x2="434" y2="372" stroke-width="11"/>
       <path d="M 455 322 C 453 313 444 309 434 309 C 421 309 413 316 413 325 C 413 334 422 337 435 339 C 448 341 457 345 457 354 C 457 363 448 368 434 368 C 421 368 413 363 411 354"
             stroke-width="12"/>
     </g>
 
     <!-- Header title & subtitle bars -->
-    <rect x="510" y="304" width="184" height="28" rx="14" fill="#211B3D"/>
-    <rect x="510" y="350" width="118" height="20" rx="10" fill="#BEB8D6"/>
+    <rect x="510" y="304" width="184" height="28" rx="14" fill="#29384D"/>
+    <rect x="510" y="350" width="118" height="20" rx="10" fill="#ADB9C8"/>
 
     <!-- Dotted receipt perforation divider -->
     <line x1="386" y1="426" x2="702" y2="426" stroke="#E0DAE9" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 18"/>
 
     <!-- Structured Expense / CSV Ledger Rows (all cleanly clear of export badge) -->
-    <!-- Row 1 -->
-    <circle cx="394" cy="472" r="10" fill="#EE4D2D"/>
-    <rect x="420" y="461" width="154" height="22" rx="11" fill="#443F61"/>
-    <rect x="618" y="461" width="88" height="22" rx="11" fill="#DCD6EC"/>
+    <!-- Shopee orange -->
+    <circle cx="394" cy="472" r="12" fill="#C56848"/>
+    <rect x="420" y="458" width="154" height="28" rx="14" fill="#C56848"/>
+    <rect x="618" y="461" width="88" height="22" rx="11" fill="#EAC1B2"/>
 
-    <!-- Row 2 -->
-    <circle cx="394" cy="526" r="10" fill="#FF8457"/>
-    <rect x="420" y="515" width="122" height="22" rx="11" fill="#7A7596"/>
-    <rect x="634" y="515" width="72" height="22" rx="11" fill="#DCD6EC"/>
+    <!-- PChome red -->
+    <circle cx="394" cy="526" r="12" fill="#B54B61"/>
+    <rect x="420" y="512" width="122" height="28" rx="14" fill="#B54B61"/>
+    <rect x="634" y="515" width="72" height="22" rx="11" fill="#E6B8BF"/>
 
-    <!-- Row 3 -->
-    <circle cx="394" cy="580" r="10" fill="#5A45D6"/>
-    <rect x="420" y="569" width="144" height="22" rx="11" fill="#7A7596"/>
-    <rect x="632" y="569" width="74" height="22" rx="11" fill="#DCD6EC"/>
+    <!-- momo shopping pink -->
+    <circle cx="394" cy="580" r="12" fill="#AD527D"/>
+    <rect x="420" y="566" width="144" height="28" rx="14" fill="#AD527D"/>
+    <rect x="632" y="569" width="74" height="22" rx="11" fill="#E3BBD0"/>
 
-    <!-- Total summary highlight pill (matches extension accent palette, cleanly separated from badge) -->
-    <rect x="382" y="646" width="198" height="64" rx="20" fill="#ECEAFF"/>
-    <rect x="406" y="666" width="126" height="24" rx="12" fill="#352395"/>
+    <!-- mo Shop+ purple, drawn from the momo brand palette -->
+    <circle cx="394" cy="626" r="12" fill="#8658A0"/>
+    <rect x="420" y="612" width="132" height="28" rx="14" fill="#8658A0"/>
+    <rect x="632" y="615" width="74" height="22" rx="11" fill="#D9C2E4"/>
+
+    <!-- Total summary highlight pill (separated from the export badge) -->
+    <rect x="382" y="646" width="198" height="64" rx="20" fill="#E8EDF4"/>
+    <rect x="406" y="666" width="126" height="24" rx="12" fill="#42566E"/>
   </g>
 
-  <!-- Layer 3: Flat Royal Indigo Export Action Badge (Concentric bottom-right anchor) -->
-  <g filter="url(#shadow-badge)">
+  <!-- Layer 3: Teal Export Badge (Concentric bottom-right anchor) -->
+  <g filter="url(#shadow-badge)" transform="translate(55.2 55.35) scale(.85)">
     <!-- Crisp flat white separation ring -->
     <circle cx="736" cy="738" r="141" fill="#FFFFFF"/>
-    <!-- Pure flat royal indigo badge body (matches extension accent #352395) -->
-    <circle cx="736" cy="738" r="126" fill="#3B28A8"/>
+    <!-- mo Shop+ purple badge body -->
+    <circle cx="736" cy="738" r="126" fill="#625477"/>
 
     <!-- Export / Download Arrow into Tray (pure crisp white) -->
     <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">

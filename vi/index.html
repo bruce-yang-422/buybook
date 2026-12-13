@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopee Expense Exporter | Tiện ích Chrome miễn phí xuất lịch sử mua hàng Shopee Đài Loan ra CSV</title>
-<meta name="description" content="Tiện ích Chrome miễn phí biến lịch sử mua hàng Shopee Đài Loan (shopee.tw) thành sổ ghi chép trên máy của bạn: tìm đơn hàng, xem chi tiêu theo tháng và xuất CSV mở được ngay trong Excel để ghi chép chi tiêu và đối soát sao kê thẻ tín dụng. Dữ liệu chỉ nằm trong trình duyệt của bạn.">
+<title>Sổ chi tiêu mua sắm | Quản lý đơn Shopee Đài Loan và PChome 24h</title>
+<meta name="description" content="Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="x-default" href="https://shopee-expense.stack-base.com/">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Shopee Expense Exporter">
+<meta property="og:site_name" content="Sổ chi tiêu mua sắm">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:locale:alternate" content="en_US">
@@ -32,11 +32,11 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://shopee-expense.stack-base.com/vi/">
-<meta property="og:title" content="Shopee Expense Exporter | Ghi chép chi tiêu và đối soát sao kê thẻ">
-<meta property="og:description" content="Sao kê thẻ chỉ ghi “Shopee”? Tìm lại bạn đã mua gì: tra cứu đơn hàng và xuất CSV để đối soát.">
-<meta property="og:image" content="https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:title" content="Sổ chi tiêu mua sắm | Quản lý đơn Shopee Đài Loan và PChome 24h">
+<meta property="og:description" content="Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.">
+<meta property="og:image" content="https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/svg+xml" href="../site/assets/images/logo.svg">
@@ -57,7 +57,7 @@
       "@type": "WebSite",
       "@id": "https://shopee-expense.stack-base.com/#website",
       "url": "https://shopee-expense.stack-base.com/",
-      "name": "蝦皮消費紀錄匯出",
+      "name": "電商消費帳本",
       "inLanguage": [
         "zh-Hant-TW",
         "en",
@@ -73,8 +73,8 @@
       "@type": "WebPage",
       "@id": "https://shopee-expense.stack-base.com/vi/#webpage",
       "url": "https://shopee-expense.stack-base.com/vi/",
-      "name": "Shopee Expense Exporter | Tiện ích Chrome miễn phí xuất lịch sử mua hàng Shopee Đài Loan ra CSV",
-      "description": "Tiện ích Chrome miễn phí biến lịch sử mua hàng Shopee Đài Loan (shopee.tw) thành sổ ghi chép trên máy của bạn: tìm đơn hàng, xem chi tiêu theo tháng và xuất CSV mở được ngay trong Excel để ghi chép chi tiêu và đối soát sao kê thẻ tín dụng. Dữ liệu chỉ nằm trong trình duyệt của bạn.",
+      "name": "Sổ chi tiêu mua sắm | Quản lý đơn Shopee Đài Loan và PChome 24h",
+      "description": "Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.",
       "inLanguage": "vi",
       "isPartOf": {
         "@id": "https://shopee-expense.stack-base.com/#website"
@@ -82,24 +82,28 @@
       "about": {
         "@id": "https://shopee-expense.stack-base.com/vi/#app"
       },
-      "primaryImageOfPage": "https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg",
-      "dateModified": "2026-12-09"
+      "primaryImageOfPage": "https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png",
+      "dateModified": "2026-12-13"
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://shopee-expense.stack-base.com/vi/#app",
-      "name": "Shopee Expense Exporter",
+      "name": "Sổ chi tiêu mua sắm",
       "alternateName": [
-        "蝦皮消費紀錄匯出",
-        "Shopee Expense Exporter",
-        "虾皮消费记录导出"
+        "電商消費帳本",
+        "E-commerce Expense Ledger",
+        "Buku Belanja Online",
+        "บัญชีค่าใช้จ่ายช้อปปิ้ง",
+        "EC支出台帳",
+        "온라인 쇼핑 지출 장부",
+        "电商消费账本"
       ],
-      "description": "Shopee Expense Exporter là tiện ích Chrome miễn phí, mã nguồn công khai, biến lịch sử mua hàng của người mua Shopee Đài Loan (shopee.tw) thành sổ ghi chép lưu trong trình duyệt, có tìm kiếm đơn hàng, thống kê chi tiêu, xuất CSV đối soát và sao lưu JSON.",
+      "description": "Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.0",
+      "softwareVersion": "0.1.8",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "Quét danh sách mua hàng từ Đơn mua",
@@ -111,8 +115,7 @@
         "Dữ liệu chỉ lưu trong IndexedDB của trình duyệt"
       ],
       "image": "https://shopee-expense.stack-base.com/site/assets/images/logo.svg",
-      "screenshot": "https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg",
-      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
       "installUrl": "https://shopee-expense.stack-base.com/vi/#install",
       "offers": {
         "@type": "Offer",
@@ -132,7 +135,7 @@
       "@type": "HowTo",
       "@id": "https://shopee-expense.stack-base.com/vi/#howto",
       "name": "Cách xuất lịch sử mua hàng Shopee",
-      "description": "Dùng tiện ích Chrome Shopee Expense Exporter để xuất lịch sử mua hàng Shopee Đài Loan thành CSV đối soát.",
+      "description": "Dùng tiện ích Chrome Sổ chi tiêu mua sắm để xuất lịch sử mua hàng Shopee Đài Loan thành CSV đối soát.",
       "inLanguage": "vi",
       "tool": [
         {
@@ -145,7 +148,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Cài tiện ích",
-          "text": "Tải và giải nén ZIP tiện ích, bật Chế độ dành cho nhà phát triển tại chrome://extensions/, rồi tải thư mục chứa manifest.json."
+          "text": "Tải và giải nén mã nguồn. Bật chế độ nhà phát triển tại chrome://extensions/ và tải thư mục browser-extension."
         },
         {
           "@type": "HowToStep",
@@ -177,7 +180,7 @@
           "name": "Có xuất được lịch sử mua hàng Shopee không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Shopee không cho người mua tải lịch sử mua hàng. Với Shopee Expense Exporter, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng."
+            "text": "Shopee không cho người mua tải lịch sử mua hàng. Với Sổ chi tiêu mua sắm, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng."
           }
         },
         {
@@ -217,7 +220,7 @@
           "name": "Tổng đã trừ tiền hoàn chưa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chưa. Tổng là số tiền đã trả của các đơn, không phải chi tiêu ròng sau hoàn tiền."
+            "text": "Chi tiêu ròng trừ các khoản hoàn tiền đã xác nhận. Có thể đồng bộ hoàn tiền Shopee và nhập thủ công cho PChome."
           }
         },
         {
@@ -257,7 +260,7 @@
           "name": "Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chưa. Hiện chỉ hỗ trợ Shopee Đài Loan (shopee.tw), với Google Chrome là trình duyệt chính thức. Các trang Shopee khác, gồm shopee.vn, và trình duyệt khác chưa được hỗ trợ hay kiểm thử."
+            "text": "Chrome hỗ trợ Shopee Đài Loan và PChome 24h. momo và mo Shop+ chỉ dùng để thử thu dữ liệu thô."
           }
         },
         {
@@ -265,7 +268,7 @@
           "name": "Có mất phí không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Không. Shopee Expense Exporter miễn phí, và mã nguồn được công khai trên GitHub."
+            "text": "Không. Sổ chi tiêu mua sắm miễn phí, và mã nguồn được công khai trên GitHub."
           }
         }
       ]
@@ -290,7 +293,7 @@
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">Shopee Expense Exporter</span></a>
+    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">Sổ chi tiêu mua sắm</span></a>
     <nav class="site-nav" aria-label="Điều hướng chính">
       <a class="site-nav__link" href="#features">Tính năng</a>
       <a class="site-nav__link" href="#how">Cách dùng</a>
@@ -320,9 +323,9 @@
   <section class="hero" id="top">
     <div class="wrap hero__grid">
       <div>
-        <p class="hero__eyebrow"><span class="hero__dot"></span>Tiện ích Chrome · Dành cho người mua Shopee Đài Loan</p>
-        <h1 class="hero__title">Mỗi khoản trừ tiền Shopee,<br>đều biết rõ <span class="hero__highlight">đã mua gì</span></h1>
-        <p class="hero__lead">Biến lịch sử mua hàng Shopee thành sổ ghi chép tra cứu được, lưu ngay trên máy tính của bạn. Tìm đơn hàng, xem xu hướng chi tiêu và xuất CSV để đối soát, giúp việc ghi chép chi tiêu và kiểm tra sao kê thẻ nhanh hơn nhiều.</p>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome · Shopee Taiwan · PChome 24h</p>
+        <h1 class="hero__title">Quản lý đơn Shopee Đài Loan và PChome 24h</h1>
+        <p class="hero__lead">Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.</p>
         <div class="btn-group hero__cta">
           <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Cài miễn phí</a>
           <a class="btn btn--ghost" href="#how">Xem cách hoạt động</a>
@@ -337,7 +340,7 @@
 
       <figure class="mock-wrap">
         <div class="mock" role="img" aria-label="Minh họa bảng điều khiển: tổng chi tiêu, số đơn hàng, biểu đồ cột chi tiêu theo tháng và các đơn gần đây">
-          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">Lịch sử mua hàng Shopee</span></div>
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">Sổ chi tiêu mua sắm</span></div>
           <div class="mock__body">
             <div class="mock__tabs"><span class="mock__tab mock__tab--active">Tổng quan</span><span class="mock__tab">Đơn hàng</span><span class="mock__tab">Sao lưu</span></div>
             <div class="mock__stats">
@@ -401,7 +404,7 @@
       <header class="section-head reveal">
         <p class="section-head__kicker">Tính năng nổi bật</p>
         <h2 class="section-head__title">Ghi chép, đối soát và xem lại chi tiêu trong một bảng điều khiển</h2>
-        <p class="section-head__lead"><strong>Shopee Expense Exporter</strong> là tiện ích Chrome miễn phí, mã nguồn công khai. Tiện ích biến lịch sử mua hàng của tài khoản người mua Shopee Đài Loan (shopee.tw) thành sổ ghi chép lưu trong trình duyệt, và xuất CSV để dùng trong Excel hoặc Google Trang tính khi ghi chép chi tiêu, đối soát sao kê thẻ tín dụng và giao dịch ngân hàng.</p>
+        <p class="section-head__lead">Tiện ích Chrome miễn phí để tìm đơn Shopee Đài Loan và PChome 24h, phân tích chi tiêu ròng, xuất CSV đối soát và sao lưu JSON. Dữ liệu lưu trong trình duyệt.</p>
       </header>
       <div class="feature-grid">
         <article class="feature reveal">
@@ -444,7 +447,7 @@
         <ul class="checklist">
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Số tiền đã trả tính một lần</h3><p class="checklist__text">Phí vận chuyển, voucher và Shopee Xu chỉ giải thích phần chênh lệch, không bị cộng thêm.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Loại trùng theo ID đơn hàng</h3><p class="checklist__text">Quét lại hay nhập lại bản sao lưu đều không làm tăng số đơn; khi tải lại, đơn cũ được cập nhật.</p></div></li>
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Chưa có dữ liệu thì để trống</h3><p class="checklist__text">Đơn chưa có chi tiết được đánh dấu chưa đầy đủ thay vì điền số đoán. Tổng hiện chưa trừ tiền hoàn.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Chưa có dữ liệu thì để trống</h3><p class="checklist__text">Chi tiêu ròng trừ các khoản hoàn tiền đã xác nhận. Có thể đồng bộ hoàn tiền Shopee và nhập thủ công cho PChome.</p></div></li>
           
         </ul>
       </div>
@@ -541,7 +544,7 @@
           <h2 class="section-head__title">Bốn lý do để yên tâm</h2>
         </header>
         <ul class="checklist">
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Chỉ chạy trên trang mua hàng của Shopee</h3><p class="checklist__text">Tiện ích chỉ đọc những gì bạn vốn đã thấy trên trang Đơn mua của shopee.tw khi đăng nhập.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Sổ chi tiêu mua sắm</h3><p class="checklist__text">Chrome hỗ trợ Shopee Đài Loan và PChome 24h. momo và mo Shop+ chỉ dùng để thử thu dữ liệu thô.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Lưu trên máy</h3><p class="checklist__text">Đơn hàng nằm trong IndexedDB; tùy chọn dùng bộ nhớ cục bộ của tiện ích Chrome.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Bạn tự giữ tệp xuất</h3><p class="checklist__text">Tệp CSV và JSON được tải về máy, có thể chứa chi tiết mua hàng và số hóa đơn, hãy cất giữ cẩn thận.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Mã nguồn công khai</h3><p class="checklist__text">Mã nguồn có trên GitHub, ai cũng có thể kiểm tra tiện ích thực sự làm gì.</p></div></li>
@@ -561,24 +564,21 @@
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>Tải tệp ZIP tiện ích và giải nén.</div></li>
-          <li><div>Trong Chrome, mở <code>chrome://extensions/</code> và bật Chế độ dành cho nhà phát triển ở góc trên bên phải.</div></li>
-          <li><div>Nhấp Tải tiện ích đã giải nén, rồi chọn thư mục có chứa <code>manifest.json</code>.</div></li>
-          <li><div>Mở “蝦皮消費紀錄採集” từ menu tiện ích trên thanh công cụ và bắt đầu quét.</div></li>
+          <li><div>Tải và giải nén mã nguồn. Bật chế độ nhà phát triển tại chrome://extensions/ và tải thư mục browser-extension.</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">Tải miễn phí</h3>
           <p class="install__text">Mã nguồn công khai, tải về là dùng được. Ghé GitHub để xem mã, theo dõi cập nhật hoặc báo lỗi.</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Tải ZIP</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Tải mã nguồn</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>Trình duyệt</dt><dd>Google Chrome (Manifest V3)</dd>
-            <dt>Trang web hỗ trợ</dt><dd>Tài khoản người mua Shopee Đài Loan (shopee.tw)</dd>
+            <dt>Trang web hỗ trợ</dt><dd>Shopee Taiwan · PChome 24h</dd>
             <dt>Giao diện</dt><dd>Tiếng Trung phồn thể</dd>
-            <dt>Phiên bản</dt><dd>v0.1.0</dd>
+            <dt>Phiên bản</dt><dd>v0.1.8</dd>
             
           </dl>
         </aside>
@@ -596,9 +596,9 @@
       </header>
       <div class="compare reveal">
         <table class="compare__table">
-          <caption class="visually-hidden">So sánh ghi chép đơn Shopee thủ công với Shopee Expense Exporter</caption>
+          <caption class="visually-hidden">So sánh ghi chép đơn Shopee thủ công với Sổ chi tiêu mua sắm</caption>
           <thead>
-            <tr><th scope="col">Nhu cầu</th><th scope="col">Chụp màn hình thủ công</th><th scope="col" class="compare__ours">Shopee Expense Exporter</th></tr>
+            <tr><th scope="col">Nhu cầu</th><th scope="col">Chụp màn hình thủ công</th><th scope="col" class="compare__ours">Sổ chi tiêu mua sắm</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Tìm khoản trừ tiền là mua gì</th><td>Cuộn từng trang, mở từng đơn</td><td class="compare__ours">Tìm theo ngày, sản phẩm hoặc mã đơn</td></tr>
@@ -623,7 +623,7 @@
       <div class="faq">
         <details class="faq__item reveal">
           <summary class="faq__q">Có xuất được lịch sử mua hàng Shopee không?</summary>
-          <p class="faq__a">Shopee không cho người mua tải lịch sử mua hàng. Với Shopee Expense Exporter, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng.</p>
+          <p class="faq__a">Shopee không cho người mua tải lịch sử mua hàng. Với Sổ chi tiêu mua sắm, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Tệp CSV có mở được bằng Excel không?</summary>
@@ -643,7 +643,7 @@
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Tổng đã trừ tiền hoàn chưa?</summary>
-          <p class="faq__a">Chưa. Tổng là số tiền đã trả của các đơn, không phải chi tiêu ròng sau hoàn tiền.</p>
+          <p class="faq__a">Chi tiêu ròng trừ các khoản hoàn tiền đã xác nhận. Có thể đồng bộ hoàn tiền Shopee và nhập thủ công cho PChome.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Vì sao có đơn bị đánh dấu chưa đầy đủ?</summary>
@@ -663,11 +663,11 @@
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?</summary>
-          <p class="faq__a">Chưa. Hiện chỉ hỗ trợ Shopee Đài Loan (shopee.tw), với Google Chrome là trình duyệt chính thức. Các trang Shopee khác, gồm shopee.vn, và trình duyệt khác chưa được hỗ trợ hay kiểm thử.</p>
+          <p class="faq__a">Chrome hỗ trợ Shopee Đài Loan và PChome 24h. momo và mo Shop+ chỉ dùng để thử thu dữ liệu thô.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Có mất phí không?</summary>
-          <p class="faq__a">Không. Shopee Expense Exporter miễn phí, và mã nguồn được công khai trên GitHub.</p>
+          <p class="faq__a">Không. Sổ chi tiêu mua sắm miễn phí, và mã nguồn được công khai trên GitHub.</p>
         </details>
         
       </div>
@@ -693,7 +693,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__top">
-      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">Shopee Expense Exporter</a>
+      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">Sổ chi tiêu mua sắm</a>
       <nav class="site-footer__nav" aria-label="Điều hướng chân trang">
         <a href="#features">Tính năng</a>
         <a href="#how">Cách dùng</a>
@@ -704,7 +704,7 @@
     </div>
     <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
     <p class="site-footer__legal">Dự án độc lập có mã nguồn công khai, không liên kết hay được Shopee bảo trợ. “Shopee” và “蝦皮” là nhãn hiệu của chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn hàng, địa chỉ, số điện thoại và mã nhận hàng trước.</p>
-    <p class="site-footer__updated">Cập nhật lần cuối: <time datetime="2026-12-09">ngày 9 tháng 12 năm 2026</time> · v0.1.0</p>
+    <p class="site-footer__updated">Cập nhật lần cuối: <time datetime="2026-12-13">ngày 13 tháng 12 năm 2026</time> · v0.1.8</p>
   </div>
 </footer>
 </body>

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopee Expense Exporter | Free Chrome extension to export Shopee Taiwan purchase history to CSV</title>
-<meta name="description" content="Free Chrome extension that turns your Shopee Taiwan (shopee.tw) purchase history into a local ledger: search orders, see monthly spending and export an Excel-ready CSV for budgeting and checking credit card statements. Your data stays in your browser.">
+<title>E-commerce Expense Ledger | Shopee Taiwan and PChome 24h order tracking</title>
+<meta name="description" content="A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="x-default" href="https://shopee-expense.stack-base.com/">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Shopee Expense Exporter">
+<meta property="og:site_name" content="E-commerce Expense Ledger">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:locale:alternate" content="id_ID">
@@ -32,11 +32,11 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://shopee-expense.stack-base.com/en/">
-<meta property="og:title" content="Shopee Expense Exporter | Budgeting and card reconciliation">
-<meta property="og:description" content="One line on your card statement says “Shopee”. Find out what you bought: search orders and export a reconciliation CSV.">
-<meta property="og:image" content="https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:title" content="E-commerce Expense Ledger | Shopee Taiwan and PChome 24h order tracking">
+<meta property="og:description" content="A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.">
+<meta property="og:image" content="https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/svg+xml" href="../site/assets/images/logo.svg">
@@ -57,7 +57,7 @@
       "@type": "WebSite",
       "@id": "https://shopee-expense.stack-base.com/#website",
       "url": "https://shopee-expense.stack-base.com/",
-      "name": "蝦皮消費紀錄匯出",
+      "name": "電商消費帳本",
       "inLanguage": [
         "zh-Hant-TW",
         "en",
@@ -73,8 +73,8 @@
       "@type": "WebPage",
       "@id": "https://shopee-expense.stack-base.com/en/#webpage",
       "url": "https://shopee-expense.stack-base.com/en/",
-      "name": "Shopee Expense Exporter | Free Chrome extension to export Shopee Taiwan purchase history to CSV",
-      "description": "Free Chrome extension that turns your Shopee Taiwan (shopee.tw) purchase history into a local ledger: search orders, see monthly spending and export an Excel-ready CSV for budgeting and checking credit card statements. Your data stays in your browser.",
+      "name": "E-commerce Expense Ledger | Shopee Taiwan and PChome 24h order tracking",
+      "description": "A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://shopee-expense.stack-base.com/#website"
@@ -82,24 +82,28 @@
       "about": {
         "@id": "https://shopee-expense.stack-base.com/en/#app"
       },
-      "primaryImageOfPage": "https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg",
-      "dateModified": "2026-12-09"
+      "primaryImageOfPage": "https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png",
+      "dateModified": "2026-12-13"
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://shopee-expense.stack-base.com/en/#app",
-      "name": "Shopee Expense Exporter",
+      "name": "E-commerce Expense Ledger",
       "alternateName": [
-        "蝦皮消費紀錄匯出",
-        "Shopee Expense Exporter",
-        "虾皮消费记录导出"
+        "電商消費帳本",
+        "Buku Belanja Online",
+        "Sổ chi tiêu mua sắm",
+        "บัญชีค่าใช้จ่ายช้อปปิ้ง",
+        "EC支出台帳",
+        "온라인 쇼핑 지출 장부",
+        "电商消费账本"
       ],
-      "description": "Shopee Expense Exporter is a free Chrome extension with public source code that turns a Shopee Taiwan (shopee.tw) buyer’s purchase history into a ledger stored in the browser, with order search, spending statistics, a reconciliation CSV export and JSON backup.",
+      "description": "A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.0",
+      "softwareVersion": "0.1.8",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "Scan the purchase list from My Purchase",
@@ -111,8 +115,7 @@
         "Data stored only in the browser’s IndexedDB"
       ],
       "image": "https://shopee-expense.stack-base.com/site/assets/images/logo.svg",
-      "screenshot": "https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg",
-      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
       "installUrl": "https://shopee-expense.stack-base.com/en/#install",
       "offers": {
         "@type": "Offer",
@@ -132,7 +135,7 @@
       "@type": "HowTo",
       "@id": "https://shopee-expense.stack-base.com/en/#howto",
       "name": "How to export your Shopee purchase history",
-      "description": "Use the Shopee Expense Exporter Chrome extension to export Shopee Taiwan purchase history to a reconciliation CSV.",
+      "description": "Use the E-commerce Expense Ledger Chrome extension to export Shopee Taiwan purchase history to a reconciliation CSV.",
       "inLanguage": "en",
       "tool": [
         {
@@ -145,7 +148,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Install the extension",
-          "text": "Download and unzip the extension ZIP, turn on Developer mode at chrome://extensions/, and load the folder containing manifest.json."
+          "text": "Download and extract the source code. Enable Developer mode at chrome://extensions/ and load the browser-extension folder."
         },
         {
           "@type": "HowToStep",
@@ -177,7 +180,7 @@
           "name": "Can I export my Shopee purchase history?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Shopee doesn’t offer buyers a download of their purchase history. With Shopee Expense Exporter you can export it as a reconciliation CSV (one row per item) and an order backup JSON."
+            "text": "Shopee doesn’t offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON."
           }
         },
         {
@@ -217,7 +220,7 @@
           "name": "Do totals subtract refunds?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not yet. Totals are the sum of each order’s amount paid and do not represent net spending after refunds."
+            "text": "Net spending subtracts confirmed refunds. Shopee refunds can be synced, and PChome refunds can be entered manually."
           }
         },
         {
@@ -257,7 +260,7 @@
           "name": "Does it work with other Shopee countries or browsers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It currently supports Shopee Taiwan (shopee.tw) only, with Google Chrome as the supported browser. Other Shopee sites and other browsers are not supported or tested."
+            "text": "Chrome supports Shopee Taiwan and PChome 24h. momo Shopping and mo Shop+ are available for raw capture testing only."
           }
         },
         {
@@ -265,7 +268,7 @@
           "name": "Is it free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Shopee Expense Exporter is free, and its source code is public on GitHub."
+            "text": "Yes. E-commerce Expense Ledger is free, and its source code is public on GitHub."
           }
         }
       ]
@@ -290,7 +293,7 @@
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">Shopee Expense Exporter</span></a>
+    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">E-commerce Expense Ledger</span></a>
     <nav class="site-nav" aria-label="Main">
       <a class="site-nav__link" href="#features">Features</a>
       <a class="site-nav__link" href="#how">How it works</a>
@@ -320,9 +323,9 @@
   <section class="hero" id="top">
     <div class="wrap hero__grid">
       <div>
-        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome extension · For Shopee Taiwan buyers</p>
-        <h1 class="hero__title">Every Shopee charge,<br>matched to <span class="hero__highlight">what you bought</span></h1>
-        <p class="hero__lead">Turn your Shopee purchase history into a searchable ledger that stays on your computer. Look up orders, see spending trends and export a reconciliation CSV, so budgeting and checking card statements take minutes, not an evening of scrolling.</p>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome · Shopee Taiwan · PChome 24h</p>
+        <h1 class="hero__title">Shopee Taiwan and PChome 24h order tracking</h1>
+        <p class="hero__lead">A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.</p>
         <div class="btn-group hero__cta">
           <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Get it free</a>
           <a class="btn btn--ghost" href="#how">See how it works</a>
@@ -337,7 +340,7 @@
 
       <figure class="mock-wrap">
         <div class="mock" role="img" aria-label="Illustration of the dashboard: total spend, order count, a monthly spending bar chart and recent orders">
-          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">Shopee purchase records</span></div>
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">E-commerce Expense Ledger</span></div>
           <div class="mock__body">
             <div class="mock__tabs"><span class="mock__tab mock__tab--active">Overview</span><span class="mock__tab">Orders</span><span class="mock__tab">Backup</span></div>
             <div class="mock__stats">
@@ -401,7 +404,7 @@
       <header class="section-head reveal">
         <p class="section-head__kicker">Features</p>
         <h2 class="section-head__title">Budgeting, reconciling and reviewing, in one dashboard</h2>
-        <p class="section-head__lead"><strong>Shopee Expense Exporter</strong> is a free Chrome extension with public source code. It turns the purchase history of a Shopee Taiwan (shopee.tw) buyer account into a ledger stored in your browser, and exports a CSV you can use in Excel or Google Sheets for budgeting and checking credit card and bank statements.</p>
+        <p class="section-head__lead">A free Chrome extension to search Shopee Taiwan and PChome 24h orders, analyze net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.</p>
       </header>
       <div class="feature-grid">
         <article class="feature reveal">
@@ -444,7 +447,7 @@
         <ul class="checklist">
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Each order’s amount paid counts once</h3><p class="checklist__text">Shipping, vouchers and Shopee Coins explain the difference but are never added on top.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Duplicates removed by order ID</h3><p class="checklist__text">Scanning again or re-importing a backup never inflates your order count; re-fetching updates the same order.</p></div></li>
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Unknown stays blank</h3><p class="checklist__text">Orders without details are marked incomplete instead of being filled with a guess. Totals do not yet subtract refunds.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Unknown stays blank</h3><p class="checklist__text">Net spending subtracts confirmed refunds. Shopee refunds can be synced, and PChome refunds can be entered manually.</p></div></li>
           
         </ul>
       </div>
@@ -541,7 +544,7 @@
           <h2 class="section-head__title">Four reasons to feel at ease</h2>
         </header>
         <ul class="checklist">
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Runs only on Shopee purchase pages</h3><p class="checklist__text">It reads only what you can already see on shopee.tw’s My Purchase pages while signed in.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">E-commerce Expense Ledger</h3><p class="checklist__text">Chrome supports Shopee Taiwan and PChome 24h. momo Shopping and mo Shop+ are available for raw capture testing only.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Stored locally</h3><p class="checklist__text">Orders live in IndexedDB; preferences use Chrome’s local extension storage.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">You keep the exports</h3><p class="checklist__text">CSV and JSON files download to your computer. They may include purchase details and invoice numbers, so store them safely.</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Public source code</h3><p class="checklist__text">The code is on GitHub, so anyone can check exactly what the extension does.</p></div></li>
@@ -561,24 +564,21 @@
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>Download the extension ZIP and unzip it.</div></li>
-          <li><div>In Chrome, open <code>chrome://extensions/</code> and turn on Developer mode (top right).</div></li>
-          <li><div>Click Load unpacked and choose the folder that contains <code>manifest.json</code>.</div></li>
-          <li><div>Open “蝦皮消費紀錄採集” from the extensions menu in the toolbar and start scanning.</div></li>
+          <li><div>Download and extract the source code. Enable Developer mode at chrome://extensions/ and load the browser-extension folder.</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">Free download</h3>
           <p class="install__text">Public source code, ready to load. Visit GitHub to read the code, follow updates or report an issue.</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download ZIP</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download source code</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>Browser</dt><dd>Google Chrome (Manifest V3)</dd>
-            <dt>Works on</dt><dd>Shopee Taiwan (shopee.tw) buyer accounts</dd>
+            <dt>Works on</dt><dd>Shopee Taiwan · PChome 24h</dd>
             <dt>Interface</dt><dd>Traditional Chinese</dd>
-            <dt>Version</dt><dd>v0.1.0</dd>
+            <dt>Version</dt><dd>v0.1.8</dd>
             
           </dl>
         </aside>
@@ -596,9 +596,9 @@
       </header>
       <div class="compare reveal">
         <table class="compare__table">
-          <caption class="visually-hidden">Tracking Shopee orders by hand compared with Shopee Expense Exporter</caption>
+          <caption class="visually-hidden">Tracking Shopee orders by hand compared with E-commerce Expense Ledger</caption>
           <thead>
-            <tr><th scope="col">Task</th><th scope="col">Screenshots by hand</th><th scope="col" class="compare__ours">Shopee Expense Exporter</th></tr>
+            <tr><th scope="col">Task</th><th scope="col">Screenshots by hand</th><th scope="col" class="compare__ours">E-commerce Expense Ledger</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Find what a charge was for</th><td>Scroll back page by page, open each order</td><td class="compare__ours">Search by date, product or order number</td></tr>
@@ -623,7 +623,7 @@
       <div class="faq">
         <details class="faq__item reveal">
           <summary class="faq__q">Can I export my Shopee purchase history?</summary>
-          <p class="faq__a">Shopee doesn’t offer buyers a download of their purchase history. With Shopee Expense Exporter you can export it as a reconciliation CSV (one row per item) and an order backup JSON.</p>
+          <p class="faq__a">Shopee doesn’t offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Does the CSV open in Excel?</summary>
@@ -643,7 +643,7 @@
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Do totals subtract refunds?</summary>
-          <p class="faq__a">Not yet. Totals are the sum of each order’s amount paid and do not represent net spending after refunds.</p>
+          <p class="faq__a">Net spending subtracts confirmed refunds. Shopee refunds can be synced, and PChome refunds can be entered manually.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Why are some orders marked as incomplete?</summary>
@@ -663,11 +663,11 @@
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Does it work with other Shopee countries or browsers?</summary>
-          <p class="faq__a">It currently supports Shopee Taiwan (shopee.tw) only, with Google Chrome as the supported browser. Other Shopee sites and other browsers are not supported or tested.</p>
+          <p class="faq__a">Chrome supports Shopee Taiwan and PChome 24h. momo Shopping and mo Shop+ are available for raw capture testing only.</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">Is it free?</summary>
-          <p class="faq__a">Yes. Shopee Expense Exporter is free, and its source code is public on GitHub.</p>
+          <p class="faq__a">Yes. E-commerce Expense Ledger is free, and its source code is public on GitHub.</p>
         </details>
         
       </div>
@@ -693,7 +693,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__top">
-      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">Shopee Expense Exporter</a>
+      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">E-commerce Expense Ledger</a>
       <nav class="site-footer__nav" aria-label="Footer">
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
@@ -704,7 +704,7 @@
     </div>
     <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
     <p class="site-footer__legal">An independent project with public source code, not affiliated with or endorsed by Shopee. “Shopee” and “蝦皮” are trademarks of their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.</p>
-    <p class="site-footer__updated">Last updated: <time datetime="2026-12-09">December 9, 2026</time> · v0.1.0</p>
+    <p class="site-footer__updated">Last updated: <time datetime="2026-12-13">December 13, 2026</time> · v0.1.8</p>
   </div>
 </footer>
 </body>

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蝦皮消費紀錄匯出｜免費 Chrome 擴充功能：匯出蝦皮購買紀錄 CSV、記帳與信用卡對帳</title>
-<meta name="description" content="免費 Chrome 擴充功能，把蝦皮台灣（shopee.tw）購買紀錄整理成本機帳本：搜尋訂單、統計每月花費，並匯出 Excel 可直接開啟的對帳 CSV，方便記帳與核對信用卡帳單。資料只存在你的瀏覽器。">
+<title>電商消費帳本 | 蝦皮購物與 PChome 24h 訂單整理</title>
+<meta name="description" content="免費 Chrome 擴充功能。搜尋蝦皮台灣與 PChome 24h 訂單、分析淨支出，並匯出對帳 CSV 和備份 JSON。資料存於瀏覽器。">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="x-default" href="https://shopee-expense.stack-base.com/">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="蝦皮消費紀錄匯出">
+<meta property="og:site_name" content="電商消費帳本">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="id_ID">
@@ -32,11 +32,11 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://shopee-expense.stack-base.com/">
-<meta property="og:title" content="蝦皮消費紀錄匯出｜日常記帳・信用卡對帳">
-<meta property="og:description" content="帳單上只有一筆蝦皮扣款？把購買紀錄整理成本機帳本，搜尋訂單、匯出對帳 CSV。">
-<meta property="og:image" content="https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:title" content="電商消費帳本 | 蝦皮購物與 PChome 24h 訂單整理">
+<meta property="og:description" content="免費 Chrome 擴充功能。搜尋蝦皮台灣與 PChome 24h 訂單、分析淨支出，並匯出對帳 CSV 和備份 JSON。資料存於瀏覽器。">
+<meta property="og:image" content="https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/svg+xml" href="site/assets/images/logo.svg">
@@ -57,7 +57,7 @@
       "@type": "WebSite",
       "@id": "https://shopee-expense.stack-base.com/#website",
       "url": "https://shopee-expense.stack-base.com/",
-      "name": "蝦皮消費紀錄匯出",
+      "name": "電商消費帳本",
       "inLanguage": [
         "zh-Hant-TW",
         "en",
@@ -73,8 +73,8 @@
       "@type": "WebPage",
       "@id": "https://shopee-expense.stack-base.com/#webpage",
       "url": "https://shopee-expense.stack-base.com/",
-      "name": "蝦皮消費紀錄匯出｜免費 Chrome 擴充功能：匯出蝦皮購買紀錄 CSV、記帳與信用卡對帳",
-      "description": "免費 Chrome 擴充功能，把蝦皮台灣（shopee.tw）購買紀錄整理成本機帳本：搜尋訂單、統計每月花費，並匯出 Excel 可直接開啟的對帳 CSV，方便記帳與核對信用卡帳單。資料只存在你的瀏覽器。",
+      "name": "電商消費帳本 | 蝦皮購物與 PChome 24h 訂單整理",
+      "description": "免費 Chrome 擴充功能。搜尋蝦皮台灣與 PChome 24h 訂單、分析淨支出，並匯出對帳 CSV 和備份 JSON。資料存於瀏覽器。",
       "inLanguage": "zh-Hant-TW",
       "isPartOf": {
         "@id": "https://shopee-expense.stack-base.com/#website"
@@ -82,23 +82,28 @@
       "about": {
         "@id": "https://shopee-expense.stack-base.com/#app"
       },
-      "primaryImageOfPage": "https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg",
-      "dateModified": "2026-12-09"
+      "primaryImageOfPage": "https://shopee-expense.stack-base.com/browser-extension/assets/icons/icon-512.png",
+      "dateModified": "2026-12-13"
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://shopee-expense.stack-base.com/#app",
-      "name": "蝦皮消費紀錄匯出",
+      "name": "電商消費帳本",
       "alternateName": [
-        "Shopee Expense Exporter",
-        "虾皮消费记录导出"
+        "E-commerce Expense Ledger",
+        "Buku Belanja Online",
+        "Sổ chi tiêu mua sắm",
+        "บัญชีค่าใช้จ่ายช้อปปิ้ง",
+        "EC支出台帳",
+        "온라인 쇼핑 지출 장부",
+        "电商消费账本"
       ],
-      "description": "蝦皮消費紀錄匯出是一款免費、原始碼公開的 Chrome 擴充功能，可把蝦皮台灣（shopee.tw）買家帳號的購買紀錄整理成瀏覽器本機的帳本，提供訂單搜尋、消費統計，並匯出對帳 CSV 與 JSON 備份。",
+      "description": "免費 Chrome 擴充功能。搜尋蝦皮台灣與 PChome 24h 訂單、分析淨支出，並匯出對帳 CSV 和備份 JSON。資料存於瀏覽器。",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.0",
+      "softwareVersion": "0.1.8",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "從「我的購買」掃描購買清單",
@@ -110,8 +115,7 @@
         "資料只存在瀏覽器本機 IndexedDB"
       ],
       "image": "https://shopee-expense.stack-base.com/site/assets/images/logo.svg",
-      "screenshot": "https://shopee-expense.stack-base.com/site/assets/images/og-image.jpg",
-      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
       "installUrl": "https://shopee-expense.stack-base.com/#install",
       "offers": {
         "@type": "Offer",
@@ -131,7 +135,7 @@
       "@type": "HowTo",
       "@id": "https://shopee-expense.stack-base.com/#howto",
       "name": "如何匯出蝦皮消費紀錄",
-      "description": "用蝦皮消費紀錄匯出 Chrome 擴充功能，把蝦皮台灣購買紀錄匯出成對帳 CSV。",
+      "description": "用電商消費帳本 Chrome 擴充功能，把蝦皮台灣購買紀錄匯出成對帳 CSV。",
       "inLanguage": "zh-Hant-TW",
       "tool": [
         {
@@ -144,7 +148,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "安裝擴充功能",
-          "text": "下載擴充功能 ZIP 並解壓縮，在 chrome://extensions/ 啟用開發人員模式，載入含 manifest.json 的資料夾。"
+          "text": "下載原始碼並解壓縮。在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。"
         },
         {
           "@type": "HowToStep",
@@ -176,7 +180,7 @@
           "name": "蝦皮可以匯出購買紀錄或消費明細嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "蝦皮買家端沒有提供可直接下載的消費紀錄。安裝蝦皮消費紀錄匯出後，可把購買紀錄匯出成對帳 CSV（每項商品一列）與訂單備份 JSON。"
+            "text": "蝦皮買家端沒有提供可直接下載的消費紀錄。安裝電商消費帳本後，可把購買紀錄匯出成對帳 CSV（每項商品一列）與訂單備份 JSON。"
           }
         },
         {
@@ -216,7 +220,7 @@
           "name": "消費合計有扣除退款嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "目前沒有。合計是整單實付金額的加總，不代表已扣除退款後的淨支出。"
+            "text": "已確認的退款會從實付金額扣除。蝦皮可同步退款，PChome 目前可手動登記退款。"
           }
         },
         {
@@ -256,7 +260,7 @@
           "name": "支援其他國家的蝦皮或其他瀏覽器嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "目前只支援蝦皮台灣 shopee.tw，並以 Google Chrome 為正式支援的瀏覽器。其他國家的蝦皮網站與其他瀏覽器尚未支援或測試。"
+            "text": "Chrome 支援蝦皮台灣與 PChome 24h。momo 購物與 mo 店+ 目前僅供原始攔截測試。"
           }
         },
         {
@@ -264,7 +268,7 @@
           "name": "要付費嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不用。蝦皮消費紀錄匯出免費提供，原始碼公開在 GitHub。"
+            "text": "不用。電商消費帳本免費提供，原始碼公開在 GitHub。"
           }
         }
       ]
@@ -289,7 +293,7 @@
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="#top"><img src="site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">蝦皮消費紀錄匯出</span></a>
+    <a class="brand" href="#top"><img src="site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">電商消費帳本</span></a>
     <nav class="site-nav" aria-label="主要導覽">
       <a class="site-nav__link" href="#features">功能</a>
       <a class="site-nav__link" href="#how">使用方式</a>
@@ -319,9 +323,9 @@
   <section class="hero" id="top">
     <div class="wrap hero__grid">
       <div>
-        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome 擴充功能・蝦皮台灣買家適用</p>
-        <h1 class="hero__title">每一筆蝦皮扣款，<br>都找得回<span class="hero__highlight">買了什麼</span></h1>
-        <p class="hero__lead">把蝦皮購買紀錄整理成可搜尋的本機帳本。查訂單、看消費趨勢、匯出對帳 CSV，日常記帳和核對信用卡帳單都省下來回翻找的時間。</p>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome · Shopee Taiwan · PChome 24h</p>
+        <h1 class="hero__title">蝦皮購物與 PChome 24h 訂單整理</h1>
+        <p class="hero__lead">免費 Chrome 擴充功能。搜尋蝦皮台灣與 PChome 24h 訂單、分析淨支出，並匯出對帳 CSV 和備份 JSON。資料存於瀏覽器。</p>
         <div class="btn-group hero__cta">
           <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>免費安裝</a>
           <a class="btn btn--ghost" href="#how">看看怎麼用</a>
@@ -336,7 +340,7 @@
 
       <figure class="mock-wrap">
         <div class="mock" role="img" aria-label="管理後台示意畫面：總覽統計顯示消費金額、訂單數、每月實付趨勢長條圖及最近訂單">
-          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">蝦皮採集紀錄管理</span></div>
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">電商消費帳本</span></div>
           <div class="mock__body">
             <div class="mock__tabs"><span class="mock__tab mock__tab--active">總覽統計</span><span class="mock__tab">訂單明細</span><span class="mock__tab">備份與還原</span></div>
             <div class="mock__stats">
@@ -400,7 +404,7 @@
       <header class="section-head reveal">
         <p class="section-head__kicker">功能特色</p>
         <h2 class="section-head__title">記帳、對帳、回顧花費，一個後台搞定</h2>
-        <p class="section-head__lead"><strong>蝦皮消費紀錄匯出</strong>是一款免費、原始碼公開的 Chrome 擴充功能，可把蝦皮台灣（shopee.tw）買家帳號的購買紀錄整理成瀏覽器本機的帳本，並匯出 CSV，讓你在 Excel 或 Google 試算表記帳、核對信用卡帳單與銀行扣款。</p>
+        <p class="section-head__lead">免費 Chrome 擴充功能。搜尋蝦皮台灣與 PChome 24h 訂單、分析淨支出，並匯出對帳 CSV 和備份 JSON。資料存於瀏覽器。</p>
       </header>
       <div class="feature-grid">
         <article class="feature reveal">
@@ -443,7 +447,7 @@
         <ul class="checklist">
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">整單實付只算一次</h3><p class="checklist__text">運費、優惠券與蝦幣用來說明差額，不會再重複加進實付金額。</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">以訂單 ID 去除重複</h3><p class="checklist__text">重複掃描或重複匯入備份，都不會讓消費筆數變多；重撈時以新明細更新同一筆訂單。</p></div></li>
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">沒有資料就留白</h3><p class="checklist__text">只掃到清單、還沒取得明細的訂單會標示「資料不完整」，不會用猜測的金額充數。目前的合計尚未扣除退款。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">沒有資料就留白</h3><p class="checklist__text">已確認的退款會從實付金額扣除。蝦皮可同步退款，PChome 目前可手動登記退款。</p></div></li>
           
         </ul>
       </div>
@@ -540,7 +544,7 @@
           <h2 class="section-head__title">安心使用的四個理由</h2>
         </header>
         <ul class="checklist">
-          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">只在蝦皮購買頁運作</h3><p class="checklist__text">擴充功能只在 shopee.tw「我的購買」頁面讀取你已登入看得到的資料。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">電商消費帳本</h3><p class="checklist__text">Chrome 支援蝦皮台灣與 PChome 24h。momo 購物與 mo 店+ 目前僅供原始攔截測試。</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">資料存在本機</h3><p class="checklist__text">訂單以 IndexedDB 保存，偏好設定使用 Chrome 擴充功能的本機儲存。</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">匯出檔由你保管</h3><p class="checklist__text">CSV 與 JSON 下載到你的電腦，可能含購買明細與發票號碼，請妥善保存。</p></div></li>
           <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">原始碼公開可檢視</h3><p class="checklist__text">程式碼放在 GitHub，任何人都能檢查擴充功能實際做了什麼。</p></div></li>
@@ -560,24 +564,21 @@
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>下載擴充功能 ZIP 並解壓縮。</div></li>
-          <li><div>在 Chrome 開啟 <code>chrome://extensions/</code>，啟用右上角的「開發人員模式」。</div></li>
-          <li><div>點選「載入未封裝項目」，選擇內含 <code>manifest.json</code> 的資料夾。</div></li>
-          <li><div>從工具列的擴充功能選單開啟「蝦皮消費紀錄採集」，就能開始掃描。</div></li>
+          <li><div>下載原始碼並解壓縮。在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">免費下載</h3>
           <p class="install__text">原始碼公開，下載後即可載入使用。也歡迎到 GitHub 查看程式碼、追蹤更新或回報問題。</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下載 ZIP</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下載原始碼</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>瀏覽器</dt><dd>Google Chrome（Manifest V3）</dd>
-            <dt>適用網站</dt><dd>蝦皮台灣 shopee.tw 買家帳號</dd>
+            <dt>適用網站</dt><dd>Shopee Taiwan · PChome 24h</dd>
             <dt>介面語言</dt><dd>繁體中文</dd>
-            <dt>版本</dt><dd>v0.1.0</dd>
+            <dt>版本</dt><dd>v0.1.8</dd>
             
           </dl>
         </aside>
@@ -595,9 +596,9 @@
       </header>
       <div class="compare reveal">
         <table class="compare__table">
-          <caption class="visually-hidden">手動整理蝦皮訂單與使用蝦皮消費紀錄匯出的比較</caption>
+          <caption class="visually-hidden">手動整理蝦皮訂單與使用電商消費帳本的比較</caption>
           <thead>
-            <tr><th scope="col">需求</th><th scope="col">手動截圖抄寫</th><th scope="col" class="compare__ours">蝦皮消費紀錄匯出</th></tr>
+            <tr><th scope="col">需求</th><th scope="col">手動截圖抄寫</th><th scope="col" class="compare__ours">電商消費帳本</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">找出某筆扣款買了什麼</th><td>逐頁往回滑、逐筆點開訂單</td><td class="compare__ours">依日期、商品或訂單編號搜尋</td></tr>
@@ -622,7 +623,7 @@
       <div class="faq">
         <details class="faq__item reveal">
           <summary class="faq__q">蝦皮可以匯出購買紀錄或消費明細嗎？</summary>
-          <p class="faq__a">蝦皮買家端沒有提供可直接下載的消費紀錄。安裝蝦皮消費紀錄匯出後，可把購買紀錄匯出成對帳 CSV（每項商品一列）與訂單備份 JSON。</p>
+          <p class="faq__a">蝦皮買家端沒有提供可直接下載的消費紀錄。安裝電商消費帳本後，可把購買紀錄匯出成對帳 CSV（每項商品一列）與訂單備份 JSON。</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">匯出的 CSV 可以用 Excel 開啟嗎？</summary>
@@ -642,7 +643,7 @@
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">消費合計有扣除退款嗎？</summary>
-          <p class="faq__a">目前沒有。合計是整單實付金額的加總，不代表已扣除退款後的淨支出。</p>
+          <p class="faq__a">已確認的退款會從實付金額扣除。蝦皮可同步退款，PChome 目前可手動登記退款。</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">為什麼有些訂單標示「資料不完整」？</summary>
@@ -662,11 +663,11 @@
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">支援其他國家的蝦皮或其他瀏覽器嗎？</summary>
-          <p class="faq__a">目前只支援蝦皮台灣 shopee.tw，並以 Google Chrome 為正式支援的瀏覽器。其他國家的蝦皮網站與其他瀏覽器尚未支援或測試。</p>
+          <p class="faq__a">Chrome 支援蝦皮台灣與 PChome 24h。momo 購物與 mo 店+ 目前僅供原始攔截測試。</p>
         </details>
         <details class="faq__item reveal">
           <summary class="faq__q">要付費嗎？</summary>
-          <p class="faq__a">不用。蝦皮消費紀錄匯出免費提供，原始碼公開在 GitHub。</p>
+          <p class="faq__a">不用。電商消費帳本免費提供，原始碼公開在 GitHub。</p>
         </details>
         
       </div>
@@ -692,7 +693,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__top">
-      <a class="brand" href="#top"><img src="site/assets/images/logo.svg" alt="" width="28" height="28">蝦皮消費紀錄匯出</a>
+      <a class="brand" href="#top"><img src="site/assets/images/logo.svg" alt="" width="28" height="28">電商消費帳本</a>
       <nav class="site-footer__nav" aria-label="頁尾導覽">
         <a href="#features">功能</a>
         <a href="#how">使用方式</a>
@@ -703,7 +704,7 @@
     </div>
     <p class="site-footer__langs"><a href="./" hreflang="zh-Hant-TW" lang="zh-Hant-TW" aria-current="page">繁體中文</a><a href="en/" hreflang="en" lang="en">English</a><a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="th/" hreflang="th" lang="th">ภาษาไทย</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a href="zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
     <p class="site-footer__legal">本工具為個人開發、原始碼公開的專案，與蝦皮購物（Shopee）無隸屬或合作關係。「蝦皮」「Shopee」為其各自權利人之商標。回報問題時請先遮蔽訂單編號、地址、電話、取件碼等個人資料。</p>
-    <p class="site-footer__updated">最後更新：<time datetime="2026-12-09">2026 年 12 月 9 日</time>・v0.1.0</p>
+    <p class="site-footer__updated">最後更新：<time datetime="2026-12-13">2026 年 12 月 13 日</time>・v0.1.8</p>
   </div>
 </footer>
 </body>

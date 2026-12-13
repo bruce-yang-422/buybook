@@ -26,12 +26,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site" / "src"
 BASE_URL = "https://shopee-expense.stack-base.com/"
 REPO_URL = "https://github.com/bruce-yang-422/shopee-expense-exporter-extension"
-ZIP_URL = REPO_URL + "/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1"
-OG_IMAGE = BASE_URL + "site/assets/images/og-image.jpg"
+SOURCE_ZIP_URL = REPO_URL + "/archive/refs/heads/main.zip"
+OG_IMAGE = BASE_URL + "browser-extension/assets/icons/icon-512.png"
 LOGO = BASE_URL + "site/assets/images/logo.svg"
 
 # 最後更新日期：改版時調整。
-UPDATED = dt.date(2026, 12, 9)
+UPDATED = dt.date(2026, 12, 13)
 
 # 語系順序即語系選單順序。第一個為預設語系（根目錄、x-default）。
 LOCALES = ["zh-Hant-TW", "en", "id", "vi", "th", "ja", "ko", "zh-Hans"]
@@ -158,7 +158,7 @@ def build_jsonld(locale: dict, code: str, all_locales: dict) -> str:
          "operatingSystem": "Windows, macOS, Linux, ChromeOS", "browserRequirements": "Google Chrome (Manifest V3)",
          "softwareVersion": locale["_version"], "inLanguage": "zh-Hant-TW",
          "featureList": [plain(f) for f in locale["app"]["features"]],
-         "image": LOGO, "screenshot": OG_IMAGE, "downloadUrl": ZIP_URL, "installUrl": url + "#install",
+         "image": LOGO, "downloadUrl": SOURCE_ZIP_URL, "installUrl": url + "#install",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
          "author": {"@type": "Person", "name": "bruce-yang-422", "url": "https://github.com/bruce-yang-422"},
          "sameAs": [REPO_URL]},
@@ -232,7 +232,7 @@ def main() -> int:
             "root": root,
             "page_url": page_url(locale),
             "repo_url": REPO_URL,
-            "zip_url": ZIP_URL,
+            "zip_url": SOURCE_ZIP_URL,
             "og_image": OG_IMAGE,
             "languages": languages,
             "alternates": [{"hreflang": locales[c]["meta"]["hreflang"], "href": page_url(locales[c])} for c in LOCALES]
