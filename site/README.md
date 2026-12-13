@@ -162,7 +162,7 @@ python -m http.server 8000
 
 1. GitHub 儲存庫 → Settings → Pages → Source 選 `main` 分支、`/ (root)`。
 2. Custom domain 填入 `buybook.stack-base.com`（與根目錄的 `CNAME` 檔一致），DNS 檢查通過後勾選 Enforce HTTPS。
-3. 在 `stack-base.com` 的 DNS 新增 CNAME 記錄：`shopee-expense` → `bruce-yang-422.github.io`。
+3. 在 `stack-base.com` 的 DNS 新增 CNAME 記錄：`buybook` → `bruce-yang-422.github.io`。
 
 更換網域時，同步修改 `CNAME`、`scripts/build_site.py` 的 `BASE_URL`、`robots.txt`、`llms.txt` 與 README 的官網連結，再重新建置。
 
