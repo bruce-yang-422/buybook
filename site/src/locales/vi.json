@@ -6,10 +6,10 @@
     "path": "vi/",
     "native_name": "Tiếng Việt",
     "title": "Sổ chi tiêu mua sắm | Đơn Shopee Đài Loan, PChome 24h và momo",
-    "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và momo Shop+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
+    "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
     "keywords": "xuất lịch sử Shopee,lịch sử mua hàng Shopee Đài Loan,xuất đơn PChome 24h,momo shopping,ghi chép chi tiêu mua sắm online Đài Loan,CSV đối soát,tiện ích Chrome",
     "og_title": "Sổ chi tiêu mua sắm | Đơn Shopee Đài Loan, PChome 24h và momo",
-    "og_description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và momo Shop+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
+    "og_description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
     "skip": "Bỏ qua đến nội dung chính"
   },
   "brand": {
@@ -120,7 +120,7 @@
   "platforms": {
     "kicker": "Nền tảng hỗ trợ",
     "title": "Bốn trang mua sắm phổ biến ở Đài Loan, một cuốn sổ",
-    "lead": "Shopee Đài Loan và PChome 24h đã được hỗ trợ đầy đủ. momo Shopping và momo Shop+ đang được phát triển và sẽ gộp vào cùng cuốn sổ.",
+    "lead": "Shopee Đài Loan và PChome 24h đã được hỗ trợ đầy đủ. momo Shopping và mo店+ đang được phát triển và sẽ gộp vào cùng cuốn sổ.",
     "ready": "Đã hỗ trợ",
     "soon": "Đang phát triển",
     "items": [
@@ -137,7 +137,7 @@
         "text": "Đang phát triển phần đọc đơn. Hiện có thể xuất dữ liệu thô để thử nghiệm nhưng chưa tính vào thống kê."
       },
       {
-        "name": "momo Shop+",
+        "name": "mo店+",
         "text": "Phát triển cùng momo Shopping và sẽ xuất hiện trong cùng bảng điều khiển khi hoàn tất."
       }
     ]
@@ -345,7 +345,7 @@
         "a": "Có. Ở trang tra cứu đơn PChome, nhấn “採集全部訂單頁面” để lưu đơn theo đợt, rồi “補齊 PChome 訂單細項” để đọc chi tiết. Đơn PChome và Shopee nằm chung một CSV, cột đầu ghi nền tảng."
       },
       {
-        "q": "Có hỗ trợ momo Shopping và momo Shop+ không?",
+        "q": "Có hỗ trợ momo Shopping và mo店+ không?",
         "a": "Đang phát triển. Hiện chỉ có thể xuất dữ liệu thô để thử nghiệm, chưa tính vào thống kê hay CSV. Khi hoàn tất sẽ gộp vào cùng bảng điều khiển."
       },
       {
@@ -386,7 +386,7 @@
       },
       {
         "q": "Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?",
-        "a": "Hiện hỗ trợ Shopee Đài Loan và PChome 24h trên Chrome, momo Shopping và momo Shop+ đang phát triển. Shopee các nước khác và trình duyệt khác chưa được hỗ trợ."
+        "a": "Hiện hỗ trợ Shopee Đài Loan và PChome 24h trên Chrome, momo Shopping và mo店+ đang phát triển. Shopee các nước khác và trình duyệt khác chưa được hỗ trợ."
       },
       {
         "q": "Có mất phí không?",
@@ -406,9 +406,9 @@
     "updated": "Cập nhật lần cuối: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
   },
   "app": {
-    "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và momo Shop+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
+    "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo Shopping và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
     "features": [
-      "Sổ đơn hàng đa nền tảng: Shopee Đài Loan và PChome 24h; momo Shopping và momo Shop+ đang phát triển",
+      "Sổ đơn hàng đa nền tảng: Shopee Đài Loan và PChome 24h; momo Shopping và mo店+ đang phát triển",
       "Shopee: quét danh sách Đơn mua và bổ sung chi tiết",
       "PChome 24h: thu thập trang tra cứu đơn theo đợt và bổ sung chi tiết",
       "Chi tiết gồm phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn",

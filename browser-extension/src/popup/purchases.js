@@ -325,7 +325,7 @@ function historyPurchaseCsv(orders) {
     });
     for (const [index, line] of lines.entries()) {
       rows.push([
-        {shopee: '蝦皮購物', pchome: 'PChome 24h', momo: 'momo 購物', momoshopplus: 'momo 店+'}[order.platform || 'shopee'] || order.platform,
+        {shopee: '蝦皮購物', pchome: 'PChome 24h', momo: 'momo 購物', momoshopplus: 'mo店+'}[order.platform || 'shopee'] || order.platform,
         order.orderNumber, order.orderedAt, orderStatusLabel(order) || line[1],
         index === 0 ? order.paidTotal : '', order.currency || 'TWD', line[19],
         orderPaymentMethod(order) || line[25], line[16], order.invoiceNumbers?.join('、') || line[26],

@@ -6,10 +6,10 @@
     "path": "",
     "native_name": "繁體中文",
     "title": "電商消費帳本 | 蝦皮、PChome 24h、momo 訂單記帳與對帳",
-    "description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h 訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo 購物、momo 店+ 開發中。資料只存在瀏覽器。",
-    "keywords": "蝦皮消費紀錄,蝦皮匯出訂單,PChome 訂單匯出,PChome 24h 消費紀錄,momo 消費紀錄,momo 店+,網購記帳,電商記帳,信用卡對帳,對帳 CSV,Chrome 擴充功能",
+    "description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h 訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo 購物、mo店+ 開發中。資料只存在瀏覽器。",
+    "keywords": "蝦皮消費紀錄,蝦皮匯出訂單,PChome 訂單匯出,PChome 24h 消費紀錄,momo 消費紀錄,mo店+,網購記帳,電商記帳,信用卡對帳,對帳 CSV,Chrome 擴充功能",
     "og_title": "電商消費帳本 | 蝦皮、PChome 24h、momo 訂單記帳與對帳",
-    "og_description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h 訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo 購物、momo 店+ 開發中。資料只存在瀏覽器。",
+    "og_description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h 訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo 購物、mo店+ 開發中。資料只存在瀏覽器。",
     "skip": "跳到主要內容"
   },
   "brand": {
@@ -120,7 +120,7 @@
   "platforms": {
     "kicker": "支援平台",
     "title": "台灣常用的四個電商，一本帳管理",
-    "lead": "蝦皮購物與 PChome 24h 已可完整採集與對帳；momo 購物與 momo 店+ 正在開發，完成後會合併到同一本帳。",
+    "lead": "蝦皮購物與 PChome 24h 已可完整採集與對帳；momo 購物與 mo店+ 正在開發，完成後會合併到同一本帳。",
     "ready": "已支援",
     "soon": "開發中",
     "items": [
@@ -137,7 +137,7 @@
         "text": "訂單解析開發中。目前可匯出原始攔截資料供開發測試，尚不計入統計。"
       },
       {
-        "name": "momo 店+",
+        "name": "mo店+",
         "text": "與 momo 購物一同開發中，完成後會出現在同一個管理後台。"
       }
     ]
@@ -345,7 +345,7 @@
         "a": "可以。在 PChome 訂單查詢頁按「採集全部訂單頁面」分批保存訂單，再按「補齊 PChome 訂單細項」逐筆讀取明細。PChome 與蝦皮的訂單會放在同一份對帳 CSV，第一欄標示購物平台。"
       },
       {
-        "q": "支援 momo 購物和 momo 店+ 嗎？",
+        "q": "支援 momo 購物和 mo店+ 嗎？",
         "a": "正在開發。目前只能匯出原始攔截資料供開發測試，還不會計入統計與對帳 CSV。完成後會合併到同一個管理後台。"
       },
       {
@@ -386,7 +386,7 @@
       },
       {
         "q": "支援其他國家的蝦皮或其他瀏覽器嗎？",
-        "a": "目前支援 Chrome 上的蝦皮台灣與 PChome 24h，momo 購物與 momo 店+ 開發中。其他國家的蝦皮與其他瀏覽器尚未支援。"
+        "a": "目前支援 Chrome 上的蝦皮台灣與 PChome 24h，momo 購物與 mo店+ 開發中。其他國家的蝦皮與其他瀏覽器尚未支援。"
       },
       {
         "q": "要付費嗎？",
@@ -406,9 +406,9 @@
     "updated": "最後更新：<time datetime=\"{iso_date}\">{date}</time>・v{version}"
   },
   "app": {
-    "description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h 訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo 購物、momo 店+ 開發中。資料只存在瀏覽器。",
+    "description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h 訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo 購物、mo店+ 開發中。資料只存在瀏覽器。",
     "features": [
-      "跨平台訂單帳本：蝦皮購物（台灣）與 PChome 24h；momo 購物、momo 店+ 開發中",
+      "跨平台訂單帳本：蝦皮購物（台灣）與 PChome 24h；momo 購物、mo店+ 開發中",
       "蝦皮：從「我的購買」掃描購買清單並補齊明細",
       "PChome 24h：分批採集訂單查詢頁並補齊訂單細項",
       "明細包含商品規格、實付金額、付款方式與發票號碼",

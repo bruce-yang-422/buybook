@@ -1,8 +1,8 @@
 # 電商消費帳本 | E-commerce Expense Ledger
 
-> 免費、原始碼公開的 Chrome 擴充功能。把台灣電商的訂單整理成瀏覽器本機帳本，提供跨平台消費分析、訂單對帳、對帳 CSV 與 JSON 備份。已支援蝦皮購物（台灣）與 PChome 24h；momo 購物與 momo 店+ 開發中。
+> 免費、原始碼公開的 Chrome 擴充功能。把台灣電商的訂單整理成瀏覽器本機帳本，提供跨平台消費分析、訂單對帳、對帳 CSV 與 JSON 備份。已支援蝦皮購物（台灣）與 PChome 24h；momo 購物與 mo店+ 開發中。
 
-> A free Chrome extension with public source code that turns Taiwan online shopping orders into a local ledger in the browser: cross-platform spending analysis, order reconciliation, reconciliation CSV export and JSON backup. Supports Shopee Taiwan and PChome 24h; momo Shopping and momo Shop+ are in development.
+> A free Chrome extension with public source code that turns Taiwan online shopping orders into a local ledger in the browser: cross-platform spending analysis, order reconciliation, reconciliation CSV export and JSON backup. Supports Shopee Taiwan and PChome 24h; momo Shopping and mo店+ are in development.
 
 ## 支援平台 Supported platforms
 
@@ -11,7 +11,7 @@
 | 蝦皮購物（Shopee Taiwan） | 已支援 Supported | 掃描「我的購買」清單、補齊明細（商品規格、實付金額、付款方式、發票號碼）、更新近期訂單、同步已完成退款 |
 | PChome 24h | 已支援 Supported | 在訂單查詢頁分批採集全部訂單（每批最多 10 筆），逐筆補齊細項；已確認退款可在訂單明細手動登記 |
 | momo 購物（momo Shopping） | 開發中 In development | 目前只能匯出原始攔截資料供開發測試，不計入統計與 CSV |
-| momo 店+（momo Shop+） | 開發中 In development | 同上 |
+| mo店+ | 開發中 In development | 同上 |
 
 不支援其他國家的蝦皮，也不支援 Chrome 以外的瀏覽器。Shopee outside Taiwan and browsers other than Chrome are not supported.
 

@@ -1,6 +1,6 @@
 # 官網
 
-電商消費帳本（蝦皮購物、PChome 24h，momo 購物與 momo 店+ 開發中）的多語系行銷網站。版型與文案分開維護，由建置腳本產生純靜態 HTML，GitHub Pages 從儲存庫根目錄發布。
+電商消費帳本（蝦皮購物、PChome 24h，momo 購物與 mo店+ 開發中）的多語系行銷網站。版型與文案分開維護，由建置腳本產生純靜態 HTML，GitHub Pages 從儲存庫根目錄發布。
 
 網址：<https://shopee-expense.stack-base.com/>
 
@@ -104,7 +104,7 @@
 
 GEO（Generative Engine Optimization）的目標是讓 ChatGPT、Claude、Perplexity、Google AI 摘要等生成式引擎能正確理解並引用本站；做法同時符合傳統 SEO。
 
-多平台版本的產品定位為「電商消費帳本」。官網下載連結與 `SoftwareApplication.downloadUrl` 指向主分支原始碼 ZIP。各語系的標題、摘要、`meta keywords`、「支援平台」區塊與 FAQ 一致說明四個平台的狀態：蝦皮台灣、PChome 24h 已支援；momo 購物、momo 店+ 開發中。平台狀態改變時，改 `platforms.items`、`install.meta`、FAQ 與 `app.features`，並同步 `llms.txt` 與 README 的支援表。
+多平台版本的產品定位為「電商消費帳本」。官網下載連結與 `SoftwareApplication.downloadUrl` 指向主分支原始碼 ZIP。各語系的標題、摘要、`meta keywords`、「支援平台」區塊與 FAQ 一致說明四個平台的狀態：蝦皮台灣、PChome 24h 已支援；momo 購物、mo店+ 開發中。平台狀態改變時，改 `platforms.items`、`install.meta`、FAQ 與 `app.features`，並同步 `llms.txt` 與 README 的支援表。
 
 | 項目 | 位置 | 作用 |
 | --- | --- | --- |

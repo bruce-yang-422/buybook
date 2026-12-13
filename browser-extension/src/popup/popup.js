@@ -272,7 +272,7 @@ async function readActiveTab() {
     shopee: {name: '蝦皮購物', icon: '../../assets/brand/platform-shopee.svg'},
     pchome: {name: 'PChome 24h', icon: '../../assets/brand/platform-pchome.svg'},
     momo: {name: 'momo 購物', icon: ''},
-    momoshopplus: {name: 'momo 店+', icon: ''},
+    momoshopplus: {name: 'mo店+', icon: ''},
     other: {name: hostname || '一般網頁', icon: ''}
   }[platform];
 
@@ -614,7 +614,7 @@ async function readActiveTab() {
       return;
     }
 
-    // Case 3: momo / momo 店+ / Other websites
+    // Case 3: momo / mo店+ / Other websites
     heroKpi.hidden = true;
     captureFlow.hidden = true;
     pageGuideActions.hidden = false;
