@@ -30,7 +30,7 @@ SRC = ROOT / "site" / "src"
 BASE_URL = "https://buybook.stack-base.com/"
 REPO_URL = "https://github.com/bruce-yang-422/buybook"
 SOURCE_ZIP_URL = REPO_URL + "/archive/refs/heads/main.zip"
-OG_IMAGE = BASE_URL + "browser-extension/assets/icons/icon-512.png"
+OG_IMAGE = BASE_URL + "site/assets/images/og-image.jpg"
 LOGO = BASE_URL + "site/assets/images/logo.svg"
 
 # 最後更新日期：改版時調整。

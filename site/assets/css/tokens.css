@@ -2,24 +2,27 @@
 :root {
   color-scheme: light;
 
-  /* 底色與文字：中性冷白，不偏向任何一個平台的品牌色 */
-  --bg: #f6f8fb;
-  --bg-alt: #edf1f6;
+  /* 底色與文字：帶暖調的紙白，呼應帳本，不偏向任何一個平台的品牌色 */
+  --bg: #f8f7f4;
+  --bg-alt: #f1efea;
   --surface: #ffffff;
-  --surface-muted: #f6f8fb;
-  --text: #182231;
-  --muted: #566274;
-  --line: #dde4ed;
+  --surface-muted: #f7f6f2;
+  --text: #1a1d29;
+  --muted: #5b5f6e;
+  --line: #e6e2da;
 
-  /* 品牌色：取自擴充功能 Logo 的石板藍 */
-  --brand: #2e5172;
-  --brand-hover: #233f5a;
-  --brand-light: #6f90b0;
-  --brand-soft: #e3ebf4;
-  --brand-ink: #1c3349;
-  --indigo: #5b4a9e;
-  --indigo-deep: #352a66;
-  --indigo-soft: #ede9f8;
+  /* 品牌色：與 Logo 一致的深靛藍，搭配少量黃銅金點綴 */
+  --brand: #243074;
+  --brand-hover: #1b2459;
+  --brand-light: #8a93c8;
+  --brand-soft: #eceef6;
+  --brand-ink: #182052;
+  --indigo: #2f3c7e;
+  --indigo-deep: #161d42;
+  --indigo-soft: #eceef6;
+  --gold: #a8803c;
+  --gold-soft: #f4ecdc;
+  --gradient: linear-gradient(135deg, #2c3a8a, #1b2459);
   --green: #2f9e6e;
   --green-ink: #155c3d;
   --green-soft: #ddf4e8;
@@ -37,8 +40,8 @@
   --radius-sm: 10px;
   --radius: 18px;
   --radius-lg: 26px;
-  --shadow: 0 10px 30px #1822310d, 0 2px 6px #18223108;
-  --shadow-lift: 0 16px 36px #18223116;
+  --shadow: 0 10px 30px #1a1d290d, 0 1px 3px #1a1d290a;
+  --shadow-lift: 0 18px 40px #1a1d2916;
 
   /* 版面 */
   --max: 1120px;

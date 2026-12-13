@@ -9,9 +9,10 @@
 
 /* ===== Hero ===== */
 .hero { position: relative; overflow: hidden; padding: 64px 0 88px; }
+.hero { background: radial-gradient(700px 480px at 85% 20%, #2430740f, transparent 70%); }
 .hero::before {
   content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
-  background: radial-gradient(circle, #6f90b02e, transparent 65%); pointer-events: none;
+  background: radial-gradient(circle, #a8803c12, transparent 65%); pointer-events: none;
 }
 .hero__grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
 .hero__grid > * { min-width: 0; }
@@ -26,7 +27,7 @@
 .hero__highlight { position: relative; color: var(--brand); white-space: nowrap; }
 .hero__highlight::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: .02em; z-index: -1; height: .16em;
-  border-radius: 99px; background: var(--green); opacity: .55;
+  border-radius: 99px; background: var(--gold); opacity: .45;
 }
 .hero__lead { max-width: 34em; margin-top: 20px; color: var(--muted); font-size: 1.15rem; }
 .hero__cta { margin-top: 32px; }
@@ -39,9 +40,9 @@
 .mock {
   position: relative; overflow: hidden; transform: rotate(1.2deg);
   border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
-  box-shadow: 0 30px 60px #18223120, 0 4px 12px #18223110;
+  box-shadow: 0 30px 60px #1a1d291c, 0 4px 12px #1a1d290e;
 }
-.mock__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f1f4f8; border-bottom: 1px solid var(--line); }
+.mock__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f4f3ef; border-bottom: 1px solid var(--line); }
 .mock__light { width: 11px; height: 11px; border-radius: 50%; background: #ff6159; }
 .mock__light:nth-child(2) { background: #ffbd2e; }
 .mock__light:nth-child(3) { background: #28c941; }
@@ -65,7 +66,7 @@
 .mock__panel[hidden] { display: none !important; }
 .mock__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .mock__stat { padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; }
-.mock__stat--featured { background: linear-gradient(135deg, #fff, var(--brand-soft)); border-color: #c9d7e6; }
+.mock__stat--featured { background: linear-gradient(135deg, #fff, var(--brand-soft)); border-color: #d3d7ea; }
 .mock__stat small { display: block; color: var(--muted); font-size: .68rem; }
 .mock__stat strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .mock__share { display: grid; gap: 5px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; }
@@ -80,7 +81,7 @@
 .mock__chart small { color: var(--muted); font-size: .7rem; }
 .mock__bars { display: flex; align-items: flex-end; gap: 7px; height: 74px; margin-top: 6px; }
 .mock__bars span {
-  flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: #c9d7e6;
+  flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: #d6d9e9;
   transform-origin: bottom; animation: bar-grow .9s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--i, 0) * 50ms);
 }
@@ -92,7 +93,7 @@
 /* Hero Mock Panel 1: ERP Ledger */
 .mock__erp-strip {
   display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;
-  border: 1px solid #c9d7e6; border-radius: 9px; background: var(--brand-soft);
+  border: 1px solid #d3d7ea; border-radius: 9px; background: var(--brand-soft);
   font-size: .78rem; font-variant-numeric: tabular-nums;
 }
 .mock__erp-strip span { color: var(--brand-ink); font-weight: 700; }
@@ -150,7 +151,7 @@
 .pain__title { font-size: 1.4rem; font-weight: 800; }
 .pain__text { margin-top: 8px; color: var(--muted); }
 .statement {
-  min-width: 280px; padding: 14px 18px; border: 1px dashed #c9d4e1; border-radius: 12px;
+  min-width: 280px; padding: 14px 18px; border: 1px dashed #d8d3c8; border-radius: 12px;
   background: var(--surface-muted); font-family: var(--font-mono); font-size: .85rem;
 }
 .statement__row { display: flex; justify-content: space-between; gap: 24px; padding: 3px 0; color: var(--muted); }
@@ -163,7 +164,7 @@
   border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
 }
 .platform { position: relative; overflow: hidden; }
-.platform::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c, var(--brand)); }
+.platform::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c, var(--brand)); }
 .platform--shopee { --c: var(--c-shopee); }
 .platform--pchome { --c: var(--c-pchome); }
 .platform--momo { --c: var(--c-momo); }
@@ -198,7 +199,7 @@
 .step::before {
   counter-increment: step; content: counter(step);
   position: absolute; top: -18px; left: 26px; display: grid; place-items: center; width: 38px; height: 38px;
-  border-radius: 12px; background: var(--brand); color: #fff; font-weight: 900; box-shadow: 0 6px 14px #2e517238;
+  border-radius: 12px; background: var(--brand); color: #fff; font-weight: 900; box-shadow: 0 6px 14px #24307430;
 }
 .step__title { margin-top: 6px; font-size: 1.2rem; font-weight: 800; }
 .step__text { margin-top: 8px; color: var(--muted); font-size: .97rem; }
@@ -224,7 +225,7 @@
 .privacy > * { min-width: 0; }
 .privacy__panel {
   position: relative; overflow: hidden; padding: 40px; border-radius: var(--radius-lg); color: #fff;
-  background: linear-gradient(150deg, var(--indigo), var(--indigo-deep)); box-shadow: 0 24px 50px #352a6640;
+  background: linear-gradient(150deg, var(--indigo), var(--indigo-deep)); box-shadow: 0 24px 50px #161d4233;
 }
 .privacy__panel::after { content: ""; position: absolute; right: -100px; bottom: -120px; width: 300px; height: 300px; border-radius: 50%; background: #ffffff10; }
 .privacy__lock { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #ffffff1c; }
@@ -289,7 +290,7 @@
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
-  box-shadow: 0 4px 12px #2e51722e;
+  box-shadow: 0 4px 12px #24307426;
 }
 .faq { display: grid; gap: 12px; max-width: 800px; margin: 0 auto; }
 .faq--grid {
@@ -307,9 +308,9 @@
   transition: border-color .18s, box-shadow .18s;
 }
 .faq__item[hidden] { display: none !important; }
-.faq__item:hover { border-color: #c3d1e0; }
+.faq__item:hover { border-color: #cfcabf; }
 .faq__item[open] {
-  border-color: #b9c9db;
+  border-color: #c4bfb3;
   border-left-color: var(--brand);
   box-shadow: var(--shadow);
 }
@@ -331,7 +332,7 @@
 /* ===== 行動呼籲 ===== */
 .cta {
   position: relative; overflow: hidden; padding: 64px 32px; border-radius: 30px; color: #fff; text-align: center;
-  background: linear-gradient(135deg, #3d6589, var(--brand) 50%, #172b3f); box-shadow: 0 24px 50px #172b3f40;
+  background: linear-gradient(135deg, #2c3a8a, #1b2459 55%, #121838); box-shadow: 0 24px 50px #12183833;
 }
 .cta::before { content: ""; position: absolute; left: -140px; top: -200px; width: 420px; height: 420px; border-radius: 50%; background: #ffffff18; }
 .cta > * { position: relative; }
@@ -339,8 +340,8 @@
 .cta__title { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 900; }
 .cta__text { margin-top: 12px; font-size: 1.08rem; opacity: .92; }
 .cta .btn-group { justify-content: center; margin-top: 32px; }
-.cta .btn--primary { background: #fff; color: var(--brand-ink); box-shadow: 0 10px 24px #0f1d2c40; }
-.cta .btn--primary:hover { background: #eef3f9; }
+.cta .btn--primary { background: #fff; color: var(--brand-ink); box-shadow: 0 10px 24px #1e1b4b40; }
+.cta .btn--primary:hover { background: #f4ecdc; }
 .cta .btn--ghost { background: transparent; color: #fff; border-color: #ffffff80; }
 .cta .btn--ghost:hover { border-color: #fff; }
 
@@ -371,7 +372,7 @@
 .compare__table thead th { background: var(--surface-muted); font-size: .88rem; }
 .compare__table tbody th { font-weight: 700; }
 .compare__table td { color: var(--muted); }
-.compare__table .compare__ours { background: #eef3f9; color: var(--text); font-weight: 600; }
+.compare__table .compare__ours { background: #f3f2ee; color: var(--text); font-weight: 600; }
 .compare__table thead .compare__ours { background: var(--brand-soft); color: var(--brand-ink); }
 
 /* ===== 文件頁（隱私權政策、素材版權） ===== */

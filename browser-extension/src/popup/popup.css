@@ -91,19 +91,23 @@ body {
 }
 
 .platform-pill[data-platform="shopee"] {
-  background: light-dark(#fff0ea, #3d2219);
-  color: light-dark(#b93314, #ff9d7b);
+  background: light-dark(#fdece8, #3a201b);
+  color: light-dark(#c2381d, #ff8f75);
 }
 
 .platform-pill[data-platform="pchome"] {
-  background: light-dark(#ffecef, #421f27);
-  color: light-dark(#a31b32, #ff9fae);
+  background: light-dark(#fde8ea, #3d1a1d);
+  color: light-dark(#b8000c, #ff8a92);
 }
 
-.platform-pill[data-platform="momo"],
+.platform-pill[data-platform="momo"] {
+  background: light-dark(#fce8f8, #3b1a35);
+  color: light-dark(#b3168f, #f59be2);
+}
+
 .platform-pill[data-platform="momoshopplus"] {
-  background: light-dark(#fce9f3, #3f1f32);
-  color: light-dark(#a31b63, #ff9fd0);
+  background: light-dark(#e9ecf5, #232a44);
+  color: light-dark(#34497b, #a9b8e6);
 }
 
 .status-pill {
@@ -196,7 +200,7 @@ body {
 
 .kpi-item.is-pending {
   background: var(--pending-bg);
-  border-color: light-dark(#ffd7b5, #5d3b26);
+  border-color: light-dark(#ead7b0, #5a4826);
 }
 
 .kpi-item.is-pending .kpi-label,

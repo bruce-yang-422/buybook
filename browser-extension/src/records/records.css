@@ -554,7 +554,7 @@ html { scroll-behavior: smooth; }
 
 .kpi-card.hero {
   background: linear-gradient(145deg, var(--surface) 45%, var(--accent-soft));
-  border-color: light-dark(#f2cfc0, #553126);
+  border-color: light-dark(#d8dcee, #33395e);
 }
 
 .kpi-head {
@@ -642,10 +642,10 @@ html { scroll-behavior: smooth; }
   transition: width 240ms ease;
 }
 
-.stacked-seg[data-platform="shopee"] { background: #e04322; }
-.stacked-seg[data-platform="pchome"] { background: #c22544; }
-.stacked-seg[data-platform="momo"],
-.stacked-seg[data-platform="momoshopplus"] { background: #c22577; }
+.stacked-seg[data-platform="shopee"] { background: var(--c-shopee); }
+.stacked-seg[data-platform="pchome"] { background: var(--c-pchome); }
+.stacked-seg[data-platform="momo"] { background: var(--c-momo); }
+.stacked-seg[data-platform="momoshopplus"] { background: var(--c-moshop); }
 
 .share-legend {
   display: flex;
@@ -675,10 +675,10 @@ html { scroll-behavior: smooth; }
   flex: none;
 }
 
-.share-dot[data-platform="shopee"] { background: #e04322; }
-.share-dot[data-platform="pchome"] { background: #c22544; }
-.share-dot[data-platform="momo"],
-.share-dot[data-platform="momoshopplus"] { background: #c22577; }
+.share-dot[data-platform="shopee"] { background: var(--c-shopee); }
+.share-dot[data-platform="pchome"] { background: var(--c-pchome); }
+.share-dot[data-platform="momo"] { background: var(--c-momo); }
+.share-dot[data-platform="momoshopplus"] { background: var(--c-moshop); }
 
 /* Analysis & Trend Cards */
 .analysis-card {
@@ -788,7 +788,7 @@ html { scroll-behavior: smooth; }
 }
 
 .trend-bars { display: none; }
-.trend-bars rect { fill: light-dark(#ef8a68, #b85d40); transition: opacity 120ms ease; }
+.trend-bars rect { fill: light-dark(#c9cfe6, #3a4170); transition: opacity 120ms ease; }
 .trend-bars rect:hover { opacity: .82; }
 .trend-bars .trend-peak { fill: var(--brand); }
 
@@ -944,7 +944,7 @@ html { scroll-behavior: smooth; }
 
 .breakdown-track > span, .weekday-track > span {
   display: block;
-  background: light-dark(#e57855, #c46447);
+  background: light-dark(#8a93c8, #6b76b8);
 }
 
 .breakdown-track > span {
@@ -1368,8 +1368,10 @@ html { scroll-behavior: smooth; }
 }
 
 .erp-platform-tag img { border-radius: 3px; }
-.erp-platform-tag[data-platform="shopee"] { color: light-dark(#b93314, #ff9d7b); }
-.erp-platform-tag[data-platform="pchome"] { color: light-dark(#a31b32, #ff9fae); }
+.erp-platform-tag[data-platform="shopee"] { color: light-dark(#c2381d, #ff8f75); }
+.erp-platform-tag[data-platform="pchome"] { color: light-dark(#b8000c, #ff8a92); }
+.erp-platform-tag[data-platform="momo"] { color: light-dark(#b3168f, #f59be2); }
+.erp-platform-tag[data-platform="momoshopplus"] { color: light-dark(#34497b, #a9b8e6); }
 
 .extension-ui button.erp-order-code {
   padding: 0;
@@ -1597,13 +1599,23 @@ html { scroll-behavior: smooth; }
 }
 
 .order-platform[data-platform="shopee"] {
-  background: light-dark(#fff0ea, #3d2219);
-  color: light-dark(#b93314, #ff9d7b);
+  background: light-dark(#fdece8, #3a201b);
+  color: light-dark(#c2381d, #ff8f75);
 }
 
 .order-platform[data-platform="pchome"] {
-  background: light-dark(#ffecef, #421f27);
-  color: light-dark(#a31b32, #ff9fae);
+  background: light-dark(#fde8ea, #3d1a1d);
+  color: light-dark(#b8000c, #ff8a92);
+}
+
+.order-platform[data-platform="momo"] {
+  background: light-dark(#fce8f8, #3b1a35);
+  color: light-dark(#b3168f, #f59be2);
+}
+
+.order-platform[data-platform="momoshopplus"] {
+  background: light-dark(#e9ecf5, #232a44);
+  color: light-dark(#34497b, #a9b8e6);
 }
 
 .order-source-link {
@@ -1673,7 +1685,7 @@ html { scroll-behavior: smooth; }
   flex-wrap: wrap;
   gap: 16px 24px;
   background: linear-gradient(135deg, var(--surface) 55%, var(--accent-soft));
-  border-color: light-dark(#f2cfc0, #553126);
+  border-color: light-dark(#d8dcee, #33395e);
 }
 
 .export-hero-copy {
@@ -1987,7 +1999,7 @@ dialog::backdrop {
 }
 
 .refund-editor.has-detected {
-  border-color: light-dark(#ffd0a8, #633d25);
+  border-color: light-dark(#ead7b0, #5a4826);
   background: var(--pending-bg);
 }
 

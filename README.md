@@ -5,7 +5,7 @@
 <h1 align="center">電商消費帳本</h1>
 
 <p align="center">
-  <a href="https://buybook.stack-base.com/"><img src="https://img.shields.io/badge/官網-Website-EE4D2D?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
+  <a href="https://buybook.stack-base.com/"><img src="https://img.shields.io/badge/官網-Website-243074?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
   <a href="https://github.com/bruce-yang-422/buybook"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github" alt="GitHub"></a>
   <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Extension">
   <img src="https://img.shields.io/badge/Manifest-V3-EE4D2D?style=flat-square" alt="Manifest V3">

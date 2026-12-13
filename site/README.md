@@ -42,7 +42,20 @@
         └── images/            logo、favicon、apple-touch-icon、og-image
 ```
 
-`logo.svg`、`favicon-32.png`、`apple-touch-icon.png` 複製自 `browser-extension/assets/`。分享預覽直接使用擴充功能的 `icon-512.png`。
+`logo.svg` 複製自 `browser-extension/assets/brand/`，`favicon-32.png`、`apple-touch-icon.png` 由同一份 Logo 輸出。分享預覽使用 `og-image.jpg`（1200×630）。
+
+## 配色
+
+官網、擴充功能介面（`browser-extension/src/ui.css`）與 Logo 使用同一套配色，不採用任何一個支援平台的品牌色：
+
+| 用途 | 顏色 | 變數 |
+| --- | --- | --- |
+| 主色：按鈕、選取狀態、重點數字 | 深靛藍 `#243074` | `--brand` |
+| 底色 | 紙白 `#f8f7f4`、米灰 `#f1efea` | `--bg`、`--bg-alt` |
+| 點綴：區塊小標、標題底線 | 黃銅金 `#a8803c` | `--gold` |
+| 平台標記：占比條、明細標記、平台卡片邊條 | 蝦皮購物 `#ee4d2d`、PChome 24h購物 `#e3000f`、momo購物網 `#ea27c2`、mo店+ `#34497b` | `--c-shopee` 等 |
+
+平台官方色只用在小面積的資料標記，不當介面主色。
 
 ## 修改內容與建置
 
