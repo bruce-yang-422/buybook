@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build_site.py 依 site/src/legal.html 與 site/src/legal/<語系>/*.html 產生，請勿直接編輯輸出的 privacy.html、credits.html。 -->
+<html lang="{{meta.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{doc_title|attr}} | {{brand.name|attr}}</title>
+<meta name="description" content="{{doc_description|attr}}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ee4d2d">
+<link rel="canonical" href="{{page_url}}">
+{{#alternates}}<link rel="alternate" hreflang="{{hreflang}}" href="{{href}}">
+{{/alternates}}<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{brand.name|attr}}">
+<meta property="og:locale" content="{{meta.og_locale}}">
+<meta property="og:url" content="{{page_url}}">
+<meta property="og:title" content="{{doc_title|attr}} | {{brand.name|attr}}">
+<meta property="og:description" content="{{doc_description|attr}}">
+<meta property="og:image" content="{{og_image}}">
+<link rel="icon" type="image/svg+xml" href="{{root}}site/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="{{root}}site/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="{{root}}site/assets/images/apple-touch-icon.png">
+<link rel="stylesheet" href="{{root}}site/assets/css/tokens.css">
+<link rel="stylesheet" href="{{root}}site/assets/css/base.css">
+<link rel="stylesheet" href="{{root}}site/assets/css/layout.css">
+<link rel="stylesheet" href="{{root}}site/assets/css/components.css">
+<script src="{{root}}site/assets/js/main.js" defer></script>
+</head>
+<body>
+{{sprite}}
+<a class="skip-link" href="#main">{{meta.skip}}</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{home}}"><img src="{{root}}site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">{{brand.name}}</span></a>
+    <nav class="site-nav" aria-label="{{nav.label|attr}}">
+      {{#doc_nav}}<a class="site-nav__link" href="{{href}}">{{label}}</a>
+      {{/doc_nav}}<details class="lang-menu">
+        <summary class="lang-menu__toggle" aria-label="{{nav.language|attr}}"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="lang-menu__current">{{meta.native_name}}</span></summary>
+        <ul class="lang-menu__list">
+          {{#languages}}<li><a class="lang-menu__link" href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a></li>
+          {{/languages}}
+        </ul>
+      </details>
+      <a class="btn btn--ghost site-nav__cta" href="{{home}}">{{legal.home}}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <article class="wrap doc__inner">
+{{body}}
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <a class="brand" href="{{home}}"><img src="{{root}}site/assets/images/logo.svg" alt="" width="28" height="28">{{brand.name}}</a>
+      <nav class="site-footer__nav" aria-label="{{footer.label|attr}}">
+        <a href="{{home}}">{{legal.home}}</a>
+        <a href="privacy.html"{{privacy_current}}>{{footer.privacy}}</a>
+        <a href="credits.html"{{credits_current}}>{{footer.credits}}</a>
+        <a href="{{repo_url}}/issues">{{footer.issues}}</a>
+      </nav>
+    </div>
+    <p class="site-footer__langs">{{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}</p>
+  </div>
+</footer>
+</body>
+</html>

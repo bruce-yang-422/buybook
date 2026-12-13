@@ -6,9 +6,12 @@
 輸入：
     site/src/page.html          版型，使用 {{key}}、{{key|attr}}、{{#list}}…{{/list}} 語法
     site/src/locales/*.json     各語系文案，結構必須與 zh-Hant-TW.json 一致
+    site/src/legal.html         隱私權政策、素材版權頁的共用外框（頁首語系切換、頁尾）
+    site/src/legal/<語系>/*.html 各語系的政策與素材頁內文片段，可使用 {{root}}
     browser-extension/manifest.json   版本號
 輸出：
     index.html、<語系路徑>/index.html、sitemap.xml
+    privacy.html、credits.html 與 <語系路徑>/privacy.html、<語系路徑>/credits.html
 
 只使用 Python 標準函式庫。版型與文案皆為專案自有內容，{{key}} 直接輸出 HTML；
 放進屬性的值請用 {{key|attr}}，會移除標籤並跳脫引號。
@@ -36,6 +39,14 @@ UPDATED = dt.date(2026, 12, 13)
 # 語系順序即語系選單順序。第一個為預設語系（根目錄、x-default）。
 LOCALES = ["zh-Hant-TW", "en", "id", "vi", "th", "ja", "ko", "zh-Hans"]
 REFERENCE = LOCALES[0]
+
+# 政策與素材頁：每個語系各一份，內文放在 site/src/legal/<語系>/<頁面>。
+LEGAL_PAGES = {
+    "privacy.html": {"title": "privacy_title", "description": "privacy_description",
+                     "nav": [("#privacy", "nav_privacy"), ("#terms", "nav_terms")]},
+    "credits.html": {"title": "credits_title", "description": "credits_description",
+                     "nav": [("#platforms", "nav_platforms"), ("#own", "nav_own")]},
+}
 
 TH_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
              "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
@@ -193,6 +204,15 @@ def build_sitemap(locales: dict) -> str:
         f"  <url>\n    <loc>{page_url(locales[c])}</loc>\n    <lastmod>{UPDATED.isoformat()}</lastmod>\n{alternates}  </url>\n"
         for c in LOCALES
     )
+    for page in LEGAL_PAGES:
+        legal_alternates = "".join(
+            f'    <xhtml:link rel="alternate" hreflang="{locales[c]["meta"]["hreflang"]}" href="{page_url(locales[c])}{page}"/>\n'
+            for c in LOCALES
+        ) + f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE_URL}{page}"/>\n'
+        urls += "".join(
+            f"  <url>\n    <loc>{page_url(locales[c])}{page}</loc>\n    <lastmod>{UPDATED.isoformat()}</lastmod>\n{legal_alternates}  </url>\n"
+            for c in LOCALES
+        )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             f"{urls}</urlset>\n")
@@ -246,6 +266,42 @@ def main() -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render(template, [context]), encoding="utf-8", newline="\n")
         print(f"{code:<11} -> {out.relative_to(ROOT).as_posix()}")
+
+    legal_template = (SRC / "legal.html").read_text(encoding="utf-8")
+    for code in LOCALES:
+        locale = locales[code]
+        path = locale["meta"]["path"]
+        root = "../" * path.count("/")
+        for page, spec in LEGAL_PAGES.items():
+            languages = []
+            for other in LOCALES:
+                target = locales[other]["meta"]
+                languages.append({"name": target["native_name"], "href": root + target["path"] + page,
+                                  "hreflang": target["hreflang"], "lang": target["lang"],
+                                  "current": ' aria-current="page"' if other == code else ""})
+            context = locale | {
+                "root": root,
+                "home": "./",
+                "legal_date": format_date(code, UPDATED),
+                "iso_date": UPDATED.isoformat(),
+                "page_url": page_url(locale) + page,
+                "repo_url": REPO_URL,
+                "og_image": OG_IMAGE,
+                "sprite": sprite,
+                "languages": languages,
+                "alternates": [{"hreflang": locales[c]["meta"]["hreflang"], "href": page_url(locales[c]) + page} for c in LOCALES]
+                              + [{"hreflang": "x-default", "href": BASE_URL + page}],
+                "doc_title": locale["legal"][spec["title"]],
+                "doc_description": locale["legal"][spec["description"]],
+                "doc_nav": [{"href": href, "label": locale["legal"][key]} for href, key in spec["nav"]],
+                "privacy_current": ' aria-current="page"' if page == "privacy.html" else "",
+                "credits_current": ' aria-current="page"' if page == "credits.html" else "",
+            }
+            fragment = (SRC / "legal" / code / page).read_text(encoding="utf-8")
+            context["body"] = render(fragment, [context])
+            out = ROOT / path / page
+            out.write_text(render(legal_template, [context]), encoding="utf-8", newline="\n")
+        print(f"{code:<11} -> {path}privacy.html, {path}credits.html")
 
     (ROOT / "sitemap.xml").write_text(build_sitemap(locales), encoding="utf-8", newline="\n")
     print("sitemap     -> sitemap.xml")

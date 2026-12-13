@@ -1,0 +1,91 @@
+<p class="doc__kicker">法的情報</p>
+<h1 class="doc__title">プライバシーポリシーと利用規約</h1>
+<p class="doc__meta">発効日：<time datetime="{{iso_date}}">{{legal_date}}</time>。EC支出台帳の Chrome 拡張機能と本サイトに適用されます。本翻訳は便宜上のものであり、繁体字中国語版と相違がある場合は繁体字中国語版が優先されます。</p>
+<ul class="doc-summary" aria-label="概要">
+<li class="doc-summary__item"><span class="doc-summary__icon tone-green"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><p class="doc-summary__title">データを収集しません</p><p class="doc-summary__text">アカウント、サーバー、広告、トラッキングはなく、開発者にデータが送られることはありません。</p></div></li>
+<li class="doc-summary__item"><span class="doc-summary__icon tone-orange"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><div><p class="doc-summary__title">注文はお使いの端末に保存</p><p class="doc-summary__text">Chrome プロファイル内に保存され、拡張機能を削除すると一緒に削除されます。</p></div></li>
+<li class="doc-summary__item"><span class="doc-summary__icon tone-indigo"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><p class="doc-summary__title">パスワード不要</p><p class="doc-summary__text">いつもどおり EC サイトにログインするだけ。パスワードを求めたり保存したりしません。</p></div></li>
+</ul>
+<nav aria-label="目次">
+<ul class="doc-nav">
+<li><a class="doc-nav__card" href="#privacy"><span class="doc-nav__icon tone-green"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></span><span><span class="doc-nav__num">01</span><span class="doc-nav__title">プライバシーポリシー</span><span class="doc-nav__desc">データと権限</span></span></a></li>
+<li><a class="doc-nav__card" href="#terms"><span class="doc-nav__icon tone-orange"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span><span class="doc-nav__num">02</span><span class="doc-nav__title">利用規約</span><span class="doc-nav__desc">責任と免責事項</span></span></a></li>
+<li><a class="doc-nav__card" href="#contact"><span class="doc-nav__icon tone-amber"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg></span><span><span class="doc-nav__num">03</span><span class="doc-nav__title">お問い合わせ</span><span class="doc-nav__desc">GitHub Issues</span></span></a></li>
+</ul>
+</nav>
+
+<h2 id="privacy">1. プライバシーポリシー</h2>
+<p>EC支出台帳（以下「本拡張機能」）は、個人が開発しソースコードを公開している Chrome 拡張機能です。方針はシンプルです：<strong>注文データはお使いのブラウザ内だけに保存され、開発者が収集・受信・閲覧することはありません。</strong></p>
+<h3>1.1 収集する情報</h3>
+<ul>
+<li>本拡張機能にはユーザーアカウント、クラウド同期、開発者が運営するサーバーはありません。</li>
+<li>広告、トラッキング、アクセス解析を含まず、開発者や第三者にデータを送信することはありません。</li>
+<li>EC サイトのパスワードを求めたり、読み取ったり、保存したりすることはありません。</li>
+</ul>
+<h3>1.2 端末内で処理するデータ</h3>
+<p>ログイン済みの EC サイトの注文ページで取得を開始すると、本拡張機能はそのサイトからブラウザに送られた注文データを読み取り、ローカルに保存します：</p>
+<ul>
+<li><strong>注文データ</strong>：サイト、注文番号、注文日と支払日、状態、ショップ、商品名と仕様、数量と金額、送料と割引、支払方法、レシート番号、返金。Chrome プロファイルの IndexedDB に保存します。</li>
+<li><strong>設定と進行状況</strong>：テーマ、スキャン上限、取得の進行状況、明細待ちキュー。<code>chrome.storage.local</code> に保存します。</li>
+</ul>
+<p>対応サイトは Shopee 台湾と PChome 24h購物で、momo購物網と mo店+ は開発中です。PChome 24h購物 では、ログイン中のセッションを使って PChome の注文 API からご本人の注文を取得します。この通信はブラウザと当該サイトの間だけで行われます。</p>
+<h3>1.3 開発者向けネットワーク取得</h3>
+<p>新しいサイトに対応するため、HTTP・HTTPS ページ上のスクリプトが直近最大 200 件のネットワーク応答を<strong>そのタブのメモリ内</strong>に保持します。このデータは：</p>
+<ul>
+<li>ディスクに書き込まれず、どこにも送信されません。タブを閉じるか再読み込みするか、「一時データを消去」を選ぶと消去されます。</li>
+<li>書き出しを選んだ場合にのみ、JSON ファイルとしてパソコンに保存されます。</li>
+<li>そのサイトが返した個人情報を含む場合があります。書き出したファイルは安全に保管し、不具合報告で共有する前に個人情報を削除してください。</li>
+</ul>
+<p>対応サイトのドメインと注文 API に完全に一致する応答だけが台帳に追加されます。</p>
+<h3>1.4 権限</h3>
+<table class="doc-table">
+<thead><tr><th scope="col">権限</th><th scope="col">用途</th></tr></thead>
+<tbody>
+<tr><td><code>activeTab</code></td><td>現在のタブの EC サイトとページを判別します。</td></tr>
+<tr><td><code>scripting</code></td><td>取得を開始したときに、注文ページで取得スクリプトを実行します。</td></tr>
+<tr><td><code>storage</code></td><td>設定、取得の進行状況、明細待ちキューをローカルに保存します。</td></tr>
+<tr><td><code>downloads</code></td><td>照合用 CSV、バックアップ JSON、生データファイルをパソコンに保存します。</td></tr>
+<tr><td><code>サイトへのアクセス（HTTP/HTTPS）</code></td><td>対応サイトの注文応答を判別し、開発者向けネットワーク取得を提供します。</td></tr>
+</tbody>
+</table>
+<h3>1.5 書き出したファイル</h3>
+<p>照合用 CSV、注文バックアップ、設定バックアップはご自身でダウンロードし管理するファイルです。購入明細やレシート番号を含む場合があるため、共有や他サービスへのアップロード前に内容をご確認ください。</p>
+<h3>1.6 データの保存と削除</h3>
+<ul>
+<li>データは、本拡張機能を削除するか Chrome プロファイルのサイトデータを消去するまでブラウザ内に残ります。</li>
+<li>本拡張機能を削除すると、その IndexedDB とローカルストレージも削除されます。書き出したファイルはご自身で削除するまでパソコンに残ります。</li>
+</ul>
+<h3>1.7 本サイト</h3>
+<p>本サイトは GitHub Pages でホストされる静的サイトで、Cookie、アクセス解析、トラッキングを使用しません。ホスティング事業者である GitHub は、<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub 一般プライバシーステートメント</a>に基づき IP アドレスなどの技術情報を記録する場合があります。</p>
+<h3>1.8 ポリシーの変更</h3>
+<p>本ポリシーを変更した場合は、このページの発効日を更新します。過去の版は GitHub リポジトリの履歴に残ります。</p>
+
+<h2 id="terms">2. 利用規約</h2>
+<h3>2.1 本拡張機能について</h3>
+<ul>
+<li>本拡張機能は無料で、ソースコードは <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension">GitHub</a> で公開されています。ダウンロード、確認、ご自身のブラウザでの利用は自由です。</li>
+<li>オープンソースライセンスはまだ付与していません。再配布、改変版の公開、商用利用の前に、GitHub で作者にご連絡ください。</li>
+<li>本プロジェクトは独立したもので、Shopee、PChome Online Inc.（PChome 24h購物）、富邦媒體科技（momo購物網、mo店+）との提携、後援、承認の関係はありません。</li>
+</ul>
+<h3>2.2 利用上のルール</h3>
+<ul>
+<li><strong>ご自身のアカウント</strong>の注文にのみ使用してください。他人のアカウントに使用したり、同意なく他人のデータを取得したりしないでください。</li>
+<li>各 EC サイトの利用規約を守ってください。本拡張機能は通常のユーザーと同じ速度でページを読み取ります。大量・高頻度の自動リクエストを送るよう改変しないでください。</li>
+<li>購入履歴やレシート番号を守るため、書き出したファイルと端末を安全に管理してください。</li>
+</ul>
+<h3>2.3 データの正確性</h3>
+<ul>
+<li>集計と CSV は各サイトが提供するデータに基づくため、データの欠落、遅延、形式変更があると不完全になる場合があります。</li>
+<li>金額と分析は個人の家計簿用であり、財務、会計、税務上の助言ではありません。正式な用途にはサイトの注文とレシートをご利用ください。</li>
+</ul>
+<h3>2.4 保証の否認と責任の制限</h3>
+<ul>
+<li>本拡張機能は「現状有姿」かつ「提供可能な範囲」で提供され、中断やエラーがないこと、特定目的への適合性を含め、いかなる保証もありません。</li>
+<li>EC サイトの変更により機能が一時的に使えなくなる場合があります。開発者は保守やサポートを提供する義務を負いません。</li>
+<li>法律で認められる最大の範囲で、本拡張機能の使用または使用不能から生じた損害（データ消失を含む）について、開発者は責任を負いません。定期的にバックアップしてください。</li>
+</ul>
+<h3>2.5 準拠法</h3>
+<p>本規約は台湾（中華民国）の法律に準拠します。</p>
+
+<h2 id="contact">3. お問い合わせ</h2>
+<p>本ポリシーや規約についてのご質問は、<a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">GitHub Issues</a> で issue を作成してください。投稿前に注文番号、住所、電話番号、受取コードを削除してください。</p>

@@ -402,6 +402,8 @@
   "footer": {
     "label": "Navigasi bawah",
     "issues": "Laporkan masalah",
+    "privacy": "Privasi &amp; Ketentuan",
+    "credits": "Kredit aset",
     "legal": "Proyek independen dengan kode sumber terbuka, tidak berafiliasi atau didukung oleh Shopee, PChome Online Inc. (PChome 24h購物), maupun Fubon Multimedia Technology (momo購物網, mo店+). Semua nama platform dan merek dagang milik pemiliknya masing-masing. Saat melaporkan masalah, sembunyikan dulu nomor pesanan, alamat, nomor telepon, dan kode pengambilan.",
     "updated": "Terakhir diperbarui: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
   },
@@ -441,5 +443,16 @@
         "text": "Tekan “後台” di kanan atas popup, lalu ekspor daftar di Rekonsiliasi, atau unduh laporan lengkap di Ekspor & cadangan."
       }
     ]
+  },
+  "legal": {
+    "home": "Beranda",
+    "privacy_title": "Kebijakan Privasi dan Ketentuan Penggunaan",
+    "privacy_description": "Kebijakan Privasi dan Ketentuan Penggunaan ekstensi Chrome dan situs web Buku Belanja Online. Data pesanan tetap di browser Anda; pengembang tidak mengumpulkan data pribadi.",
+    "credits_title": "Kredit dan Merek Dagang",
+    "credits_description": "Sumber, lisensi, dan pemberitahuan merek dagang untuk logo platform dan aset Buku Belanja Online: Shopee, PChome 24h購物, momo購物網, dan mo店+.",
+    "nav_privacy": "Privasi",
+    "nav_terms": "Ketentuan",
+    "nav_platforms": "Logo",
+    "nav_own": "Aset orisinal"
   }
 }

@@ -263,16 +263,16 @@ async function readActiveTab() {
   const shopeePage = /^https:\/\/shopee\.tw\/(?:user\/purchase(?:[/?#]|$)|return\/detail\/returnid\/\d+(?:[/?#]|$))/.test(tab?.url || '');
   const platform = hostname === '24h.pchome.com.tw' || hostname.endsWith('.pchome.com.tw') ? 'pchome'
     : hostname === 'shopee.tw' || hostname.endsWith('.shopee.tw') ? 'shopee'
-      : /(^|\.)momoshop\.com\.tw$/.test(hostname) ? 'momo'
-        : /(^|\.)momoshopplus\.com\.tw$/.test(hostname) ? 'momoshopplus' : 'other';
+      // mo店+ 的商店頁也在 momoshop.com.tw；舊摩天商城網域 momomall.com.tw 會轉址到這裡。
+      // 兩者要等訂單資料才能區分，網域層一律視為 momo。
+      : /(^|\.)(?:momoshop|momomall)\.com\.tw$/.test(hostname) ? 'momo' : 'other';
   const pchomeHost = hostname === '24h.pchome.com.tw';
   const pchomeOrderPage = pchomeHost && /^\/vip\/order\/?$/.test(pathname);
 
   const platformMeta = {
     shopee: {name: '蝦皮購物', icon: '../../assets/brand/platform-shopee.svg'},
     pchome: {name: 'PChome 24h購物', icon: '../../assets/brand/platform-pchome.svg'},
-    momo: {name: 'momo購物網', icon: ''},
-    momoshopplus: {name: 'mo店+', icon: ''},
+    momo: {name: 'momo購物網／mo店+', icon: '../../assets/brand/platform-momo.svg'},
     other: {name: hostname || '一般網頁', icon: ''}
   }[platform];
 
@@ -287,7 +287,7 @@ async function readActiveTab() {
 
   // Platform-scoped advanced tools visibility (never show Shopee controls on PChome/other)
   const isShopee = platform === 'shopee';
-  const isMomo = platform === 'momo' || platform === 'momoshopplus';
+  const isMomo = platform === 'momo';
   shopeeScanSetting.hidden = !isShopee;
   scanFull.hidden = !isShopee;
   refillDetails.hidden = !isShopee;

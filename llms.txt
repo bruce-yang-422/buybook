@@ -43,6 +43,11 @@
 - [開發架構與串接規格](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/開發架構與串接規格.md)：檔案結構、資料流與備份格式。
 - [平台攔截參數地圖](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/平台攔截參數地圖.md)：各平台 API、欄位對應與金額單位。
 
+## 政策 Policies
+
+- [隱私權政策與使用規範 Privacy & Terms](https://shopee-expense.stack-base.com/privacy.html)：開發者不蒐集任何資料，訂單只存在使用者瀏覽器。另有英文等 7 種語系版本（例如 /en/privacy.html）。
+- [素材與商標版權 Asset credits](https://shopee-expense.stack-base.com/credits.html)：各平台標誌來源與商標歸屬。
+
 ## 原始碼 Source
 
 - [GitHub repository](https://github.com/bruce-yang-422/shopee-expense-exporter-extension)

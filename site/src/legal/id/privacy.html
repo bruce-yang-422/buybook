@@ -1,0 +1,91 @@
+<p class="doc__kicker">Legal</p>
+<h1 class="doc__title">Kebijakan Privasi dan Ketentuan Penggunaan</h1>
+<p class="doc__meta">Tanggal berlaku: <time datetime="{{iso_date}}">{{legal_date}}</time>. Berlaku untuk ekstensi Chrome Buku Belanja Online dan situs web ini. Terjemahan ini disediakan untuk kemudahan; jika berbeda dengan versi Mandarin Tradisional, versi Mandarin Tradisional yang berlaku.</p>
+<ul class="doc-summary" aria-label="Ringkasan">
+<li class="doc-summary__item"><span class="doc-summary__icon tone-green"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><p class="doc-summary__title">Kami tidak mengumpulkan data</p><p class="doc-summary__text">Tanpa akun, server, iklan, atau pelacakan. Tidak ada data yang dikirim ke pengembang.</p></div></li>
+<li class="doc-summary__item"><span class="doc-summary__icon tone-orange"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><div><p class="doc-summary__title">Pesanan tetap di perangkat Anda</p><p class="doc-summary__text">Disimpan di profil Chrome Anda dan dihapus saat ekstensi dicopot.</p></div></li>
+<li class="doc-summary__item"><span class="doc-summary__icon tone-indigo"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><p class="doc-summary__title">Tanpa kata sandi</p><p class="doc-summary__text">Masuk ke situs belanja seperti biasa. Ekstensi tidak pernah meminta atau menyimpan kata sandi.</p></div></li>
+</ul>
+<nav aria-label="Bagian">
+<ul class="doc-nav">
+<li><a class="doc-nav__card" href="#privacy"><span class="doc-nav__icon tone-green"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></span><span><span class="doc-nav__num">01</span><span class="doc-nav__title">Kebijakan Privasi</span><span class="doc-nav__desc">Data dan izin</span></span></a></li>
+<li><a class="doc-nav__card" href="#terms"><span class="doc-nav__icon tone-orange"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span><span class="doc-nav__num">02</span><span class="doc-nav__title">Ketentuan Penggunaan</span><span class="doc-nav__desc">Tanggung jawab dan penafian</span></span></a></li>
+<li><a class="doc-nav__card" href="#contact"><span class="doc-nav__icon tone-amber"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg></span><span><span class="doc-nav__num">03</span><span class="doc-nav__title">Kontak</span><span class="doc-nav__desc">GitHub Issues</span></span></a></li>
+</ul>
+</nav>
+
+<h2 id="privacy">1. Kebijakan Privasi</h2>
+<p>Buku Belanja Online ("Ekstensi") adalah ekstensi Chrome independen dengan kode sumber yang terbuka untuk umum. Prinsip kami sederhana: <strong>data pesanan Anda tetap di browser Anda sendiri. Pengembang tidak mengumpulkan, menerima, atau dapat mengakses data tersebut.</strong></p>
+<h3>1.1 Informasi yang Kami Kumpulkan</h3>
+<ul>
+<li>Ekstensi tidak memiliki akun pengguna, sinkronisasi cloud, atau server yang dioperasikan pengembang.</li>
+<li>Ekstensi tidak berisi iklan, pelacakan, atau analitik, dan tidak pernah mengirim data ke pengembang atau pihak ketiga.</li>
+<li>Ekstensi tidak pernah meminta, membaca, atau menyimpan kata sandi situs belanja Anda.</li>
+</ul>
+<h3>1.2 Data yang Diproses di Perangkat Anda</h3>
+<p>Saat Anda memulai pengambilan di halaman pesanan situs belanja tempat Anda masuk, Ekstensi membaca data pesanan yang dikirim situs tersebut ke browser Anda dan menyimpannya secara lokal:</p>
+<ul>
+<li><strong>Data pesanan</strong>: platform, nomor pesanan, tanggal pesanan dan pembayaran, status, penjual, nama dan varian produk, jumlah dan nominal, ongkos kirim dan potongan, metode pembayaran, nomor faktur, serta refund. Disimpan di IndexedDB pada profil Chrome Anda.</li>
+<li><strong>Preferensi dan progres</strong>: tema, batas pemindaian, progres pengambilan, dan antrean detail tertunda. Disimpan di <code>chrome.storage.local</code>.</li>
+</ul>
+<p>Platform yang didukung adalah Shopee Taiwan dan PChome 24h購物; momo購物網 dan mo店+ sedang dikembangkan. Untuk PChome 24h購物, Ekstensi meminta pesanan Anda sendiri dari API pesanan PChome menggunakan sesi masuk Anda. Permintaan ini hanya terjadi antara browser Anda dan situs tersebut.</p>
+<h3>1.3 Tangkapan Jaringan untuk Pengembang</h3>
+<p>Untuk membantu mendukung platform baru, skrip konten di halaman HTTP dan HTTPS menyimpan hingga 200 respons jaringan terbaru <strong>di memori tab tersebut</strong>. Data ini:</p>
+<ul>
+<li>tidak pernah ditulis ke disk atau dikirim ke mana pun, dan dihapus saat tab ditutup atau dimuat ulang, atau saat Anda memilih "Hapus data tangkapan";</li>
+<li>hanya disimpan sebagai file JSON di komputer Anda jika Anda memilih untuk mengekspornya;</li>
+<li>dapat berisi data pribadi dari situs tersebut, jadi simpan file ekspor dengan aman dan hapus detail pribadi sebelum membagikannya dalam laporan masalah.</li>
+</ul>
+<p>Hanya respons yang sama persis dengan domain dan API pesanan situs yang didukung yang ditambahkan ke buku Anda.</p>
+<h3>1.4 Izin</h3>
+<table class="doc-table">
+<thead><tr><th scope="col">Izin</th><th scope="col">Tujuan</th></tr></thead>
+<tbody>
+<tr><td><code>activeTab</code></td><td>Mengenali situs belanja dan halaman di tab saat ini.</td></tr>
+<tr><td><code>scripting</code></td><td>Menjalankan skrip pengambilan di halaman pesanan saat Anda memulai pengambilan.</td></tr>
+<tr><td><code>storage</code></td><td>Menyimpan preferensi, progres pengambilan, dan antrean detail tertunda secara lokal.</td></tr>
+<tr><td><code>downloads</code></td><td>Menyimpan CSV rekonsiliasi, file cadangan JSON, dan file tangkapan mentah ke komputer Anda.</td></tr>
+<tr><td><code>Akses situs (HTTP/HTTPS)</code></td><td>Mengenali respons pesanan dari situs yang didukung dan menyediakan tangkapan jaringan untuk pengembang.</td></tr>
+</tbody>
+</table>
+<h3>1.5 File Ekspor</h3>
+<p>CSV rekonsiliasi, cadangan pesanan, dan cadangan preferensi diunduh dan dikelola oleh Anda. File ini dapat berisi detail pembelian dan nomor faktur, jadi periksa sebelum membagikan atau mengunggahnya ke layanan lain.</p>
+<h3>1.6 Penyimpanan dan Penghapusan Data</h3>
+<ul>
+<li>Data Anda tetap di browser sampai Anda mencopot Ekstensi atau menghapus data situs pada profil Chrome Anda.</li>
+<li>Mencopot Ekstensi akan menghapus IndexedDB dan penyimpanan lokalnya. File yang sudah diekspor tetap ada di komputer Anda sampai Anda menghapusnya.</li>
+</ul>
+<h3>1.7 Situs Web Ini</h3>
+<p>Situs web ini adalah situs statis yang di-hosting di GitHub Pages dan tidak menggunakan cookie, analitik, atau pelacakan. Sebagai penyedia hosting, GitHub dapat mencatat data teknis seperti alamat IP berdasarkan <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Pernyataan Privasi Umum GitHub</a>.</p>
+<h3>1.8 Perubahan Kebijakan</h3>
+<p>Jika kebijakan ini berubah, kami akan memperbarui tanggal berlaku di halaman ini. Versi sebelumnya tetap tersimpan di riwayat repositori GitHub.</p>
+
+<h2 id="terms">2. Ketentuan Penggunaan</h2>
+<h3>2.1 Tentang Ekstensi</h3>
+<ul>
+<li>Ekstensi ini gratis dan kode sumbernya terbuka untuk umum di <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension">GitHub</a>. Anda boleh mengunduh, meninjau, dan menggunakannya di browser Anda sendiri.</li>
+<li>Belum ada lisensi sumber terbuka yang diberikan. Hubungi penulis melalui GitHub sebelum mendistribusikan ulang, menerbitkan versi modifikasi, atau menggunakannya secara komersial.</li>
+<li>Ini adalah proyek independen dan tidak berafiliasi dengan, disponsori, atau didukung oleh Shopee, PChome Online Inc. (PChome 24h購物), maupun Fubon Multimedia Technology (momo購物網, mo店+).</li>
+</ul>
+<h3>2.2 Penggunaan yang Diizinkan</h3>
+<ul>
+<li>Gunakan Ekstensi hanya untuk pesanan di <strong>akun Anda sendiri</strong>. Jangan gunakan pada akun orang lain atau untuk memperoleh data orang lain tanpa izin.</li>
+<li>Patuhi ketentuan layanan setiap situs belanja. Ekstensi membaca halaman dengan kecepatan pengguna biasa; jangan memodifikasinya untuk mengirim permintaan otomatis dalam jumlah atau frekuensi tinggi.</li>
+<li>Jaga keamanan file ekspor dan perangkat Anda untuk melindungi riwayat pembelian dan nomor faktur.</li>
+</ul>
+<h3>2.3 Keakuratan</h3>
+<ul>
+<li>Angka dan ekspor CSV bergantung pada data dari setiap platform dan bisa tidak lengkap jika data tersebut hilang, terlambat, atau berubah format.</li>
+<li>Nominal dan analisis hanya untuk pencatatan pribadi dan bukan merupakan saran keuangan, akuntansi, atau pajak. Untuk keperluan resmi, gunakan pesanan dan faktur dari platform.</li>
+</ul>
+<h3>2.4 Penafian Jaminan dan Batasan Tanggung Jawab</h3>
+<ul>
+<li>Ekstensi disediakan "sebagaimana adanya" dan "sebagaimana tersedia", tanpa jaminan apa pun, termasuk pengoperasian tanpa gangguan atau kesalahan, atau kesesuaian untuk tujuan tertentu.</li>
+<li>Perubahan pada situs belanja dapat membuat fitur tidak berfungsi untuk sementara. Pengembang tidak berkewajiban menyediakan pemeliharaan atau dukungan.</li>
+<li>Sejauh diizinkan oleh hukum, pengembang tidak bertanggung jawab atas kerugian apa pun, termasuk kehilangan data, yang timbul dari penggunaan atau ketidakmampuan menggunakan Ekstensi. Cadangkan data Anda secara berkala.</li>
+</ul>
+<h3>2.5 Hukum yang Berlaku</h3>
+<p>Ketentuan ini diatur oleh hukum Taiwan (Republik Tiongkok).</p>
+
+<h2 id="contact">3. Kontak</h2>
+<p>Jika Anda memiliki pertanyaan tentang kebijakan atau ketentuan ini, buka isu di <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">GitHub Issues</a>. Hapus nomor pesanan, alamat, nomor telepon, dan kode pengambilan sebelum mengirim.</p>

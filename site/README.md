@@ -10,7 +10,10 @@
 /
 ├── index.html                 繁體中文（預設語系、x-default）── 建置產生
 ├── en/ id/ vi/ th/ ja/ ko/ zh-hans/
-│   └── index.html             各語系頁面 ── 建置產生
+│   ├── index.html             各語系頁面 ── 建置產生
+│   └── privacy.html credits.html  各語系政策與素材頁 ── 建置產生
+├── privacy.html               隱私權政策與使用規範（繁體中文）── 建置產生
+├── credits.html               素材與商標版權（繁體中文）── 建置產生
 ├── sitemap.xml                網站地圖，含 hreflang 語系對照 ── 建置產生
 ├── robots.txt                 搜尋引擎與 AI 爬蟲規則（手動維護）
 ├── llms.txt                   給生成式 AI 引擎的網站摘要（手動維護）
@@ -21,7 +24,9 @@
 └── site/
     ├── README.md              本說明
     ├── src/
-    │   ├── page.html          唯一的頁面版型
+    │   ├── page.html          首頁版型
+    │   ├── legal.html         政策與素材頁共用外框（頁首語系切換、頁尾）
+    │   ├── legal/<語系>/      各語系 privacy.html、credits.html 內文片段（條文＋表格）
     │   └── locales/           各語系文案，一個語系一個 JSON
     │       ├── zh-Hant-TW.json   參考語系：其他語系的結構必須與它一致
     │       ├── en.json  id.json  vi.json  th.json

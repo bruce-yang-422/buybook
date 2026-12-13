@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./browser-extension/assets/brand/logo.svg" width="128" alt="電商消費帳本標誌">
+  <img src="./docs/assets/readme-banner.png" width="100%" alt="電商消費帳本，跨平台記帳、訂單對帳與 CSV 匯出">
 </p>
 
 <h1 align="center">電商消費帳本</h1>
@@ -82,6 +82,7 @@
 | [scripts/](./scripts/) | 供開發時檢查採集資料的離線 Python 工具。 |
 | [index.html](./index.html) 及各語系資料夾 | 官網輸出頁：繁體中文在根目錄，其他語系在 `en/`、`id/`、`vi/`、`th/`、`ja/`、`ko/`、`zh-hans/`。由 `scripts/build_site.py` 產生，GitHub Pages 從根目錄發布。 |
 | [site/](./site/) | 官網版型與 8 種語系文案（`site/src/`），以及共用的 CSS、JS、圖示與圖片（`site/assets/`）。 |
+| [privacy.html](./privacy.html)、[credits.html](./credits.html) | 隱私權政策與使用規範、素材與商標版權，八種語系各一份，由建置腳本依 `site/src/legal.html` 與 `site/src/legal/<語系>/` 產生，頁首可切換語系。 |
 | `robots.txt`、`sitemap.xml`、`llms.txt`、`.nojekyll` | 搜尋引擎與 AI 引擎的索引設定，以及 GitHub Pages 設定。 |
 
 - [開發架構與串接規格](./docs/開發架構與串接規格.md)整理檔案樹、資料流、函式及備份格式。

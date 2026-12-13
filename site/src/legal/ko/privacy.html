@@ -1,0 +1,91 @@
+<p class="doc__kicker">법적 고지</p>
+<h1 class="doc__title">개인정보 처리방침 및 이용약관</h1>
+<p class="doc__meta">시행일: <time datetime="{{iso_date}}">{{legal_date}}</time>. 온라인 쇼핑 지출 장부 Chrome 확장 프로그램과 이 웹사이트에 적용됩니다. 이 번역본은 편의를 위해 제공되며, 번체 중국어판과 차이가 있을 경우 번체 중국어판이 우선합니다.</p>
+<ul class="doc-summary" aria-label="요약">
+<li class="doc-summary__item"><span class="doc-summary__icon tone-green"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><p class="doc-summary__title">데이터를 수집하지 않습니다</p><p class="doc-summary__text">계정, 서버, 광고, 추적이 없으며 어떤 데이터도 개발자에게 전송되지 않습니다.</p></div></li>
+<li class="doc-summary__item"><span class="doc-summary__icon tone-orange"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><div><p class="doc-summary__title">주문은 기기에만 저장</p><p class="doc-summary__text">Chrome 프로필에 저장되며 확장 프로그램을 삭제하면 함께 삭제됩니다.</p></div></li>
+<li class="doc-summary__item"><span class="doc-summary__icon tone-indigo"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><p class="doc-summary__title">비밀번호 불필요</p><p class="doc-summary__text">평소처럼 쇼핑몰에 로그인하면 됩니다. 비밀번호를 묻거나 저장하지 않습니다.</p></div></li>
+</ul>
+<nav aria-label="목차">
+<ul class="doc-nav">
+<li><a class="doc-nav__card" href="#privacy"><span class="doc-nav__icon tone-green"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></span><span><span class="doc-nav__num">01</span><span class="doc-nav__title">개인정보 처리방침</span><span class="doc-nav__desc">데이터와 권한</span></span></a></li>
+<li><a class="doc-nav__card" href="#terms"><span class="doc-nav__icon tone-orange"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span><span class="doc-nav__num">02</span><span class="doc-nav__title">이용약관</span><span class="doc-nav__desc">책임과 면책</span></span></a></li>
+<li><a class="doc-nav__card" href="#contact"><span class="doc-nav__icon tone-amber"><svg class="doc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg></span><span><span class="doc-nav__num">03</span><span class="doc-nav__title">문의</span><span class="doc-nav__desc">GitHub Issues</span></span></a></li>
+</ul>
+</nav>
+
+<h2 id="privacy">1. 개인정보 처리방침</h2>
+<p>온라인 쇼핑 지출 장부(이하 "확장 프로그램")는 개인이 개발하고 소스 코드를 공개한 Chrome 확장 프로그램입니다. 원칙은 간단합니다. <strong>주문 데이터는 사용자의 브라우저에만 저장되며, 개발자는 이를 수집하거나 받거나 열람할 수 없습니다.</strong></p>
+<h3>1.1 수집하는 정보</h3>
+<ul>
+<li>확장 프로그램에는 사용자 계정, 클라우드 동기화, 개발자가 운영하는 서버가 없습니다.</li>
+<li>광고, 추적, 분석 기능이 없으며 개발자나 제3자에게 데이터를 전송하지 않습니다.</li>
+<li>쇼핑몰 비밀번호를 묻거나 읽거나 저장하지 않습니다.</li>
+</ul>
+<h3>1.2 기기에서 처리되는 데이터</h3>
+<p>로그인한 쇼핑몰의 주문 페이지에서 수집을 시작하면, 확장 프로그램은 해당 사이트가 브라우저로 보낸 주문 데이터를 읽어 로컬에 저장합니다.</p>
+<ul>
+<li><strong>주문 데이터</strong>: 플랫폼, 주문 번호, 주문일과 결제일, 상태, 판매자, 상품명과 옵션, 수량과 금액, 배송비와 할인, 결제 수단, 영수증 번호, 환불. Chrome 프로필의 IndexedDB에 저장됩니다.</li>
+<li><strong>설정 및 진행 상황</strong>: 테마, 스캔 한도, 수집 진행 상황, 상세 대기열. <code>chrome.storage.local</code>에 저장됩니다.</li>
+</ul>
+<p>지원 플랫폼은 Shopee 대만과 PChome 24h購物이며, momo購物網과 mo店+는 개발 중입니다. PChome 24h購物의 경우, 확장 프로그램은 로그인된 세션으로 PChome 주문 API에서 본인의 주문을 요청합니다. 이 요청은 브라우저와 해당 사이트 사이에서만 이루어집니다.</p>
+<h3>1.3 개발자용 네트워크 수집</h3>
+<p>새 플랫폼 지원을 위해 HTTP 및 HTTPS 페이지의 스크립트가 최근 최대 200개의 네트워크 응답을 <strong>해당 탭의 메모리에</strong> 보관합니다. 이 데이터는:</p>
+<ul>
+<li>디스크에 기록되거나 어디로도 전송되지 않으며, 탭을 닫거나 새로고침하거나 "임시 데이터 지우기"를 선택하면 삭제됩니다.</li>
+<li>내보내기를 선택한 경우에만 컴퓨터에 JSON 파일로 저장됩니다.</li>
+<li>해당 사이트가 반환한 개인정보가 포함될 수 있으므로, 내보낸 파일을 안전하게 보관하고 버그 신고에 공유하기 전에 개인정보를 지워 주세요.</li>
+</ul>
+<p>지원 사이트의 도메인 및 주문 API와 정확히 일치하는 응답만 장부에 추가됩니다.</p>
+<h3>1.4 권한</h3>
+<table class="doc-table">
+<thead><tr><th scope="col">권한</th><th scope="col">용도</th></tr></thead>
+<tbody>
+<tr><td><code>activeTab</code></td><td>현재 탭의 쇼핑몰과 페이지를 확인합니다.</td></tr>
+<tr><td><code>scripting</code></td><td>수집을 시작하면 주문 페이지에서 수집 스크립트를 실행합니다.</td></tr>
+<tr><td><code>storage</code></td><td>설정, 수집 진행 상황, 상세 대기열을 로컬에 저장합니다.</td></tr>
+<tr><td><code>downloads</code></td><td>대조용 CSV, 백업 JSON, 원시 수집 파일을 컴퓨터에 저장합니다.</td></tr>
+<tr><td><code>사이트 접근 권한(HTTP/HTTPS)</code></td><td>지원 사이트의 주문 응답을 인식하고 개발자용 네트워크 수집을 제공합니다.</td></tr>
+</tbody>
+</table>
+<h3>1.5 내보낸 파일</h3>
+<p>대조용 CSV, 주문 백업, 설정 백업은 사용자가 직접 내려받아 관리하는 파일입니다. 구매 내역과 영수증 번호가 포함될 수 있으므로 공유하거나 다른 서비스에 올리기 전에 내용을 확인하세요.</p>
+<h3>1.6 데이터 보관 및 삭제</h3>
+<ul>
+<li>데이터는 확장 프로그램을 삭제하거나 Chrome 프로필의 사이트 데이터를 지울 때까지 브라우저에 남아 있습니다.</li>
+<li>확장 프로그램을 삭제하면 IndexedDB와 로컬 저장소도 삭제됩니다. 내보낸 파일은 직접 삭제할 때까지 컴퓨터에 남습니다.</li>
+</ul>
+<h3>1.7 이 웹사이트</h3>
+<p>이 웹사이트는 GitHub Pages에서 호스팅되는 정적 사이트로 쿠키, 분석, 추적을 사용하지 않습니다. 호스팅 제공자인 GitHub는 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub 일반 개인정보 처리방침</a>에 따라 IP 주소 등 기술 정보를 기록할 수 있습니다.</p>
+<h3>1.8 방침 변경</h3>
+<p>방침이 변경되면 이 페이지의 시행일을 업데이트합니다. 이전 버전은 GitHub 저장소 기록에 남아 있습니다.</p>
+
+<h2 id="terms">2. 이용약관</h2>
+<h3>2.1 확장 프로그램 소개</h3>
+<ul>
+<li>확장 프로그램은 무료이며 소스 코드는 <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension">GitHub</a>에 공개되어 있습니다. 내려받아 검토하고 본인의 브라우저에서 사용할 수 있습니다.</li>
+<li>아직 오픈소스 라이선스를 부여하지 않았습니다. 재배포, 수정본 배포, 상업적 이용 전에 GitHub로 작성자에게 연락해 주세요.</li>
+<li>이 프로젝트는 독립 프로젝트로, Shopee, PChome Online Inc.(PChome 24h購物), 富邦媒體科技(momo購物網, mo店+)와 제휴, 후원, 보증 관계가 없습니다.</li>
+</ul>
+<h3>2.2 허용되는 사용</h3>
+<ul>
+<li><strong>본인 계정</strong>의 주문에만 사용하세요. 다른 사람의 계정에 사용하거나 동의 없이 타인의 데이터를 수집하지 마세요.</li>
+<li>각 쇼핑몰의 서비스 약관을 준수하세요. 확장 프로그램은 일반 사용자 속도로 페이지를 읽습니다. 대량 또는 고빈도 자동 요청을 보내도록 수정하지 마세요.</li>
+<li>구매 내역과 영수증 번호를 보호하기 위해 내보낸 파일과 기기를 안전하게 관리하세요.</li>
+</ul>
+<h3>2.3 정확성</h3>
+<ul>
+<li>통계와 CSV는 각 플랫폼이 제공하는 데이터에 따르며, 데이터가 누락·지연되거나 형식이 바뀌면 불완전할 수 있습니다.</li>
+<li>금액과 분석은 개인 가계부용이며 재무, 회계, 세무 조언이 아닙니다. 공식적인 용도에는 플랫폼의 주문과 영수증을 기준으로 하세요.</li>
+</ul>
+<h3>2.4 보증의 부인 및 책임의 제한</h3>
+<ul>
+<li>확장 프로그램은 "있는 그대로" 및 "이용 가능한 상태로" 제공되며, 중단 없는 작동, 오류 없음, 특정 목적 적합성을 포함한 어떠한 보증도 하지 않습니다.</li>
+<li>쇼핑몰 변경으로 기능이 일시적으로 작동하지 않을 수 있습니다. 개발자는 유지보수나 지원을 제공할 의무가 없습니다.</li>
+<li>법이 허용하는 최대 범위에서, 확장 프로그램의 사용 또는 사용 불능으로 인한 손해(데이터 손실 포함)에 대해 개발자는 책임을 지지 않습니다. 정기적으로 백업하세요.</li>
+</ul>
+<h3>2.5 준거법</h3>
+<p>이 약관은 대만(중화민국) 법률에 따릅니다.</p>
+
+<h2 id="contact">3. 문의</h2>
+<p>이 방침이나 약관에 대한 문의는 <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">GitHub Issues</a>에 이슈를 등록해 주세요. 게시하기 전에 주문 번호, 주소, 전화번호, 수령 코드를 지워 주세요.</p>

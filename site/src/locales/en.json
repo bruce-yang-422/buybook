@@ -402,6 +402,8 @@
   "footer": {
     "label": "Footer",
     "issues": "Report an issue",
+    "privacy": "Privacy &amp; Terms",
+    "credits": "Credits &amp; Trademarks",
     "legal": "An independent project with public source code, not affiliated with or endorsed by Shopee, PChome Online Inc. (PChome 24h購物) or Fubon Multimedia Technology (momo購物網, mo店+). All platform names and trademarks belong to their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.",
     "updated": "Last updated: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
   },
@@ -441,5 +443,16 @@
         "text": "Press “後台” at the top right of the popup, then export the list in Reconcile, or download the full reconciliation report in Export & backup."
       }
     ]
+  },
+  "legal": {
+    "home": "Home",
+    "privacy_title": "Privacy Policy and Terms of Use",
+    "privacy_description": "Privacy Policy and Terms of Use for the E-commerce Expense Ledger Chrome extension and website. Order data stays in your browser; the developer collects no personal data.",
+    "credits_title": "Credits and Trademarks",
+    "credits_description": "Sources, licenses and trademark notices for the platform logos and assets used by E-commerce Expense Ledger: Shopee, PChome 24h購物, momo購物網 and mo店+.",
+    "nav_privacy": "Privacy",
+    "nav_terms": "Terms",
+    "nav_platforms": "Logos",
+    "nav_own": "Original assets"
   }
 }

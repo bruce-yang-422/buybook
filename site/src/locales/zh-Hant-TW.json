@@ -402,6 +402,8 @@
   "footer": {
     "label": "頁尾導覽",
     "issues": "問題回報",
+    "privacy": "隱私權政策與使用規範",
+    "credits": "素材與商標版權",
     "legal": "本工具為個人開發、原始碼公開的專案，與蝦皮購物（Shopee）、PChome 24h購物（網路家庭國際資訊）、momo購物網與 mo店+（富邦媒體科技）皆無隸屬或合作關係。各平台名稱與商標為其權利人所有。回報問題時請先遮蔽訂單編號、地址、電話、取件碼等個人資料。",
     "updated": "最後更新：<time datetime=\"{iso_date}\">{date}</time>・v{version}"
   },
@@ -441,5 +443,16 @@
         "text": "按彈窗右上角「後台」，在「訂單對帳」匯出此清單，或在「匯出與備份」下載全部訂單對帳報表。"
       }
     ]
+  },
+  "legal": {
+    "home": "回首頁",
+    "privacy_title": "隱私權政策與使用規範",
+    "privacy_description": "電商消費帳本 Chrome 擴充功能與官網的隱私權政策與使用規範：訂單資料只存在你的瀏覽器，開發者不蒐集、不上傳任何個人資料。",
+    "credits_title": "素材與商標版權",
+    "credits_description": "電商消費帳本使用的平台標誌與素材來源、授權與商標聲明：蝦皮購物、PChome 24h購物、momo購物網、mo店+。",
+    "nav_privacy": "隱私權政策",
+    "nav_terms": "使用規範",
+    "nav_platforms": "平台標誌",
+    "nav_own": "自製素材"
   }
 }

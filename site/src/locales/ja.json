@@ -402,6 +402,8 @@
   "footer": {
     "label": "フッターメニュー",
     "issues": "不具合を報告",
+    "privacy": "プライバシーと利用規約",
+    "credits": "素材と商標",
     "legal": "個人が開発しソースコードを公開しているプロジェクトであり、Shopee、PChome Online Inc.（PChome 24h購物）、富邦媒體科技（momo購物網、mo店+）とは提携・承認の関係にありません。各サイトの名称と商標はそれぞれの権利者に帰属します。問題を報告する際は、注文番号、住所、電話番号、受取コードなどの個人情報を隠してください。",
     "updated": "最終更新：<time datetime=\"{iso_date}\">{date}</time>・v{version}"
   },
@@ -441,5 +443,16 @@
         "text": "ポップアップ右上の「後台」を押し、「注文照合」で一覧を書き出すか、「書き出しとバックアップ」で全注文の照合レポートをダウンロードします。"
       }
     ]
+  },
+  "legal": {
+    "home": "ホーム",
+    "privacy_title": "プライバシーポリシーと利用規約",
+    "privacy_description": "EC支出台帳の Chrome 拡張機能とサイトのプライバシーポリシーと利用規約。注文データはブラウザ内に保存され、開発者は個人データを収集しません。",
+    "credits_title": "クレジットと商標",
+    "credits_description": "EC支出台帳で使用している各サイトのロゴと素材の出典、ライセンス、商標表示：Shopee、PChome 24h購物、momo購物網、mo店+。",
+    "nav_privacy": "プライバシー",
+    "nav_terms": "利用規約",
+    "nav_platforms": "ロゴ",
+    "nav_own": "オリジナル素材"
   }
 }
