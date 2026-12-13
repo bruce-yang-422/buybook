@@ -8,10 +8,12 @@
   border-bottom: 1px solid transparent;
   transition: border-color .2s, box-shadow .2s, background .2s;
 }
+/* 頁首最上緣的四平台色條：多平台帳本的識別 */
+.site-header::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--platform-stripe); }
 .site-header.is-scrolled {
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   border-bottom-color: var(--line);
-  box-shadow: 0 4px 18px #7a14050a;
+  box-shadow: 0 4px 18px #1822310a;
 }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--nav-h); }
 .site-header__inner--home { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
@@ -57,7 +59,7 @@
   white-space: nowrap;
   border-radius: 999px;
   gap: 6px;
-  box-shadow: 0 4px 12px #ee4d2d30;
+  box-shadow: 0 4px 12px #2e51722e;
 }
 .site-nav__cta .icon { width: 16px; height: 16px; }
 .site-nav__cta:hover { transform: none; }

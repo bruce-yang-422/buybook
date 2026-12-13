@@ -1,7 +1,8 @@
 /* 頁面元件：依頁面由上到下排列。類別命名採 BEM（區塊__元素--修飾）。 */
 
 /* 色調工具：圖示底色、檔案副檔名標籤共用 */
-.tone-orange { background: var(--brand-soft); color: var(--brand); }
+.tone-orange { background: #ffe9df; color: #c2410c; }
+.tone-brand  { background: var(--brand-soft); color: var(--brand); }
 .tone-indigo { background: var(--indigo-soft); color: var(--indigo); }
 .tone-green  { background: var(--green-soft); color: var(--green); }
 .tone-amber  { background: var(--amber-soft); color: var(--amber); }
@@ -10,7 +11,7 @@
 .hero { position: relative; overflow: hidden; padding: 64px 0 88px; }
 .hero::before {
   content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
-  background: radial-gradient(circle, #ff7a4533, transparent 65%); pointer-events: none;
+  background: radial-gradient(circle, #6f90b02e, transparent 65%); pointer-events: none;
 }
 .hero__grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
 .hero__grid > * { min-width: 0; }
@@ -38,9 +39,9 @@
 .mock {
   position: relative; overflow: hidden; transform: rotate(1.2deg);
   border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
-  box-shadow: 0 30px 60px #7a140522, 0 4px 12px #7a140512;
+  box-shadow: 0 30px 60px #18223120, 0 4px 12px #18223110;
 }
-.mock__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f6f1ee; border-bottom: 1px solid var(--line); }
+.mock__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f1f4f8; border-bottom: 1px solid var(--line); }
 .mock__light { width: 11px; height: 11px; border-radius: 50%; background: #ff6159; }
 .mock__light:nth-child(2) { background: #ffbd2e; }
 .mock__light:nth-child(3) { background: #28c941; }
@@ -58,28 +59,28 @@
 .mock__tab:hover { color: var(--text); }
 .mock__tab--active, .mock__tab[aria-selected="true"] {
   background: var(--surface); color: var(--brand-ink);
-  box-shadow: 0 1px 4px #7a140518;
+  box-shadow: 0 1px 4px #18223118;
 }
 .mock__panel { display: grid; gap: 11px; }
 .mock__panel[hidden] { display: none !important; }
 .mock__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .mock__stat { padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; }
-.mock__stat--featured { background: linear-gradient(135deg, #fff, var(--brand-soft)); border-color: #f3cbb8; }
+.mock__stat--featured { background: linear-gradient(135deg, #fff, var(--brand-soft)); border-color: #c9d7e6; }
 .mock__stat small { display: block; color: var(--muted); font-size: .68rem; }
 .mock__stat strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .mock__share { display: grid; gap: 5px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; }
 .mock__share-bar { display: flex; gap: 3px; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-muted); }
-.mock__share-shopee { background: var(--brand); border-radius: 99px; }
-.mock__share-pchome { background: #b8213e; border-radius: 99px; }
+.mock__share-shopee { background: var(--c-shopee); border-radius: 99px; }
+.mock__share-pchome { background: var(--c-pchome); border-radius: 99px; }
 .mock__share-meta { display: flex; gap: 14px; font-size: .7rem; font-weight: 700; color: var(--muted); }
 .mock__share-meta span { display: inline-flex; align-items: center; gap: 5px; }
-.mock__share-meta i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
-.mock__share-meta i.is-pchome { background: #b8213e; }
+.mock__share-meta i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c-shopee); }
+.mock__share-meta i.is-pchome { background: var(--c-pchome); }
 .mock__chart { padding: 10px 12px 7px; border: 1px solid var(--line); border-radius: 11px; }
 .mock__chart small { color: var(--muted); font-size: .7rem; }
 .mock__bars { display: flex; align-items: flex-end; gap: 7px; height: 74px; margin-top: 6px; }
 .mock__bars span {
-  flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: #ffc9b2;
+  flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: #c9d7e6;
   transform-origin: bottom; animation: bar-grow .9s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--i, 0) * 50ms);
 }
@@ -91,7 +92,7 @@
 /* Hero Mock Panel 1: ERP Ledger */
 .mock__erp-strip {
   display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;
-  border: 1px solid #f3cbb8; border-radius: 9px; background: var(--brand-soft);
+  border: 1px solid #c9d7e6; border-radius: 9px; background: var(--brand-soft);
   font-size: .78rem; font-variant-numeric: tabular-nums;
 }
 .mock__erp-strip span { color: var(--brand-ink); font-weight: 700; }
@@ -113,8 +114,8 @@
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .mock__dot-shopee, .mock__dot-pchome { width: 7px; height: 7px; border-radius: 50%; flex: none; display: inline-block; }
-.mock__dot-shopee { background: var(--brand); }
-.mock__dot-pchome { background: #b8213e; }
+.mock__dot-shopee { background: var(--c-shopee); }
+.mock__dot-pchome { background: var(--c-pchome); }
 
 /* Hero Mock Panel 2: Export & Backup */
 .mock__export-card {
@@ -149,7 +150,7 @@
 .pain__title { font-size: 1.4rem; font-weight: 800; }
 .pain__text { margin-top: 8px; color: var(--muted); }
 .statement {
-  min-width: 280px; padding: 14px 18px; border: 1px dashed #e4cfc2; border-radius: 12px;
+  min-width: 280px; padding: 14px 18px; border: 1px dashed #c9d4e1; border-radius: 12px;
   background: var(--surface-muted); font-family: var(--font-mono); font-size: .85rem;
 }
 .statement__row { display: flex; justify-content: space-between; gap: 24px; padding: 3px 0; color: var(--muted); }
@@ -161,7 +162,14 @@
   display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line);
   border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
 }
+.platform { position: relative; overflow: hidden; }
+.platform::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c, var(--brand)); }
+.platform--shopee { --c: var(--c-shopee); }
+.platform--pchome { --c: var(--c-pchome); }
+.platform--momo { --c: var(--c-momo); }
+.platform--moshop { --c: var(--c-moshop); }
 .platform--soon { background: var(--surface-muted); box-shadow: none; }
+.platform--soon::before { opacity: .45; }
 .platform__logo { width: 44px; height: 44px; border-radius: 12px; }
 .platform__name { font-size: 1.12rem; font-weight: 800; }
 .platform__badge {
@@ -190,7 +198,7 @@
 .step::before {
   counter-increment: step; content: counter(step);
   position: absolute; top: -18px; left: 26px; display: grid; place-items: center; width: 38px; height: 38px;
-  border-radius: 12px; background: var(--brand); color: #fff; font-weight: 900; box-shadow: 0 6px 14px #ee4d2d40;
+  border-radius: 12px; background: var(--brand); color: #fff; font-weight: 900; box-shadow: 0 6px 14px #2e517238;
 }
 .step__title { margin-top: 6px; font-size: 1.2rem; font-weight: 800; }
 .step__text { margin-top: 8px; color: var(--muted); font-size: .97rem; }
@@ -216,7 +224,7 @@
 .privacy > * { min-width: 0; }
 .privacy__panel {
   position: relative; overflow: hidden; padding: 40px; border-radius: var(--radius-lg); color: #fff;
-  background: linear-gradient(150deg, var(--indigo), var(--indigo-deep)); box-shadow: 0 24px 50px #22166b40;
+  background: linear-gradient(150deg, var(--indigo), var(--indigo-deep)); box-shadow: 0 24px 50px #352a6640;
 }
 .privacy__panel::after { content: ""; position: absolute; right: -100px; bottom: -120px; width: 300px; height: 300px; border-radius: 50%; background: #ffffff10; }
 .privacy__lock { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #ffffff1c; }
@@ -281,7 +289,7 @@
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
-  box-shadow: 0 4px 12px #ee4d2d30;
+  box-shadow: 0 4px 12px #2e51722e;
 }
 .faq { display: grid; gap: 12px; max-width: 800px; margin: 0 auto; }
 .faq--grid {
@@ -299,9 +307,9 @@
   transition: border-color .18s, box-shadow .18s;
 }
 .faq__item[hidden] { display: none !important; }
-.faq__item:hover { border-color: #e6c6b5; }
+.faq__item:hover { border-color: #c3d1e0; }
 .faq__item[open] {
-  border-color: #ebc2ad;
+  border-color: #b9c9db;
   border-left-color: var(--brand);
   box-shadow: var(--shadow);
 }
@@ -323,7 +331,7 @@
 /* ===== 行動呼籲 ===== */
 .cta {
   position: relative; overflow: hidden; padding: 64px 32px; border-radius: 30px; color: #fff; text-align: center;
-  background: linear-gradient(135deg, #ff7043, var(--brand) 55%, #c2240f); box-shadow: 0 24px 50px #c2240f40;
+  background: linear-gradient(135deg, #3d6589, var(--brand) 50%, #172b3f); box-shadow: 0 24px 50px #172b3f40;
 }
 .cta::before { content: ""; position: absolute; left: -140px; top: -200px; width: 420px; height: 420px; border-radius: 50%; background: #ffffff18; }
 .cta > * { position: relative; }
@@ -331,8 +339,8 @@
 .cta__title { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 900; }
 .cta__text { margin-top: 12px; font-size: 1.08rem; opacity: .92; }
 .cta .btn-group { justify-content: center; margin-top: 32px; }
-.cta .btn--primary { background: #fff; color: var(--brand-ink); box-shadow: 0 10px 24px #7a140540; }
-.cta .btn--primary:hover { background: #fff3ec; }
+.cta .btn--primary { background: #fff; color: var(--brand-ink); box-shadow: 0 10px 24px #0f1d2c40; }
+.cta .btn--primary:hover { background: #eef3f9; }
 .cta .btn--ghost { background: transparent; color: #fff; border-color: #ffffff80; }
 .cta .btn--ghost:hover { border-color: #fff; }
 
@@ -363,7 +371,7 @@
 .compare__table thead th { background: var(--surface-muted); font-size: .88rem; }
 .compare__table tbody th { font-weight: 700; }
 .compare__table td { color: var(--muted); }
-.compare__table .compare__ours { background: #fff6f0; color: var(--text); font-weight: 600; }
+.compare__table .compare__ours { background: #eef3f9; color: var(--text); font-weight: 600; }
 .compare__table thead .compare__ours { background: var(--brand-soft); color: var(--brand-ink); }
 
 /* ===== 文件頁（隱私權政策、素材版權） ===== */

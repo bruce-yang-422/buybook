@@ -2,36 +2,43 @@
 :root {
   color-scheme: light;
 
-  /* 底色與文字 */
-  --bg: #fff8f3;
-  --bg-alt: #fff1e7;
+  /* 底色與文字：中性冷白，不偏向任何一個平台的品牌色 */
+  --bg: #f6f8fb;
+  --bg-alt: #edf1f6;
   --surface: #ffffff;
-  --surface-muted: #faf7f5;
-  --text: #211b2d;
-  --muted: #5c5668;
-  --line: #f0dfd4;
+  --surface-muted: #f6f8fb;
+  --text: #182231;
+  --muted: #566274;
+  --line: #dde4ed;
 
-  /* 品牌色（與擴充功能 Logo 一致） */
-  --brand: #ee4d2d;
-  --brand-hover: #d83d1f;
-  --brand-light: #ff7a45;
-  --brand-soft: #ffe3d1;
-  --brand-ink: #9c3015;
-  --indigo: #3b28a8;
-  --indigo-deep: #22166b;
-  --indigo-soft: #eeeaff;
+  /* 品牌色：取自擴充功能 Logo 的石板藍 */
+  --brand: #2e5172;
+  --brand-hover: #233f5a;
+  --brand-light: #6f90b0;
+  --brand-soft: #e3ebf4;
+  --brand-ink: #1c3349;
+  --indigo: #5b4a9e;
+  --indigo-deep: #352a66;
+  --indigo-soft: #ede9f8;
   --green: #2f9e6e;
   --green-ink: #155c3d;
   --green-soft: #ddf4e8;
   --amber: #b8660b;
   --amber-soft: #fff0d6;
 
+  /* 平台官方色：只用在資料呈現（平台占比、明細標記），不當介面主色 */
+  --c-shopee: #ee4d2d;
+  --c-pchome: #e3000f;
+  --c-momo: #ea27c2;
+  --c-moshop: #34497b;
+  --platform-stripe: linear-gradient(90deg, var(--c-shopee) 0 25%, var(--c-pchome) 25% 50%, var(--c-momo) 50% 75%, var(--c-moshop) 75%);
+
   /* 形狀與陰影 */
   --radius-sm: 10px;
   --radius: 18px;
   --radius-lg: 26px;
-  --shadow: 0 10px 30px #7a14050f, 0 2px 6px #7a14050a;
-  --shadow-lift: 0 16px 36px #7a140518;
+  --shadow: 0 10px 30px #1822310d, 0 2px 6px #18223108;
+  --shadow-lift: 0 16px 36px #18223116;
 
   /* 版面 */
   --max: 1120px;
