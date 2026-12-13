@@ -2,6 +2,7 @@ const query = document.querySelector('#query');
 const dateFrom = document.querySelector('#date-from');
 const dateTo = document.querySelector('#date-to');
 const filterStatus = document.querySelector('#filter-status');
+const filterPlatform = document.querySelector('#filter-platform');
 const filterCaptureStage = document.querySelector('#filter-capture-stage');
 const filterYear = document.querySelector('#filter-year');
 const monthButtons = document.querySelector('#month-buttons');
@@ -29,6 +30,9 @@ const captureStageLabels = {
   retry: '明細待重試 · 資料不完整',
   detail: '明細已取得',
   index: '僅舊版索引 · 資料不完整'
+};
+const platformLabels = {
+  shopee: '蝦皮購物', pchome: 'PChome 24h', momo: 'momo 購物', momoshopplus: 'momo 店+'
 };
 const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Taipei', dateStyle: 'short'}).format(new Date());
 const [currentYear, currentMonth, currentDay] = today.split('-');
@@ -136,6 +140,15 @@ function billRows(entries) {
 }
 
 function shopeeOrderLink(order) {
+  if (order.platform === 'pchome' && order.sourceUrl) {
+    const link = document.createElement('a');
+    link.className = 'order-source-link';
+    link.href = order.sourceUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '在 PChome 查看';
+    return link;
+  }
   if (!/^\d+$/.test(order.id)) return null;
   const base = 'https://shopee.tw';
   let route = `/user/purchase/order/${order.id}`;
@@ -219,7 +232,7 @@ function refundEditor(order, trigger) {
   input.max = String(order.paidTotal);
   input.step = '0.01';
   input.required = true;
-  input.value = order.refundTotal > 0 ? order.refundTotal : '';
+  input.value = order.refundTotal > 0 ? order.refundTotal : order.refundDetectedTotal || '';
   label.append(input);
   const save = document.createElement('button');
   save.type = 'submit';
@@ -227,7 +240,10 @@ function refundEditor(order, trigger) {
   const note = document.createElement('p');
   note.className = 'muted metric-note';
   note.setAttribute('role', 'status');
-  note.textContent = '請依蝦皮已完成的退款填入總額。填 0 可取消調整。';
+  note.textContent = order.refundDetectedTotal > 0
+    ? `已從蝦皮明細抓到 ${amount(order.refundDetectedTotal, order.currency)}；確認退款完成後按「套用退款」。`
+    : '尚未從蝦皮取得明確退款金額，請依已完成退款填入總額。填 0 可取消調整。';
+  if (order.refundDetectedTotal > 0 && !(order.refundTotal > 0)) save.textContent = '套用退款';
   form.append(label, save, note);
   details.append(summary, form);
   form.addEventListener('submit', async event => {
@@ -254,12 +270,17 @@ function showOrder(order, trigger) {
   document.querySelector('#drawer-paid-label').textContent = order.refundTotal > 0 ? '退款後淨支出' : '實付金額';
   document.querySelector('#drawer-paid').textContent = amount(paidAmount(order), order.currency) || '—';
   const metadata = billRows([
-    ['訂單 ID', order.id],
+    ['購物平台', platformLabels[order.platform || 'shopee'] || order.platform],
+    ['平台訂單 ID', order.platformOrderId || order.id],
     ['下單時間', order.orderedAt || '—'],
     ['付款方式', order.paymentMethod || '—'],
     ['發票號碼', order.invoiceNumbers?.join('、') || '—'],
     ['原始實付', order.refundTotal > 0 ? amount(order.paidTotal, order.currency) : ''],
     ['已確認退款', order.refundTotal > 0 ? amount(order.refundTotal, order.currency) : ''],
+    ['退款來源', order.refundTotal > 0 ?
+      order.refundSource?.startsWith('shopee-return-') ? '蝦皮退貨頁自動同步' : '手動確認' : ''],
+    ['退貨原因', order.returnReason || ''],
+    ['蝦皮抓取退款', order.refundDetectedTotal > 0 ? amount(order.refundDetectedTotal, order.currency) : ''],
     ['匯出狀態', order.incomplete ? '' : order.exported ? '已匯出' : '待匯出']
   ]);
   metadata.classList.add('dialog-metadata');
@@ -313,11 +334,15 @@ function orderCard(order) {
   if (sourceLink) info.append(sourceLink);
   const badges = document.createElement('div');
   badges.className = 'order-badges';
-  for (const text of [orderStatusLabel(order), captureStageLabels[order.captureStage],
+  for (const text of [platformLabels[order.platform || 'shopee'] || order.platform,
+    order.platform === 'pchome' && order.detailComplete === false ? '清單資料' : '',
+    orderStatusLabel(order),
+    order.refundDetectedTotal > 0 && !(order.refundTotal > 0) ? '抓到退款待確認' : '',
+    captureStageLabels[order.captureStage],
     order.captureStage === 'detail' && (order.exported ? '已匯出' : '待匯出')].filter(Boolean)) {
     const badge = document.createElement('span');
     badge.className = text === '已匯出' || text === '訂單已完成' ? 'badge success'
-      : text === '待匯出' || text.includes('資料不完整') ? 'badge pending' : 'badge';
+      : text === '待匯出' || text === '抓到退款待確認' || text.includes('資料不完整') ? 'badge pending' : 'badge';
     badge.textContent = text;
     badges.append(badge);
   }
@@ -360,13 +385,14 @@ function orderCard(order) {
 function render() {
   const term = query.value.trim().toLocaleLowerCase();
   const comparable = orders.filter(order => {
+    if (filterPlatform.value && (order.platform || 'shopee') !== filterPlatform.value) return false;
     if (filterCaptureStage.value && order.captureStage !== filterCaptureStage.value) return false;
     const orderStatus = orderStatusLabel(order) || 'unknown';
     if (filterStatus.value === 'effective') {
       if (!effectiveStatuses.has(orderStatus) &&
           !(orderStatus === '已部分退款' && effectiveStatuses.has(buyerLabels.status(order.status)))) return false;
     } else if (filterStatus.value === '退貨／退款') {
-      if (!(order.refundTotal > 0) && orderStatus !== '退貨／退款') return false;
+      if (!(order.refundTotal > 0) && !(order.refundDetectedTotal > 0) && orderStatus !== '退貨／退款') return false;
     } else if (filterStatus.value && orderStatus !== filterStatus.value) {
       return false;
     }
@@ -860,7 +886,9 @@ async function readRecords() {
       history.set(id, previous ? {...previous, exported: true}
         : {...(record === true ? {id} : record), exported: true, incomplete: true, captureStage: 'index'});
     }
-    storedOrders = [...history.values()];
+    storedOrders = [...history.values()].map(order => ({
+      ...order, platform: order.platform || 'shopee', platformOrderId: order.platformOrderId || order.id
+    }));
     showOrders(queue);
   } catch {
     summary.textContent = '無法讀取採集紀錄。';
@@ -926,6 +954,7 @@ async function renderStorage() {
 
 query.addEventListener('input', () => { page = 0; render(); });
 filterStatus.addEventListener('change', () => { page = 0; render(); });
+filterPlatform.addEventListener('change', () => { page = 0; render(); });
 filterCaptureStage.addEventListener('change', () => { page = 0; render(); });
 filterYear.addEventListener('change', () => {
   if (selectedMonths === null) selectedMonths = new Set();

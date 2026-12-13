@@ -9,6 +9,8 @@ html { scroll-behavior: smooth; }
 .side-nav a:hover { background: var(--subtle); }
 .side-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 #report-filters { margin-bottom: 16px; padding: 12px 16px; }
+.platform-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.platform-strip article { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 h1 { font-size: clamp(26px, 4vw, 37px); letter-spacing: -.045em; margin-bottom: 15px; }
 .dashboard-heading { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 15px; }
 .dashboard-heading h1 { margin: 0; }
@@ -159,6 +161,7 @@ dialog::backdrop { background: #11162b70; backdrop-filter: blur(2px); }
   .side-nav .brand-title { padding: 0 8px 0 0; }
 }
 @media (max-width: 760px) {
+  .platform-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .highlights, .highlights[data-extended="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spending-breakdowns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -167,6 +170,7 @@ dialog::backdrop { background: #11162b70; backdrop-filter: blur(2px); }
   .dialog-parcels { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
+  .platform-strip { grid-template-columns: minmax(0, 1fr); }
   .spending-breakdowns { grid-template-columns: minmax(0, 1fr); }
   .drawer-top { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-inline: 12px; }
   .drawer-paid { grid-row: 2; grid-column: 1 / -1; text-align: start; }

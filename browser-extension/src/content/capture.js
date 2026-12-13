@@ -3,10 +3,14 @@
   if (window[installed]) return;
   window[installed] = true;
   const responses = [];
+  const rawResponses = [];
   const automation = {state: 'idle'};
-  const isPurchasePage = () => /^\/user\/purchase(?:\/|$)/.test(location.pathname);
+  const isCapturePage = () => /^\/user\/purchase(?:\/|$)/.test(location.pathname) ||
+    /^\/return\/detail\/returnid\/\d+\/?$/.test(location.pathname);
   const listPath = '/api/v4/order/get_all_order_and_checkout_list';
   const detailPath = '/api/v4/order/get_order_detail';
+  const returnPath = '/api/v4/return/return_data/get_return_refund_list';
+  const returnDetailPath = '/api/v4/return/return_data/get_buyer_return_refund_detail';
   const batchSize = 25;
   const knownTargets = new Map();
   const scannedTargets = new Set();
@@ -82,9 +86,22 @@
   }
 
   function record(pageUrl, url, status, rawBody) {
-    if (!url || new URL(url).origin !== location.origin) return;
+    if (!url) return;
+    rawResponses.push({capturedAt: new Date().toISOString(), pageUrl, url, status, rawBody});
+    if (rawResponses.length > 200) rawResponses.shift();
+    const parsedUrl = new URL(url);
+    if (parsedUrl.hostname === 'ecvip.pchome.com.tw' &&
+        /^\/fsapi\/order\/(?:v2\/(?:main|detail|shippingtime|listid\/(?:all|refund))|v1\/pay)$/.test(parsedUrl.pathname)) {
+      const captured = {capturedAt: new Date().toISOString(), pageUrl, url, status, rawBody};
+      responses.push(captured);
+      if (responses.length > 20) responses.shift();
+      sessionRequest('set', {automation, responses: responses.slice()}).catch(() => {});
+      return;
+    }
+    if (parsedUrl.origin !== location.origin) return;
     const pathname = new URL(url).pathname;
-    if (pathname !== detailPath && pathname !== listPath) return;
+    if (pathname !== detailPath && pathname !== listPath && pathname !== returnPath &&
+        pathname !== returnDetailPath) return;
     try {
       const data = JSON.parse(rawBody, (key, value, context) =>
         key === 'order_id' && typeof value === 'number' && context?.source ? context.source : value);
@@ -104,6 +121,31 @@
         }
         return;
       }
+      if (pathname === returnPath) {
+        for (const entry of data.data?.return_refund_list?.return_refund_previews || []) {
+          const id = String(entry.return_preview?.order_id || '');
+          if (!/^\d+$/.test(id) || scannedTargets.has(id)) continue;
+          knownTargets.set(id, {
+            route: `${listPage}order/${id}`,
+            preview: {
+              status: entry.return_header?.status_text_key,
+              currency: entry.return_preview?.currency || 'TWD'
+            }
+          });
+        }
+        responses.push({capturedAt: new Date().toISOString(), pageUrl, url, status, rawBody});
+        if (responses.length > 4) responses.shift();
+        return;
+      }
+      if (pathname === returnDetailPath) {
+        const captured = {capturedAt: new Date().toISOString(), pageUrl, url, status, rawBody};
+        responses.push(captured);
+        if (responses.length > 4) responses.shift();
+        // A return-detail page is opened outside the normal capture automation. Save its
+        // structured refund immediately; the background only persists parsed order fields.
+        sessionRequest('set', {automation, responses: [captured]}).catch(() => {});
+        return;
+      }
     } catch {
       return;
     }
@@ -117,10 +159,10 @@
   const originalFetch = window.fetch;
   window.fetch = function (...args) {
     const result = originalFetch.apply(this, args);
-    if (isPurchasePage()) {
+    if (/^https?:$/.test(location.protocol)) {
       const pageUrl = location.href;
       result.then(response => {
-        if (!response.url || new URL(response.url).origin !== location.origin) return;
+        if (!response.url) return;
         const type = response.headers.get('content-type') || '';
         if (!/json|text\/plain/i.test(type)) return;
         return response.clone().text().then(body => record(pageUrl, response.url, response.status, body));
@@ -131,7 +173,7 @@
 
   const originalSend = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.send = function (...args) {
-    if (isPurchasePage()) {
+    if (/^https?:$/.test(location.protocol)) {
       const pageUrl = location.href;
       this.addEventListener('loadend', () => {
         if (this.responseType === '' || this.responseType === 'text') {
@@ -145,12 +187,22 @@
   };
 
   document.addEventListener('purchase-capture:v2:request', event => {
-    if (!isPurchasePage()) return;
+    if (!/^https?:$/.test(location.protocol)) return;
     const {targets, knownIds, previewIds, ...progress} = automation;
-    progress.targetCount = targets?.length || 0;
+    progress.targetCount = automation.phase === 'pchome' ? automation.total || 0 : targets?.length || 0;
+    const sourcePage = {
+      url: location.href,
+      title: document.title,
+      origin: location.origin,
+      referrer: document.referrer || '',
+      language: document.documentElement.lang || navigator.language || '',
+      capturedAt: new Date().toISOString()
+    };
     const snapshot = event.detail
-      ? {pageUrl: location.href, exportedAt: new Date().toISOString(), responses, automation: progress}
-      : {count: responses.length + knownTargets.size, automation: progress};
+      ? {sourcePage, pageUrl: location.href, exportedAt: new Date().toISOString(), responses,
+        rawResponses, rawCount: rawResponses.length, automation: progress}
+      : {sourcePage, count: responses.length + knownTargets.size,
+        rawCount: rawResponses.length, automation: progress};
     document.dispatchEvent(new CustomEvent('purchase-capture:v2:response', {
       detail: JSON.stringify(snapshot)
     }));
@@ -222,6 +274,9 @@
       for (const [id, {route, preview}] of orderTargets()) {
         if (viewed.length >= batchLimit) break;
         viewed.push(id);
+        if (automation.refundSync && !automation.refundTargets.some(target => target[0] === id)) {
+          automation.refundTargets.push([id, route]);
+        }
         if (!knownIds.has(id)) {
           discoveries.push([id, route, preview]);
           added++;
@@ -245,15 +300,21 @@
       if (automation.state !== 'running') break;
       if (automation.scanLimit && found >= automation.scanLimit) {
         automation.limitReached = true;
-        automation.state = 'done';
-        await persistRun();
+        if (automation.refundSync) await startRefundFill();
+        else {
+          automation.state = 'done';
+          await persistRun();
+        }
         return;
       }
       if (knownTargets.size) continue;
       if (unchanged >= 8) {
         automation.reachedEnd = true;
-        automation.state = 'done';
-        await persistRun();
+        if (automation.refundSync) await startRefundFill();
+        else {
+          automation.state = 'done';
+          await persistRun();
+        }
         return;
       }
       const scroller = scrollTarget();
@@ -266,6 +327,96 @@
     }
   }
 
+  async function startRefundFill() {
+    automation.phase = 'fill';
+    automation.targets = automation.refundTargets;
+    automation.index = 0;
+    automation.processed = 0;
+    automation.missed = 0;
+    automation.pending = null;
+    automation.retryPending = false;
+    automation.batch = 1;
+    if (!automation.targets.length) {
+      automation.state = 'done';
+      await persistRun();
+      return;
+    }
+    const [id, route] = automation.targets[0];
+    automation.pending = id;
+    logActivity('reading', id);
+    if (await persistRun() && automation.state === 'running') location.assign(route);
+  }
+
+  function pchomePageButton(label) {
+    return [...document.querySelectorAll('button, a')].find(element =>
+      element.textContent?.trim() === label && element.offsetParent !== null);
+  }
+
+  function buttonDisabled(button) {
+    return !button || button.disabled || button.getAttribute('aria-disabled') === 'true' ||
+      button.classList.contains('disabled');
+  }
+
+  async function scanPchomePages() {
+    const limit = 10;
+    let page = 1;
+    let total = Infinity;
+    let found = 0;
+    while (automation.state === 'running' && found < total && page <= 500) {
+      let body;
+      try {
+        const response = await fetch(`https://ecvip.pchome.com.tw/fsapi/order/v2/listid/all?site=ecshop&offset=${page}&limit=${limit}&timestamp=${Date.now()}`,
+          {credentials: 'include'});
+        body = await response.clone().json();
+      } catch {
+        automation.state = 'error';
+        await persistRun();
+        return;
+      }
+      const ids = (body.Rows || []).map(row => String(row.Id || '')).filter(id => /^\d+$/.test(id));
+      total = Number(body.TotalRows) || found + ids.length;
+      automation.total = total;
+      if (!ids.length) break;
+      try {
+        await fetch(`https://ecvip.pchome.com.tw/fsapi/order/v2/main?id=${ids.join(',')}`,
+          {credentials: 'include'});
+      } catch {}
+      found += ids.length;
+      automation.found = found;
+      automation.processed = found;
+      logActivity('continue', `第 ${page} 頁`);
+      await wait(350);
+      if (!await persistRun()) return;
+      page++;
+    }
+    automation.state = 'done';
+    automation.reachedEnd = found >= total;
+    await persistRun();
+  }
+
+  async function fillPchomeDetails() {
+    while (automation.state === 'running' && automation.index < automation.targets.length) {
+      const id = automation.targets[automation.index];
+      automation.pending = id;
+      logActivity('reading', id);
+      for (const path of ['/fsapi/order/v2/main', '/fsapi/order/v2/detail', '/fsapi/order/v1/pay']) {
+        try {
+          await fetch(`https://ecvip.pchome.com.tw${path}?id=${encodeURIComponent(id)}`,
+            {credentials: 'include'});
+        } catch {}
+      }
+      await wait(500);
+      automation.index++;
+      automation.processed++;
+      automation.pending = null;
+      if (!await persistRun()) return;
+    }
+    if (automation.state === 'running') {
+      automation.state = 'done';
+      await persistRun();
+    }
+  }
+
   async function run() {
     if (running || automation.state !== 'running') return;
     running = true;
@@ -275,6 +426,14 @@
       }
       if (automation.phase === 'scan') {
         await scanList();
+        return;
+      }
+      if (automation.phase === 'pchome') {
+        await scanPchomePages();
+        return;
+      }
+      if (automation.phase === 'pchome-details') {
+        await fillPchomeDetails();
         return;
       }
       let failedId;
@@ -336,6 +495,7 @@
     const action = event.detail?.action;
     if (action === 'clear' && !running && automation.state !== 'running') {
       responses.length = 0;
+      rawResponses.length = 0;
       knownTargets.clear();
       scannedTargets.clear();
       for (const key of Object.keys(automation)) delete automation[key];
@@ -346,8 +506,28 @@
     if (action === 'stop' && automation.state === 'running') {
       stopRun();
       accepted = true;
-    } else if (['scan', 'fill'].includes(action) && !running && automation.state !== 'running' && isPurchasePage()) {
-      const {ids = [], previewIds = [], continueInPlace = false, force = false, scanLimit} = event.detail;
+    } else if (action === 'pchome-scan' && !running && automation.state !== 'running' &&
+        location.hostname === '24h.pchome.com.tw' && /^\/vip\/order\/?$/.test(location.pathname)) {
+      for (const key of Object.keys(automation)) delete automation[key];
+      Object.assign(automation, {state: 'running', phase: 'pchome', found: 0,
+        activity: [], processed: 0, missed: 0});
+      logActivity('scan', 'PChome');
+      persistRun().then(ok => { if (ok) run(); });
+      accepted = true;
+    } else if (action === 'pchome-details' && !running && automation.state !== 'running' &&
+        location.hostname === '24h.pchome.com.tw') {
+      const targets = (event.detail.targets || []).map(String).filter(id => /^\d+$/.test(id));
+      if (targets.length) {
+        for (const key of Object.keys(automation)) delete automation[key];
+        Object.assign(automation, {state: 'running', phase: 'pchome-details', targets,
+          index: 0, found: targets.length, activity: [], processed: 0, missed: 0, pending: null});
+        logActivity('batch', 'PChome');
+        persistRun().then(ok => { if (ok) run(); });
+        accepted = true;
+      }
+    } else if (['scan', 'refund', 'fill'].includes(action) && !running && automation.state !== 'running' && isCapturePage()) {
+      const {ids = [], previewIds = [], continueInPlace = false, force = false,
+        refreshRecent = false, scanLimit} = event.detail;
       const targets = (event.detail.targets || []).filter(([id, route]) =>
         /^\/user\/purchase\/order\/(\d+)\/?(?:\?[^#]*)?$/.exec(route)?.[1] === id);
       if (action === 'fill' && !targets.length) {
@@ -357,13 +537,15 @@
       for (const key of Object.keys(automation)) delete automation[key];
       knownIds = new Set(ids);
       previewBackfillIds = new Set(previewIds);
-      Object.assign(automation, {state: 'running', phase: action,
+      const scanning = action === 'scan' || action === 'refund';
+      Object.assign(automation, {state: 'running', phase: scanning ? 'scan' : action,
         targets: action === 'fill' ? targets : null, found: 0, index: 0, pending: null,
         knownIds: ids, previewIds, scanLimit: scanLimits.includes(scanLimit) ? scanLimit : null,
         activity: [], processed: 0, missed: 0,
-        batch: 1, force, retryPending: false});
-      logActivity(action === 'scan' ? 'scan' : 'batch');
-      if (action === 'scan') {
+        batch: 1, force, refreshRecent, refundSync: action === 'refund',
+        refundTargets: [], retryPending: false});
+      logActivity(scanning ? 'scan' : 'batch');
+      if (scanning) {
         const url = new URL(location.href);
         const onAllOrders = /^\/user\/purchase\/?$/.test(url.pathname) &&
           [...url.searchParams].every(([key, value]) => key === 'type' && value === '6');
@@ -375,7 +557,9 @@
           knownTargets.clear();
           scannedTargets.clear();
           persistRun().then(ok => {
-            if (ok && automation.state === 'running') location.assign(listPage);
+            if (ok && automation.state === 'running') {
+              location.assign(action === 'refund' ? `${listPage}?type=12` : listPage);
+            }
           });
         }
       } else {
@@ -399,7 +583,7 @@
     Object.assign(automation, saved.automation);
     knownIds = new Set(automation.knownIds);
     previewBackfillIds = new Set(automation.previewIds);
-    if (automation.state === 'running' && !['scan', 'fill'].includes(automation.phase)) {
+    if (automation.state === 'running' && !['scan', 'fill', 'pchome', 'pchome-details'].includes(automation.phase)) {
       automation.state = 'stopped';
       await persistRun();
     }

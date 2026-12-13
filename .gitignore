@@ -31,7 +31,8 @@ htmlcov/
 node_modules/
 /build/
 /dist/
-/browser-extension/dist/
+/browser-extension/dist/*
+!/browser-extension/dist/.gitkeep
 /browser-extension/release/*.zip
 /coverage/
 
@@ -46,6 +47,7 @@ shopee-orders*.csv
 shopee-orders*.json
 shopee-preferences*.json
 shopee-purchase*.json
+shopee-raw-capture*.json
 *.har
 FireShot Capture *.png
 /exports/

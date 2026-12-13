@@ -2,8 +2,10 @@ importScripts('history.js', 'buyer-labels.js', 'popup/purchases.js');
 const captureWrites = new Map();
 
 async function saveCapturedHistory(value) {
-  const records = purchaseCsv(value?.responses || []).completedRecords;
+  const parsed = purchaseCsv(value?.responses || []);
+  const records = [...parsed.completedRecords, ...pchomeOrders(value?.responses || [])];
   await expenseHistory.writeHistory(records);
+  await expenseHistory.writeRefunds(parsed.refunds || []);
   if (value?.automation?.force && records.length) {
     await chrome.storage.local.remove(records.map(order => `order:${order.id}`));
   }

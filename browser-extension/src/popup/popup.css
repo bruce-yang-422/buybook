@@ -1,9 +1,17 @@
 body { width: 380px; padding: 18px; display: grid; gap: 13px; }
 .extension-ui body :is(.card, .badge, button, a.button, .theme-control) { border-radius: 0; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 h1 { font-size: 20px; letter-spacing: -.035em; }
+header h1 { min-width: 0; white-space: nowrap; }
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .capture-card { padding: 12px; }
+.platform-guide { margin-top: 8px; padding: 10px 12px; font-size: 12px; }
+.platform-guide { display: grid; gap: 9px; }
+.platform-guide[hidden] { display: none; }
+.header-status { display: flex; align-items: center; gap: 6px; min-height: 24px; }
+.header-status #run-badge { margin-left: auto; }
+.extension-ui body a.button.header-admin { flex: none; min-height: 30px; padding: 4px 11px; color: var(--brand-ink); background: var(--brand); border-color: var(--accent); font-weight: 700; }
+.extension-ui body a.button.header-admin:hover { background: var(--brand-strong); }
 .capture-card h2, .recent h2 { font-size: 14px; }
 .capture-body { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
 .capture-dial { --completion: 0%; display: grid; place-items: center; flex: 0 0 56px; height: 56px; border-radius: 50%; color: var(--accent); background: conic-gradient(var(--accent) var(--completion), var(--line) 0); font-size: 11px; font-weight: 700; }
@@ -28,6 +36,7 @@ progress:indeterminate { background: linear-gradient(90deg, var(--subtle) 0 35%,
 .scan-setting select { padding: 4px 7px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--control-line); border-radius: 0; }
 .flow-steps { margin: 0; padding: 0; list-style: none; counter-reset: flow; }
 .flow-steps li { counter-increment: flow; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.step-actions { display: grid; gap: 6px; justify-items: stretch; }
 .flow-steps li::before { content: counter(flow); text-align: center; background: var(--subtle); font-weight: 700; }
 .flow-steps p { font-size: 12px; }
 .flow-steps button, .flow-steps a { padding: 7px 8px; font-size: 12px; }

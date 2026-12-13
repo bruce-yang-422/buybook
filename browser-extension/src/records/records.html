@@ -2,12 +2,12 @@
 <html lang="zh-Hant" class="extension-ui">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蝦皮採集紀錄管理</title>
+<title>多平台消費紀錄管理</title>
 <link rel="stylesheet" href="../ui.css">
 <link rel="stylesheet" href="records.css">
 <div class="dashboard">
   <nav class="card side-nav" aria-label="管理後台">
-    <div class="brand-title"><img src="../../assets/brand/logo.svg" width="36" height="36" alt="">蝦皮消費紀錄</div>
+    <div class="brand-title"><img src="../../assets/brand/logo.svg" width="36" height="36" alt="">電商消費帳本</div>
     <a href="#view-overview" aria-current="page">總覽統計</a>
     <a href="#view-orders">訂單明細</a>
     <a href="#view-backup">備份與還原</a>
@@ -19,7 +19,14 @@
     </header>
   <div class="card toolbar" id="report-filters">
     <div class="filters">
-      <label>搜尋 <input id="query" type="search" placeholder="蝦皮訂單編號、日期或商品"></label>
+      <label>購物平台 <select id="filter-platform">
+        <option value="">全部平台</option>
+        <option value="shopee">蝦皮購物</option>
+        <option value="pchome">PChome 24h</option>
+        <option value="momo">momo 購物</option>
+        <option value="momoshopplus">momo 店+</option>
+      </select></label>
+      <label>搜尋 <input id="query" type="search" placeholder="訂單編號、日期、賣場或商品"></label>
       <label>下單日期起 <input id="date-from" type="date"></label>
       <label>下單日期迄 <input id="date-to" type="date"></label>
       <label>訂單狀態 <select id="filter-status">
@@ -49,6 +56,12 @@
     <p id="month-scope" class="muted"></p>
   </div>
   <section id="overview" aria-label="總覽統計">
+    <div class="platform-strip" aria-label="平台採集狀態">
+      <article data-platform="shopee"><strong>蝦皮購物</strong><span class="badge success">已支援</span></article>
+      <article data-platform="pchome"><strong>PChome 24h</strong><span class="badge success">已接入</span></article>
+      <article data-platform="momo"><strong>momo 購物</strong><span class="badge pending">待接入</span></article>
+      <article data-platform="momoshopplus"><strong>momo 店+</strong><span class="badge pending">待接入</span></article>
+    </div>
     <div class="bento">
       <article class="card hero">
         <span class="muted">淨支出</span><strong id="total-paid" class="number">—</strong>

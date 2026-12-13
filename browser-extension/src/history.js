@@ -36,6 +36,8 @@
         tx.onabort = () => reject(tx.error);
         for (const record of records) {
           const {products = [], ...order} = record;
+          order.platform ||= 'shopee';
+          order.platformOrderId ||= order.id;
           const current = orders.get(order.id);
           current.onsuccess = () => {
             const previous = current.result;
@@ -56,13 +58,28 @@
               order.refundTotal = previous.refundTotal;
               order.refundUpdatedAt = previous.refundUpdatedAt;
             }
+            if (previous?.refundDetectedAt && !order.refundDetectedAt) {
+              order.refundDetectedTotal = previous.refundDetectedTotal;
+              order.refundDetectedAt = previous.refundDetectedAt;
+              order.refundDetectedSource = previous.refundDetectedSource;
+            }
             counts[previous ? 'updated' : 'inserted']++;
             orders.put(order);
             const queue = tx.objectStore('order_queue');
             const target = queue.get(order.id);
             target.onsuccess = () => {
-              if (target.result?.failed || target.result?.preview) {
-                const {preview, ...entry} = target.result;
+              const pendingRefund = target.result?.refund;
+              if (pendingRefund && pendingRefund.refundTotal <= Number(order.paidTotal) &&
+                  (!order.refundUpdatedAt || order.refundUpdatedAt <= pendingRefund.refundUpdatedAt)) {
+                Object.assign(order, pendingRefund, {
+                  refundDetectedTotal: pendingRefund.refundTotal,
+                  refundDetectedAt: pendingRefund.refundUpdatedAt,
+                  refundDetectedSource: pendingRefund.refundSource
+                });
+                orders.put(order);
+              }
+              if (target.result?.failed || target.result?.preview || pendingRefund) {
+                const {preview, refund, ...entry} = target.result;
                 queue.put({...entry, failed: false});
               }
             };
@@ -104,6 +121,48 @@
           store.put({...order, ...saved});
         };
       });
+    } finally {
+      database.close();
+    }
+  }
+
+  async function writeRefunds(refunds) {
+    if (!refunds.length) return {updated: 0, pending: 0};
+    const database = await openHistory();
+    const counts = {updated: 0, pending: 0};
+    try {
+      await new Promise((resolve, reject) => {
+        const tx = database.transaction(['orders', 'order_queue'], 'readwrite');
+        const orders = tx.objectStore('orders');
+        const queue = tx.objectStore('order_queue');
+        tx.oncomplete = resolve;
+        tx.onabort = () => reject(tx.error);
+        for (const refund of refunds) {
+          const request = orders.get(refund.id);
+          request.onsuccess = () => {
+            const order = request.result;
+            const paid = Number(order?.paidTotal);
+            if (order && refund.refundTotal <= paid) {
+              if (!order.refundUpdatedAt || order.refundUpdatedAt <= refund.refundUpdatedAt) {
+                orders.put({...order, ...refund,
+                  refundDetectedTotal: refund.refundTotal,
+                  refundDetectedAt: refund.refundUpdatedAt,
+                  refundDetectedSource: refund.refundSource});
+                counts.updated++;
+              }
+              return;
+            }
+            const queued = queue.get(refund.id);
+            queued.onsuccess = () => {
+              const entry = queued.result || {id: refund.id, route: `/user/purchase/order/${refund.id}`,
+                failed: false, discoveredAt: new Date().toISOString()};
+              queue.put({...entry, refund});
+              counts.pending++;
+            };
+          };
+        }
+      });
+      return counts;
     } finally {
       database.close();
     }
@@ -217,5 +276,5 @@
     }
   }
 
-  globalThis.expenseHistory = {writeHistory, saveRefund, readHistory, readOrderIds, writeQueue, readQueue};
+  globalThis.expenseHistory = {writeHistory, saveRefund, writeRefunds, readHistory, readOrderIds, writeQueue, readQueue};
 })();

@@ -24,10 +24,84 @@ function detailInvoiceNumbers(detail) {
   return [...new Set(numbers)];
 }
 
+function detailRefundAmount(detail, paidTotal) {
+  const values = [];
+  const visit = value => {
+    if (!value || typeof value !== 'object') return;
+    for (const [key, child] of Object.entries(value)) {
+      if (/^(refund_amount|refund_total|refunded_amount|amount_refunded)$/.test(key)) {
+        const candidate = child && typeof child === 'object' ? child.value ?? child.amount : child;
+        const raw = typeof candidate === 'string' ? Number(candidate.replaceAll(',', '')) : candidate;
+        if (Number.isFinite(raw) && raw > 0) values.push(raw);
+      } else if (typeof child === 'object') visit(child);
+    }
+  };
+  visit(detail);
+  const paid = Number(paidTotal);
+  const normalized = values.map(value => Number.isSafeInteger(value) && (!Number.isFinite(paid) || value > paid * 100)
+    ? value / 100000 : value).filter(value => value > 0 && (!(paid > 0) || value <= paid));
+  return normalized.length ? Math.max(...normalized) : null;
+}
+
+function pchomeOrders(responses) {
+  const entries = new Map();
+  const paths = new Set(['/fsapi/order/v2/main', '/fsapi/order/v2/detail', '/fsapi/order/v1/pay']);
+  for (const response of responses) {
+    const url = new URL(response.url);
+    if (url.hostname !== 'ecvip.pchome.com.tw' || !paths.has(url.pathname)) continue;
+    let body;
+    try { body = JSON.parse(response.rawBody); } catch { continue; }
+    for (const [orderId, data] of Object.entries(body || {})) {
+      if (!/^\d+$/.test(orderId) || !data || typeof data !== 'object') continue;
+      const entry = entries.get(orderId) || {id: `pchome:${orderId}`, platform: 'pchome',
+        platformOrderId: orderId, orderNumber: orderId, products: []};
+      entry.updatedAt = response.capturedAt;
+      if (url.pathname.endsWith('/main')) Object.assign(entry, {
+        orderedAt: [String(data.OrderDate || '').replaceAll('/', '-'), data.OrderTime].filter(Boolean).join(' '),
+        status: data.OrderStatus || '', paidTotal: data.Total == null ? '' : String(data.Total),
+        checkoutTotal: data.Total == null ? '' : String(data.Total), currency: 'TWD',
+        paymentMethod: data.Payway || '', invoiceNumbers: data.InvoiceNo ? [String(data.InvoiceNo)] : [],
+        sourceUrl: `https://24h.pchome.com.tw/vip/order/${orderId}`
+      });
+      if (url.pathname.endsWith('/main') && !entry.products.length && data.FirstProdName) {
+        entry.products = [{
+          key: JSON.stringify([entry.id, 'preview', 0]), name: data.FirstProdName,
+          variant: '', shopName: 'PChome 24h', quantity: 1, unitPrice: '',
+          parcelNo: '', lineIndex: 0, itemId: ''
+        }];
+        entry.detailComplete = false;
+      }
+      if (url.pathname.endsWith('/detail')) {
+        const items = Object.values(data.Detail || {}).filter(item => item && typeof item === 'object');
+        entry.products = items.map((item, index) => ({
+          key: JSON.stringify([entry.id, item.Id || item.ProdId || index]),
+          name: item.ProdName || '', variant: item.SpecName || '', shopName: item.Platshop || 'PChome 24h',
+          quantity: Number(item.Qty ?? item.ActualQty) || 0,
+          unitPrice: item.ProdPrice == null ? '' : String(item.ProdPrice), parcelNo: item.ShipId || '',
+          lineIndex: index, itemId: item.ProdId || item.Id || ''
+        }));
+        entry.detailComplete = true;
+      }
+      entries.set(orderId, entry);
+    }
+  }
+  return [...entries.values()].filter(order => order.orderedAt && order.products.length);
+}
+
 function purchaseCsv(responses, exported = new Set()) {
   const orders = new Map();
+  const refundApplications = new Map();
   const listPath = '/api/v4/order/get_all_order_and_checkout_list';
   const detailPath = '/api/v4/order/get_order_detail';
+  const returnPath = '/api/v4/return/return_data/get_return_refund_list';
+  const returnDetailPath = '/api/v4/return/return_data/get_buyer_return_refund_detail';
+  function saveRefundApplication(update) {
+    const applicationKey = `${update.id}:${update.returnId || update.returnSn || update.refundUpdatedAt}`;
+    const previous = refundApplications.get(applicationKey);
+    if (!previous || previous.refundUpdatedAt <= update.refundUpdatedAt) {
+      refundApplications.set(applicationKey, update);
+    }
+  }
   function save(id, kind, data, time) {
     if (!id || (typeof id === 'number' && !Number.isSafeInteger(id))) return;
     const key = String(id);
@@ -38,7 +112,8 @@ function purchaseCsv(responses, exported = new Set()) {
   }
   for (const response of responses) {
     const url = new URL(response.url);
-    if (url.pathname !== listPath && url.pathname !== detailPath) continue;
+    if (url.pathname !== listPath && url.pathname !== detailPath && url.pathname !== returnPath &&
+        url.pathname !== returnDetailPath) continue;
     let body;
     try {
       body = JSON.parse(response.rawBody, (key, value, context) =>
@@ -48,6 +123,41 @@ function purchaseCsv(responses, exported = new Set()) {
       continue;
     }
     if (!body || body.error) continue;
+    if (url.pathname === returnPath) {
+      for (const entry of body.data?.return_refund_list?.return_refund_previews || []) {
+        const preview = entry.return_preview;
+        const id = String(preview?.order_id || '');
+        const statusKey = entry.return_header?.status_text_key || '';
+        if (!/^\d+$/.test(id) || statusKey !== 'return_status_text-v2-refund_completed' ||
+            !Number.isSafeInteger(preview.refund_amount) || preview.refund_amount <= 0) continue;
+        const update = {
+          id, refundTotal: preview.refund_amount / 100000,
+          refundUpdatedAt: response.capturedAt, refundSource: 'shopee-return-list',
+          returnId: String(preview.return_id || ''), returnStatus: statusKey
+        };
+        update.returnSn = String(preview.return_sn || '');
+        saveRefundApplication(update);
+      }
+      continue;
+    }
+    if (url.pathname === returnDetailPath) {
+      const detail = body.data?.buyer_return_refund_detail;
+      const refundInfo = detail?.product_detail_info?.refund_amount_info;
+      const id = String(detail?.order_info?.order_id || '');
+      const completed = detail?.return_status_info?.status_text === '退貨/退款已完成';
+      if (/^\d+$/.test(id) && completed && Number.isSafeInteger(refundInfo?.refund_amount) &&
+          refundInfo.refund_amount > 0) {
+        saveRefundApplication({
+          id, refundTotal: refundInfo.refund_amount / 100000,
+          refundUpdatedAt: response.capturedAt, refundSource: 'shopee-return-detail',
+          returnId: String(detail.return_id || ''),
+          returnStatus: detail.return_status_info.status_text,
+          returnReason: detail.product_detail_info?.return_reason_info?.reason_text ||
+            detail.product_detail_info?.return_reason_info?.reason_msg || ''
+        });
+      }
+      continue;
+    }
     if (url.pathname === detailPath && body.data) {
       save(url.searchParams.get('order_id'), 'detail', body.data, response.capturedAt);
     }
@@ -134,14 +244,31 @@ function purchaseCsv(responses, exported = new Set()) {
         (entry.detail || entry.list)?.time, paymentMethod, invoiceNumbers.join('、')
       ]);
     }
-    if (detail) completedRecords.push({
-      id, orderNumber: processing?.order_sn || '', orderedAt: date(processing?.create_time), products,
-      currency: card.currency || 'TWD', paidTotal: money(card.amount_paid),
-      checkoutTotal: money(card.final_total), status: statusCode, paymentMethod, invoiceNumbers,
-      updatedAt: entry.detail.time, csvRows: rows.slice(firstRow)
-    });
+    if (detail) {
+      const refundDetectedTotal = detailRefundAmount(detail, money(card.amount_paid));
+      completedRecords.push({
+        id, platform: 'shopee', platformOrderId: id,
+        orderNumber: processing?.order_sn || '', orderedAt: date(processing?.create_time), products,
+        currency: card.currency || 'TWD', paidTotal: money(card.amount_paid),
+        checkoutTotal: money(card.final_total), status: statusCode, paymentMethod, invoiceNumbers,
+        updatedAt: entry.detail.time, csvRows: rows.slice(firstRow),
+        ...(refundDetectedTotal == null ? {} : {
+          refundDetectedTotal, refundDetectedAt: entry.detail.time, refundDetectedSource: 'shopee-detail'
+        })
+      });
+    }
   }
-  return {count: orders.size, csv: encodePurchaseRows(rows), completedRecords, rows};
+  const refunds = new Map();
+  for (const update of refundApplications.values()) {
+    const total = refunds.get(update.id) || {...update, refundTotal: 0, returnIds: []};
+    total.refundTotal += update.refundTotal;
+    if (update.returnId) total.returnIds.push(update.returnId);
+    if (total.refundUpdatedAt < update.refundUpdatedAt) total.refundUpdatedAt = update.refundUpdatedAt;
+    delete total.returnId;
+    refunds.set(update.id, total);
+  }
+  return {count: orders.size, csv: encodePurchaseRows(rows), completedRecords,
+    refunds: [...refunds.values()], rows};
 }
 
 function orderNetPaid(order) {
@@ -157,7 +284,7 @@ function orderStatusLabel(order) {
 }
 
 function historyPurchaseCsv(orders) {
-  const rows = [['訂單編號', '訂單日期', '訂單狀態', '實付金額（可加總）', '幣別',
+  const rows = [['購物平台', '訂單編號', '訂單日期', '訂單狀態', '實付金額（可加總）', '幣別',
     '付款時間', '付款方式', '賣場', '發票號碼', '商品名稱', '規格', '購買數量',
     '購買單價', '單項商品小計', '已確認退款金額（可加總）', '淨支出（可加總）']];
   const sorted = [...orders].sort((a, b) => (b.orderedAt || '').localeCompare(a.orderedAt || ''));
@@ -174,6 +301,7 @@ function historyPurchaseCsv(orders) {
     });
     for (const [index, line] of lines.entries()) {
       rows.push([
+        {shopee: '蝦皮購物', pchome: 'PChome 24h', momo: 'momo 購物', momoshopplus: 'momo 店+'}[order.platform || 'shopee'] || order.platform,
         order.orderNumber, order.orderedAt, orderStatusLabel(order) || line[1],
         index === 0 ? order.paidTotal : '', order.currency || 'TWD', line[19],
         order.paymentMethod || line[25], line[16], order.invoiceNumbers?.join('、') || line[26],

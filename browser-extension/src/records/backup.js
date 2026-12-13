@@ -20,14 +20,18 @@ function restoreOrderBackup(source) {
 
   for (const [index, order] of backup.orders.entries()) {
     const invalid = () => new Error(`第 ${index + 1} 筆訂單的備份資料有誤。`);
-    if (!order || typeof order.id !== 'string' || !/^\d+$/.test(order.id) ||
+    if (!order || typeof order.id !== 'string' || !/^(?:\d+|(?:pchome|momo|momoshopplus):\d+)$/.test(order.id) ||
         ids.has(order.id) || !Array.isArray(order.products) ||
+        (order.platform != null && !['shopee', 'pchome', 'momo', 'momoshopplus'].includes(order.platform)) ||
         ![order.orderNumber, order.orderedAt, order.status, order.paymentMethod, order.updatedAt].every(optionalText) ||
         (order.updatedAt && !Number.isFinite(Date.parse(order.updatedAt))) ||
         (order.currency && (typeof order.currency !== 'string' || !/^[A-Z]{3}$/.test(order.currency))) ||
         ![order.paidTotal, order.checkoutTotal].every(validMoney) ||
         ((order.refundTotal != null || order.refundUpdatedAt != null) && (!Number.isFinite(order.refundTotal) || order.refundTotal < 0 ||
           !Number.isFinite(Date.parse(order.refundUpdatedAt)))) ||
+        ((order.refundDetectedTotal != null || order.refundDetectedAt != null) &&
+          (!Number.isFinite(order.refundDetectedTotal) || order.refundDetectedTotal <= 0 ||
+          !Number.isFinite(Date.parse(order.refundDetectedAt)) || !optionalText(order.refundDetectedSource))) ||
         (order.invoiceNumbers != null && (!Array.isArray(order.invoiceNumbers) ||
           !order.invoiceNumbers.every(number => typeof number === 'string'))) ||
         (order.csvRows != null && (!Array.isArray(order.csvRows) ||
