@@ -48,6 +48,7 @@
         <option value="detail">明細已取得</option>
         <option value="index">僅舊版索引</option>
       </select></label>
+      <button id="refund-filter" type="button" aria-pressed="false">退貨／退款</button>
     </div>
     <div class="month-filters">
       <label for="filter-year">年份 <select id="filter-year"></select></label>
@@ -139,7 +140,6 @@
   <div class="toolbar">
     <div class="orders-heading">
       <p id="summary" class="muted" role="status">正在載入紀錄…</p>
-      <a class="button" href="https://shopee.tw/user/purchase/?type=12" target="_blank" rel="noopener noreferrer">查看蝦皮退貨／退款</a>
       <button id="download-all" class="primary" type="button" disabled>下載對帳 CSV</button>
     </div>
     <p id="queue-status" class="muted" role="status"></p>

@@ -41,6 +41,11 @@
           const current = orders.get(order.id);
           current.onsuccess = () => {
             const previous = current.result;
+            if (order.platform === 'pchome' && previous?.detailComplete === true && order.detailComplete !== true) {
+              // List responses contain a single preview product. Keep the saved detail and its items.
+              counts.skipped++;
+              return;
+            }
             const oldTime = previous?.updatedAt;
             const incomingRefundIsNewer = order.refundUpdatedAt &&
               order.refundUpdatedAt > (previous?.refundUpdatedAt || '');

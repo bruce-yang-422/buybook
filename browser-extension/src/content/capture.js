@@ -5,6 +5,7 @@
   const responses = [];
   const rawResponses = [];
   const automation = {state: 'idle'};
+  let sessionReady = false;
   const isCapturePage = () => /^\/user\/purchase(?:\/|$)/.test(location.pathname) ||
     /^\/return\/detail\/returnid\/\d+\/?$/.test(location.pathname);
   const listPath = '/api/v4/order/get_all_order_and_checkout_list';
@@ -95,7 +96,9 @@
       const captured = {capturedAt: new Date().toISOString(), pageUrl, url, status, rawBody};
       responses.push(captured);
       if (responses.length > 20) responses.shift();
-      sessionRequest('set', {automation, responses: responses.slice()}).catch(() => {});
+      if (sessionReady && (automation.phase !== 'pchome-details' || automation.state !== 'running')) {
+        sessionRequest('set', {automation, responses: responses.slice()}).catch(() => {});
+      }
       return;
     }
     if (parsedUrl.origin !== location.origin) return;
@@ -362,26 +365,48 @@
     let page = 1;
     let total = Infinity;
     let found = 0;
+    const savedIds = new Set();
     while (automation.state === 'running' && found < total && page <= 500) {
       let body;
       try {
         const response = await fetch(`https://ecvip.pchome.com.tw/fsapi/order/v2/listid/all?site=ecshop&offset=${page}&limit=${limit}&timestamp=${Date.now()}`,
           {credentials: 'include'});
-        body = await response.clone().json();
+        if (!response.ok) throw new Error('PChome list request failed');
+        body = await response.json();
+        if (!Array.isArray(body?.Rows) || body.isOffline) throw new Error('PChome list unavailable');
       } catch {
+        if (automation.state !== 'running') return;
         automation.state = 'error';
         await persistRun();
         return;
       }
-      const ids = (body.Rows || []).map(row => String(row.Id || '')).filter(id => /^\d+$/.test(id));
-      total = Number(body.TotalRows) || found + ids.length;
+      if (automation.state !== 'running') return;
+      const ids = [...new Set(body.Rows.map(row => String(row?.Id ?? ''))
+        .filter(id => /^\d+$/.test(id)))].filter(id => !savedIds.has(id));
+      total = Number(body.TotalRows);
+      if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid PChome order count');
       automation.total = total;
       if (!ids.length) break;
       try {
-        await fetch(`https://ecvip.pchome.com.tw/fsapi/order/v2/main?id=${ids.join(',')}`,
-          {credentials: 'include'});
-      } catch {}
-      found += ids.length;
+        const url = `https://ecvip.pchome.com.tw/fsapi/order/v2/main?id=${ids.join(',')}`;
+        const response = await originalFetch.call(window, url, {credentials: 'include'});
+        if (!response.ok) throw new Error('PChome order request failed');
+        const rawBody = await response.text();
+        if (automation.state !== 'running') return;
+        const result = await sessionRequest('set', {automation, responses: [{
+          url, pageUrl: location.href, status: response.status, rawBody, capturedAt: new Date().toISOString()
+        }]});
+        if (!result?.ok) {
+          automation.state = 'storage-error';
+          return;
+        }
+        for (const id of ids) if (result.pchomeIds?.includes(id)) savedIds.add(id);
+      } catch {
+        if (automation.state !== 'running') return;
+        break;
+      }
+      if (automation.state !== 'running') return;
+      found = savedIds.size;
       automation.found = found;
       automation.processed = found;
       logActivity('continue', `第 ${page} 頁`);
@@ -389,31 +414,67 @@
       if (!await persistRun()) return;
       page++;
     }
-    automation.state = 'done';
+    if (automation.state !== 'running') return;
+    automation.state = found >= total ? 'done' : 'error';
     automation.reachedEnd = found >= total;
     await persistRun();
   }
 
   async function fillPchomeDetails() {
+    if (location.origin !== 'https://24h.pchome.com.tw' || !/^\/vip\/order(?:\/\d+)?\/?$/.test(location.pathname)) {
+      automation.state = 'error';
+      await persistRun();
+      return;
+    }
     while (automation.state === 'running' && automation.index < automation.targets.length) {
       const id = automation.targets[automation.index];
-      automation.pending = id;
-      logActivity('reading', id);
-      for (const path of ['/fsapi/order/v2/main', '/fsapi/order/v2/detail', '/fsapi/order/v1/pay']) {
-        try {
-          await fetch(`https://ecvip.pchome.com.tw${path}?id=${encodeURIComponent(id)}`,
-            {credentials: 'include'});
-        } catch {}
+      const detailUrl = new URL(`/vip/order/${id}`, 'https://24h.pchome.com.tw');
+      if (location.pathname.replace(/\/$/, '') !== detailUrl.pathname) {
+        automation.pending = id;
+        logActivity('reading', id);
+        if (await persistRun() && automation.state === 'running') location.assign(detailUrl.href);
+        return;
       }
-      await wait(500);
+      automation.pending = id;
+      const ready = () => {
+        const parts = new Set();
+        for (const response of responses) {
+          const url = new URL(response.url);
+          if (url.hostname !== 'ecvip.pchome.com.tw' || response.status !== 200) continue;
+          try {
+            const order = JSON.parse(response.rawBody)?.[id];
+            if (url.pathname === '/fsapi/order/v2/main' && order?.OrderDate) parts.add('main');
+            if (url.pathname === '/fsapi/order/v2/detail' &&
+                Object.values(order?.Detail || {}).some(item => item?.ProdName)) parts.add('detail');
+          } catch {}
+        }
+        return parts.size === 2;
+      };
+      for (let attempt = 0; attempt < 24 && automation.state === 'running' && !ready(); attempt++) {
+        await wait(500);
+      }
+      if (automation.state !== 'running') return;
+      if (!ready() && !automation.retryPending) {
+        automation.retryPending = true;
+        logActivity('retry', id);
+        if (await persistRun() && automation.state === 'running') location.reload();
+        return;
+      }
+      if (ready()) {
+        automation.processed++;
+        logActivity('captured', id);
+      } else {
+        automation.missed++;
+        logActivity('failed', id);
+      }
       automation.index++;
-      automation.processed++;
       automation.pending = null;
+      automation.retryPending = false;
       if (!await persistRun()) return;
     }
     if (automation.state === 'running') {
       automation.state = 'done';
-      await persistRun();
+      if (await persistRun()) location.assign('https://24h.pchome.com.tw/vip/order');
     }
   }
 
@@ -572,13 +633,17 @@
     document.dispatchEvent(new CustomEvent('purchase-capture:v2:auto-result', {detail: accepted}));
   });
   sessionRequest('get').then(async result => {
+    sessionReady = true;
     if (automation.state !== 'idle') return;
     let saved = result?.value;
     const legacyKey = 'purchase-exporter:auto-run';
     let legacy;
     try { legacy = JSON.parse(sessionStorage.getItem(legacyKey)); } catch {}
     if (!saved) saved = legacy;
-    if (!saved?.automation) return;
+    if (!saved?.automation) {
+      if (location.hostname === '24h.pchome.com.tw' && responses.length) await persistRun();
+      return;
+    }
     responses.unshift(...(saved.responses || []).filter(response => new URL(response.url).pathname === detailPath).slice(-4));
     Object.assign(automation, saved.automation);
     knownIds = new Set(automation.knownIds);

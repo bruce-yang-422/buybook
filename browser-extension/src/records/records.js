@@ -273,15 +273,14 @@ function showOrder(order, trigger) {
     ['購物平台', platformLabels[order.platform || 'shopee'] || order.platform],
     ['平台訂單 ID', order.platformOrderId || order.id],
     ['下單時間', order.orderedAt || '—'],
-    ['付款方式', order.paymentMethod || '—'],
+    ['付款方式', orderPaymentMethod(order) || '—'],
     ['發票號碼', order.invoiceNumbers?.join('、') || '—'],
     ['原始實付', order.refundTotal > 0 ? amount(order.paidTotal, order.currency) : ''],
     ['已確認退款', order.refundTotal > 0 ? amount(order.refundTotal, order.currency) : ''],
     ['退款來源', order.refundTotal > 0 ?
       order.refundSource?.startsWith('shopee-return-') ? '蝦皮退貨頁自動同步' : '手動確認' : ''],
     ['退貨原因', order.returnReason || ''],
-    ['蝦皮抓取退款', order.refundDetectedTotal > 0 ? amount(order.refundDetectedTotal, order.currency) : ''],
-    ['匯出狀態', order.incomplete ? '' : order.exported ? '已匯出' : '待匯出']
+    ['蝦皮抓取退款', order.refundDetectedTotal > 0 ? amount(order.refundDetectedTotal, order.currency) : '']
   ]);
   metadata.classList.add('dialog-metadata');
   container.replaceChildren(metadata);
@@ -299,7 +298,7 @@ function showOrder(order, trigger) {
   footer.replaceChildren();
   footer.hidden = !source;
   if (source) {
-    source.textContent = '到蝦皮查看訂單與物流';
+    source.textContent = order.platform === 'pchome' ? '到 PChome 查看訂單與物流' : '到蝦皮查看訂單與物流';
     footer.append(source);
   }
   container.scrollTop = 0;
@@ -329,20 +328,34 @@ function orderCard(order) {
   metadata.className = 'muted';
   const shops = [...new Set([...(order.shops || []), ...products.map(product => product.shopName)].filter(Boolean))];
   metadata.textContent = [order.orderedAt || (order.incomplete ? '下單時間待補' : ''), ...shops].filter(Boolean).join(' · ');
-  info.append(link, metadata);
+  const platform = order.platform || 'shopee';
+  const identity = document.createElement('div');
+  identity.className = 'order-identity';
+  const platformBadge = document.createElement('span');
+  platformBadge.className = 'order-platform';
+  platformBadge.dataset.platform = platform;
+  if (platform === 'shopee' || platform === 'pchome') {
+    const icon = document.createElement('img');
+    icon.src = `../../assets/brand/platform-${platform}.svg`;
+    icon.alt = '';
+    icon.width = 20;
+    icon.height = 20;
+    platformBadge.append(icon);
+  }
+  platformBadge.append(platformLabels[platform] || platform);
+  identity.append(platformBadge, link);
+  info.append(identity, metadata);
   const sourceLink = shopeeOrderLink(order);
   if (sourceLink) info.append(sourceLink);
   const badges = document.createElement('div');
   badges.className = 'order-badges';
-  for (const text of [platformLabels[order.platform || 'shopee'] || order.platform,
-    order.platform === 'pchome' && order.detailComplete === false ? '清單資料' : '',
+  for (const text of [order.platform === 'pchome' && order.detailComplete === false ? '清單資料' : '',
     orderStatusLabel(order),
     order.refundDetectedTotal > 0 && !(order.refundTotal > 0) ? '抓到退款待確認' : '',
-    captureStageLabels[order.captureStage],
-    order.captureStage === 'detail' && (order.exported ? '已匯出' : '待匯出')].filter(Boolean)) {
+    order.platform === 'pchome' && order.captureStage === 'list' ? '待補明細' : captureStageLabels[order.captureStage]].filter(Boolean)) {
     const badge = document.createElement('span');
-    badge.className = text === '已匯出' || text === '訂單已完成' ? 'badge success'
-      : text === '待匯出' || text === '抓到退款待確認' || text.includes('資料不完整') ? 'badge pending' : 'badge';
+    badge.className = text === '訂單已完成' ? 'badge success'
+      : text === '抓到退款待確認' || text.includes('資料不完整') ? 'badge pending' : 'badge';
     badge.textContent = text;
     badges.append(badge);
   }
@@ -491,7 +504,7 @@ function renderSpendingBreakdowns(orders) {
     const {shops, methods} = currencies.get(currency);
     const names = new Set((order.products || []).map(product => product.shopName?.trim()).filter(Boolean));
     const shop = names.size > 1 ? '多賣場訂單' : names.values().next().value || '賣場未取得';
-    const method = order.paymentMethod?.trim() || '付款方式未取得';
+    const method = orderPaymentMethod(order) || '付款方式未取得';
     shops.set(shop, (shops.get(shop) || 0) + paid);
     methods.set(method, (methods.get(method) || 0) + paid);
   }
@@ -878,7 +891,9 @@ async function readRecords() {
     archivedCount = history.size;
     renderQueueCount(queue, [...history.keys()], values);
     downloadAll.disabled = downloading || !archivedCount;
-    for (const order of history.values()) order.captureStage = 'detail';
+    for (const order of history.values()) {
+      order.captureStage = order.platform === 'pchome' && order.detailComplete !== true ? 'list' : 'detail';
+    }
     for (const [key, record] of Object.entries(values)) {
       if (!/^order:\d+$/.test(key)) continue;
       const id = key.slice(6);
@@ -911,11 +926,7 @@ downloadAll.addEventListener('click', async () => {
     const csv = historyPurchaseCsv(history.values());
     url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}));
     const filename = `shopee-expenses-${new Date().toISOString().replace(/[:.]/g, '-')}.csv`;
-    const id = await chrome.downloads.download({url, filename});
-    if (!await chrome.runtime.sendMessage({type: 'track-csv', id, records: [...history.keys()]})) {
-      downloadStatus.textContent = 'CSV 已送出下載，但無法更新匯出狀態。';
-      return;
-    }
+    await chrome.downloads.download({url, filename});
     downloadStatus.textContent = `已送出 ${history.size.toLocaleString('zh-TW')} 筆訂單的 CSV 下載。`;
   } catch {
     downloadStatus.textContent = '下載失敗，請再試一次。';
@@ -953,7 +964,16 @@ async function renderStorage() {
 }
 
 query.addEventListener('input', () => { page = 0; render(); });
-filterStatus.addEventListener('change', () => { page = 0; render(); });
+const refundFilter = document.querySelector('#refund-filter');
+filterStatus.addEventListener('change', () => {
+  refundFilter.setAttribute('aria-pressed', String(filterStatus.value === '退貨／退款'));
+  page = 0;
+  render();
+});
+refundFilter.addEventListener('click', () => {
+  filterStatus.value = filterStatus.value === '退貨／退款' ? '' : '退貨／退款';
+  filterStatus.dispatchEvent(new Event('change'));
+});
 filterPlatform.addEventListener('change', () => { page = 0; render(); });
 filterCaptureStage.addEventListener('change', () => { page = 0; render(); });
 filterYear.addEventListener('change', () => {

@@ -254,11 +254,15 @@ async function readActiveTab() {
     autoStatus.textContent = {
       running: run?.phase === 'pchome'
         ? `PChome 已採集 ${run?.found || 0}／${targetCount || '…'} 筆訂單。`
+        : run?.phase === 'pchome-details'
+        ? `PChome 已檢查 ${run.index}／${targetCount} 筆 · 已補 ${run.processed} 筆 · 待重試 ${run.missed} 筆。`
         : targetCount
         ? `第 ${run.batch || 1}／${Math.ceil(targetCount / 25)} 批，已處理 ${run.index}／${targetCount} 筆。`
         : `已查看 ${run?.found ?? 0}${run?.scanLimit ? `／${run.scanLimit}` : ''} 筆訂單，新增 ${run?.added ?? 0} 筆。`,
       done: run?.phase === 'pchome'
         ? `PChome 清單採集完成：${run?.processed || run?.found || 0}／${run?.targetCount || run?.total || 0} 筆。`
+        : run?.phase === 'pchome-details'
+        ? `PChome 已補齊 ${run.processed}／${targetCount} 筆 · 待重試 ${run.missed} 筆。`
         : run?.phase === 'scan' ? (run.found
         ? (run.limitReached ? `已達 ${run.scanLimit} 筆上限。可繼續掃描或先補明細。`
           : run.added ? `找到 ${run.added} 筆新訂單，可進到第 2 步補明細。` : '目前這段清單沒有新訂單。') +
@@ -266,7 +270,9 @@ async function readActiveTab() {
         : (queue.entries.length ? '目前清單沒有更多可掃描的訂單。' : '未找到訂單。請確認已登入且購買清單已載入。'))
         : `${run?.refundSync ? '退貨退款同步完成' : run?.refreshRecent ? '近期訂單更新完成' : '採集完成'}：處理 ${run?.processed ?? run?.index ?? 0} 筆，${run?.missed ?? 0} 筆未取得明細。`,
       stopped: '已停止採集。已存好的紀錄可在管理後台下載。',
-      error: '採集中斷。已存好的紀錄可在管理後台下載。',
+      error: run?.phase === 'pchome'
+        ? `PChome 清單未收齊，已確認 ${run.processed || 0}／${run.total ?? '未知'} 筆。可重新採集。`
+        : '採集中斷。已存好的紀錄可在管理後台下載。',
       'storage-error': '儲存失敗，已停止採集。'
     }[run?.state] || '';
   }

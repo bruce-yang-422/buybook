@@ -20,6 +20,12 @@ function restoreOrderBackup(source) {
 
   for (const [index, order] of backup.orders.entries()) {
     const invalid = () => new Error(`第 ${index + 1} 筆訂單的備份資料有誤。`);
+    if (order?.platform === 'pchome') {
+      if (typeof order.status === 'number') order.status = String(order.status);
+      if (Array.isArray(order.paymentMethod) || typeof order.paymentMethod === 'object') {
+        order.paymentMethod = orderPaymentMethod(order);
+      }
+    }
     if (!order || typeof order.id !== 'string' || !/^(?:\d+|(?:pchome|momo|momoshopplus):\d+)$/.test(order.id) ||
         ids.has(order.id) || !Array.isArray(order.products) ||
         (order.platform != null && !['shopee', 'pchome', 'momo', 'momoshopplus'].includes(order.platform)) ||
@@ -107,7 +113,10 @@ function restoreOrderBackup(source) {
   exportOrders.addEventListener('click', () => run(async () => {
     const history = await expenseHistory.readHistory();
     if (!history.size) return '目前沒有已取得明細的訂單。';
-    await downloadBackup({format: ORDER_BACKUP_FORMAT, version: 1, orders: [...history.values()]}, 'orders-backup');
+    const orders = [...history.values()].map(order => order.platform === 'pchome' ? {
+      ...order, status: String(order.status ?? ''), paymentMethod: orderPaymentMethod(order)
+    } : order);
+    await downloadBackup({format: ORDER_BACKUP_FORMAT, version: 1, orders}, 'orders-backup');
     return `已送出 ${history.size} 筆訂單的 JSON 備份下載。`;
   }));
   chooseFile(importOrders, 'orders-file', async source => {

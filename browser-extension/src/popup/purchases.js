@@ -43,6 +43,18 @@ function detailRefundAmount(detail, paidTotal) {
   return normalized.length ? Math.max(...normalized) : null;
 }
 
+function orderPaymentMethod(order) {
+  const value = order.paymentMethod;
+  if (typeof value === 'string') return value.trim();
+  if (order.platform !== 'pchome') return '';
+  const methods = Array.isArray(value) ? value : [value];
+  const labels = new Map([['CRD', '信用卡'], ['LIP', 'LINE Pay']]);
+  return [...new Set(methods.flatMap(method => {
+    const code = typeof method?.PayType === 'string' ? method.PayType.trim() : '';
+    return code ? [labels.get(code) || `付款代碼 ${code}`] : [];
+  }))].join('、');
+}
+
 function pchomeOrders(responses) {
   const entries = new Map();
   const paths = new Set(['/fsapi/order/v2/main', '/fsapi/order/v2/detail', '/fsapi/order/v1/pay']);
@@ -58,11 +70,13 @@ function pchomeOrders(responses) {
       entry.updatedAt = response.capturedAt;
       if (url.pathname.endsWith('/main')) Object.assign(entry, {
         orderedAt: [String(data.OrderDate || '').replaceAll('/', '-'), data.OrderTime].filter(Boolean).join(' '),
-        status: data.OrderStatus || '', paidTotal: data.Total == null ? '' : String(data.Total),
+        status: String(data.OrderStatus ?? ''), paidTotal: data.Total == null ? '' : String(data.Total),
         checkoutTotal: data.Total == null ? '' : String(data.Total), currency: 'TWD',
-        paymentMethod: data.Payway || '', invoiceNumbers: data.InvoiceNo ? [String(data.InvoiceNo)] : [],
+        paymentMethod: orderPaymentMethod({platform: 'pchome', paymentMethod: data.Payway}),
+        invoiceNumbers: data.InvoiceNo ? [String(data.InvoiceNo)] : [],
         sourceUrl: `https://24h.pchome.com.tw/vip/order/${orderId}`
       });
+      if (url.pathname.endsWith('/main') && !entry.products.length) entry.detailComplete = false;
       if (url.pathname.endsWith('/main') && !entry.products.length && data.FirstProdName) {
         entry.products = [{
           key: JSON.stringify([entry.id, 'preview', 0]), name: data.FirstProdName,
@@ -85,7 +99,7 @@ function pchomeOrders(responses) {
       entries.set(orderId, entry);
     }
   }
-  return [...entries.values()].filter(order => order.orderedAt && order.products.length);
+  return [...entries.values()].filter(order => order.orderedAt);
 }
 
 function purchaseCsv(responses, exported = new Set()) {
@@ -278,9 +292,19 @@ function orderNetPaid(order) {
   return order.refundTotal > 0 ? Math.max(0, Number((paid - order.refundTotal).toFixed(2))) : paid;
 }
 
+function baseOrderStatusLabel(order) {
+  if (order.platform === 'pchome') {
+    const status = String(order.status ?? '').trim();
+    if (status === '4') return '訂單成立';
+    if (/^\d+$/.test(status)) return `訂單狀態代碼 ${status}`;
+    return status;
+  }
+  return buyerLabels.status(order.status);
+}
+
 function orderStatusLabel(order) {
   if (order.refundTotal > 0) return orderNetPaid(order) === 0 ? '退貨／退款已完成' : '已部分退款';
-  return buyerLabels.status(order.status);
+  return baseOrderStatusLabel(order);
 }
 
 function historyPurchaseCsv(orders) {
@@ -304,7 +328,7 @@ function historyPurchaseCsv(orders) {
         {shopee: '蝦皮購物', pchome: 'PChome 24h', momo: 'momo 購物', momoshopplus: 'momo 店+'}[order.platform || 'shopee'] || order.platform,
         order.orderNumber, order.orderedAt, orderStatusLabel(order) || line[1],
         index === 0 ? order.paidTotal : '', order.currency || 'TWD', line[19],
-        order.paymentMethod || line[25], line[16], order.invoiceNumbers?.join('、') || line[26],
+        orderPaymentMethod(order) || line[25], line[16], order.invoiceNumbers?.join('、') || line[26],
         line[5], line[7], line[12], line[11], line[13],
         index === 0 && order.refundTotal > 0 ? order.refundTotal : '',
         index === 0 ? orderNetPaid(order) : ''

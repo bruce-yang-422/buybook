@@ -9,6 +9,7 @@ async function saveCapturedHistory(value) {
   if (value?.automation?.force && records.length) {
     await chrome.storage.local.remove(records.map(order => `order:${order.id}`));
   }
+  return records.filter(order => order.platform === 'pchome').map(order => order.platformOrderId);
 }
 
 chrome.downloads.onChanged.addListener(async ({id, state}) => {
@@ -63,12 +64,12 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
         if (message.action !== 'set') return {ok: false};
         const automation = message.value.automation;
         await expenseHistory.writeQueue(message.value.discoveries || [], message.value.failedId);
-        await saveCapturedHistory(message.value);
+        const pchomeIds = await saveCapturedHistory(message.value);
         if (automation.phase === 'scan' && automation.state === 'done' && automation.reachedEnd && automation.found > 0) {
           await chrome.storage.local.set({orderQueueScanComplete: true});
         }
         await chrome.storage.session.set({[key]: {automation}});
-        return {ok: true};
+        return {ok: true, pchomeIds};
     });
     if (message.action !== 'get') captureWrites.set(key, task);
     task.then(() => {
