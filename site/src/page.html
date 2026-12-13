@@ -47,7 +47,7 @@
 <header class="site-header">
   <div class="wrap site-header__inner site-header__inner--home">
     <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">{{brand.name}}</span></a>
-    <nav class="site-nav" aria-label="{{nav.label|attr}}">
+    <nav class="site-nav site-nav--pill" aria-label="{{nav.label|attr}}">
       <a class="site-nav__link" href="#platforms">{{nav.platforms}}</a>
       <a class="site-nav__link" href="#features">{{nav.features}}</a>
       <a class="site-nav__link" href="#how">{{nav.how}}</a>
@@ -62,7 +62,7 @@
           {{/languages}}
         </ul>
       </details>
-      <a class="btn btn--primary site-nav__cta" href="#install">{{nav.install}}</a>
+      <a class="btn btn--primary site-nav__cta" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>{{nav.install}}</span></a>
     </div>
   </div>
 </header>
@@ -86,26 +86,68 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" role="img" aria-label="{{mock.aria|attr}}">
-          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">{{mock.window}}</span></div>
+        <div class="mock" data-mock-root aria-label="{{mock.aria|attr}}">
+          <div class="mock__bar">
+            <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
+            <span class="mock__url">{{mock.window}}</span>
+          </div>
           <div class="mock__body">
-            <div class="mock__tabs"><span class="mock__tab mock__tab--active">{{mock.tabs.0}}</span><span class="mock__tab">{{mock.tabs.1}}</span><span class="mock__tab">{{mock.tabs.2}}</span></div>
-            <div class="mock__stats">
-              <div class="mock__stat mock__stat--featured"><small>{{mock.stats.0.label}}</small><strong>{{mock.stats.0.value}}</strong></div>
-              <div class="mock__stat"><small>{{mock.stats.1.label}}</small><strong>{{mock.stats.1.value}}</strong></div>
-              <div class="mock__stat"><small>{{mock.stats.2.label}}</small><strong>{{mock.stats.2.value}}</strong></div>
+            <div class="mock__tabs" role="tablist" aria-label="{{mock.window|attr}}">
+              <button type="button" role="tab" class="mock__tab mock__tab--active" data-mock-tab="0" aria-selected="true">{{mock.tabs.0}}</button>
+              <button type="button" role="tab" class="mock__tab" data-mock-tab="1" aria-selected="false">{{mock.tabs.1}}</button>
+              <button type="button" role="tab" class="mock__tab" data-mock-tab="2" aria-selected="false">{{mock.tabs.2}}</button>
             </div>
-            <div class="mock__chart">
-              <small>{{mock.chart}}</small>
-              <div class="mock__bars">
-                <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
-                <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+
+            <!-- Panel 0: BI 消費分析 -->
+            <div class="mock__panel" data-mock-panel="0">
+              <div class="mock__stats">
+                <div class="mock__stat mock__stat--featured"><small>{{mock.stats.0.label}}</small><strong>{{mock.stats.0.value}}</strong></div>
+                <div class="mock__stat"><small>{{mock.stats.1.label}}</small><strong>{{mock.stats.1.value}}</strong></div>
+                <div class="mock__stat"><small>{{mock.stats.2.label}}</small><strong>{{mock.stats.2.value}}</strong></div>
               </div>
-              <div class="mock__months">{{#mock.months}}<span>{{.}}</span>{{/mock.months}}</div>
+              <div class="mock__share" aria-hidden="true">
+                <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
+                <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
+              </div>
+              <div class="mock__chart">
+                <small>{{mock.chart}}</small>
+                <div class="mock__bars">
+                  <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
+                  <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+                </div>
+                <div class="mock__months">{{#mock.months}}<span>{{.}}</span>{{/mock.months}}</div>
+              </div>
             </div>
-            <div class="mock__rows">
-              <div class="mock__row"><span class="tag">{{mock.rows.0.status}}</span><em>{{mock.rows.0.item}}</em><strong>{{mock.rows.0.amount}}</strong></div>
-              <div class="mock__row"><span class="tag tag--shipping">{{mock.rows.1.status}}</span><em>{{mock.rows.1.item}}</em><strong>{{mock.rows.1.amount}}</strong></div>
+
+            <!-- Panel 1: ERP 訂單對帳 -->
+            <div class="mock__panel" data-mock-panel="1" hidden>
+              <div class="mock__erp-strip">
+                <span>{{mock.stats.1.value}}</span>
+                <strong>{{mock.stats.0.value}}</strong>
+              </div>
+              <div class="mock__erp-table">
+                <div class="mock__erp-head"><span>DATE</span><span>ITEM</span><span>NET</span></div>
+                <div class="mock__erp-row"><code>12-08</code><em><i class="mock__dot-shopee"></i>{{mock.rows.0.item}}</em><strong>{{mock.rows.0.amount}}</strong></div>
+                <div class="mock__erp-row"><code>12-05</code><em><i class="mock__dot-pchome"></i>{{mock.rows.1.item}}</em><strong>{{mock.rows.1.amount}}</strong></div>
+                <div class="mock__erp-row"><code>12-02</code><em><i class="mock__dot-shopee"></i>{{mock.rows.0.status}} · #261202A8</em><strong>$1,948</strong></div>
+                <div class="mock__erp-row"><code>11-28</code><em><i class="mock__dot-pchome"></i>{{mock.rows.1.status}} · #20261128</em><strong>$1,490</strong></div>
+              </div>
+            </div>
+
+            <!-- Panel 2: 匯出與備份 -->
+            <div class="mock__panel" data-mock-panel="2" hidden>
+              <div class="mock__export-card">
+                <span class="mock__ext tone-green">.CSV</span>
+                <div><strong>{{exports.files.0.title}}</strong><small>{{mock.chip_csv}}</small></div>
+              </div>
+              <div class="mock__export-card">
+                <span class="mock__ext tone-orange">.JSON</span>
+                <div><strong>{{exports.files.1.title}}</strong><small>{{mock.chip_local}} · IndexedDB</small></div>
+              </div>
+              <div class="mock__export-card">
+                <span class="mock__ext tone-indigo">.JSON</span>
+                <div><strong>{{exports.files.2.title}}</strong><small>Theme &amp; Preferences</small></div>
+              </div>
             </div>
           </div>
         </div>
@@ -116,8 +158,25 @@
     </div>
   </section>
 
+  <!-- 支援平台（置於首屏之後，凸顯跨平台新定位） -->
+  <section class="section section--alt section--compact" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{platforms.kicker}}</p>
+        <h2 class="section-head__title" id="platforms-title">{{platforms.title}}</h2>
+        <p class="section-head__lead">{{platforms.lead}}</p>
+      </header>
+      <ul class="platform-grid">
+        <li class="platform reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.0.name}}</h3><span class="platform__badge platform__badge--ready">{{platforms.ready}}</span><p class="platform__text">{{platforms.items.0.text}}</p></div></li>
+        <li class="platform reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.1.name}}</h3><span class="platform__badge platform__badge--ready">{{platforms.ready}}</span><p class="platform__text">{{platforms.items.1.text}}</p></div></li>
+        <li class="platform platform--soon reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.2.name}}</h3><span class="platform__badge">{{platforms.soon}}</span><p class="platform__text">{{platforms.items.2.text}}</p></div></li>
+        <li class="platform platform--soon reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.3.name}}</h3><span class="platform__badge">{{platforms.soon}}</span><p class="platform__text">{{platforms.items.3.text}}</p></div></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- 痛點 -->
-  <section class="section section--tight" id="problem" aria-labelledby="problem-title">
+  <section class="section section--compact" id="problem" aria-labelledby="problem-title">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">{{pain.kicker}}</p>
@@ -142,25 +201,8 @@
     </div>
   </section>
 
-  <!-- 支援平台 -->
-  <section class="section section--alt" id="platforms" aria-labelledby="platforms-title">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="section-head__kicker">{{platforms.kicker}}</p>
-        <h2 class="section-head__title" id="platforms-title">{{platforms.title}}</h2>
-        <p class="section-head__lead">{{platforms.lead}}</p>
-      </header>
-      <ul class="platform-grid">
-        <li class="platform reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.0.name}}</h3><span class="platform__badge platform__badge--ready">{{platforms.ready}}</span><p class="platform__text">{{platforms.items.0.text}}</p></div></li>
-        <li class="platform reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.1.name}}</h3><span class="platform__badge platform__badge--ready">{{platforms.ready}}</span><p class="platform__text">{{platforms.items.1.text}}</p></div></li>
-        <li class="platform platform--soon reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.2.name}}</h3><span class="platform__badge">{{platforms.soon}}</span><p class="platform__text">{{platforms.items.2.text}}</p></div></li>
-        <li class="platform platform--soon reveal"><img class="platform__logo" src="{{root}}browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">{{platforms.items.3.name}}</h3><span class="platform__badge">{{platforms.soon}}</span><p class="platform__text">{{platforms.items.3.text}}</p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 功能 -->
-  <section class="section" id="features">
+  <!-- 功能特色 -->
+  <section class="section section--alt" id="features">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">{{features.kicker}}</p>
@@ -197,7 +239,7 @@
   </section>
 
   <!-- 金額怎麼算：對帳原則 -->
-  <section class="section section--alt" id="accuracy" aria-labelledby="accuracy-title">
+  <section class="section" id="accuracy" aria-labelledby="accuracy-title">
     <div class="wrap accuracy">
       <div>
         <header class="section-head section-head--start reveal">
@@ -223,7 +265,7 @@
   </section>
 
   <!-- 使用方式 -->
-  <section class="section" id="how">
+  <section class="section section--alt" id="how">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">{{how.kicker}}</p>
@@ -242,7 +284,7 @@
   </section>
 
   <!-- 匯出與備份 -->
-  <section class="section section--alt" id="exports">
+  <section class="section" id="exports">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">{{exports.kicker}}</p>
@@ -277,7 +319,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 
   <!-- 資料隱私 -->
-  <section class="section" id="privacy">
+  <section class="section section--alt" id="privacy">
     <div class="wrap privacy">
       <div class="privacy__panel reveal">
         <div class="privacy__lock"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
@@ -301,7 +343,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 
   <!-- 安裝 -->
-  <section class="section section--alt" id="install">
+  <section class="section" id="install">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">{{install.kicker}}</p>
@@ -330,7 +372,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 
   <!-- 比較：手動整理與使用擴充功能 -->
-  <section class="section" id="compare" aria-labelledby="compare-title">
+  <section class="section section--alt" id="compare" aria-labelledby="compare-title">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">{{compare.kicker}}</p>
@@ -352,15 +394,19 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </div>
   </section>
 
-  <!-- 常見問題 -->
-  <section class="section section--alt" id="faq">
+  <!-- 常見問題（分類頁籤 + 雙欄網格） -->
+  <section class="section" id="faq">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-head__kicker">{{faq.kicker}}</p>
         <h2 class="section-head__title">{{faq.title}}</h2>
       </header>
-      <div class="faq">
-        {{#faq.items}}<details class="faq__item reveal">
+      <div class="faq-tabs reveal" role="tablist" aria-label="{{faq.title|attr}}">
+        {{#faq.categories}}<button type="button" role="tab" class="faq-tab" data-faq-filter="{{key}}" aria-selected="false">{{label}}</button>
+        {{/faq.categories}}
+      </div>
+      <div class="faq faq--grid">
+        {{#faq.items}}<details class="faq__item reveal" data-faq-cat="{{cat}}">
           <summary class="faq__q">{{q}}</summary>
           <p class="faq__a">{{a}}</p>
         </details>
@@ -370,7 +416,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 
   <!-- 行動呼籲 -->
-  <section class="section">
+  <section class="section section--compact">
     <div class="wrap">
       <div class="cta reveal">
         <img class="cta__logo" src="{{root}}site/assets/images/logo.svg" alt="" width="76" height="76">
@@ -388,22 +434,39 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
 <footer class="site-footer site-footer--home">
   <div class="wrap">
     <div class="site-footer__top">
-      <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="28" height="28">{{brand.name}}</a>
+      <div class="site-footer__brand-col">
+        <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="34" height="34"><span>{{brand.name}}</span></a>
+        <p class="site-footer__tagline">{{cta.text}}</p>
+        <div class="site-footer__quick">
+          <a class="site-footer__pill" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>{{nav.install}}</a>
+          <a class="site-footer__pill" href="{{repo_url}}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        </div>
+      </div>
       <nav class="site-footer__nav site-footer__groups" aria-label="{{footer.label|attr}}">
-        <ul class="site-footer__list">
-          <li><a href="#platforms">{{nav.platforms}}</a></li>
-          <li><a href="#features">{{nav.features}}</a></li>
-          <li><a href="#how">{{nav.how}}</a></li>
-          <li><a href="#faq">{{nav.faq}}</a></li>
-        </ul>
-        <ul class="site-footer__list">
-          <li><a href="privacy.html">{{footer.privacy}}</a></li>
-          <li><a href="credits.html">{{footer.credits}}</a></li>
-          <li><a href="{{repo_url}}/issues">{{footer.issues}}</a></li>
-        </ul>
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">{{footer.group_product}}</h3>
+          <ul class="site-footer__list">
+            <li><a href="#platforms">{{nav.platforms}}</a></li>
+            <li><a href="#features">{{nav.features}}</a></li>
+            <li><a href="#how">{{nav.how}}</a></li>
+            <li><a href="#faq">{{nav.faq}}</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">{{footer.group_resources}}</h3>
+          <ul class="site-footer__list">
+            <li><a href="#privacy">{{nav.privacy}}</a></li>
+            <li><a href="privacy.html">{{footer.privacy}}</a></li>
+            <li><a href="credits.html">{{footer.credits}}</a></li>
+            <li><a href="{{repo_url}}/issues">{{footer.issues}}</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
-    <nav class="site-footer__langs" aria-label="{{nav.language|attr}}">{{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}</nav>
+    <nav class="site-footer__langs" aria-label="{{nav.language|attr}}">
+      <span class="site-footer__langs-ico" aria-hidden="true"><svg class="icon"><use href="#globe"/></svg></span>
+      {{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}
+    </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">{{footer.legal}}</p>
       <p class="site-footer__updated">{{footer.updated}}</p>

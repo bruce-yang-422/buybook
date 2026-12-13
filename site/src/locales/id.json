@@ -338,59 +338,91 @@
     "items": [
       {
         "q": "Bisakah mengekspor riwayat belanja Shopee?",
-        "a": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Buku Belanja Online, Anda dapat mengekspornya sebagai CSV rekonsiliasi (satu baris per barang) dan cadangan JSON."
+        "a": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Buku Belanja Online, Anda dapat mengekspornya sebagai CSV rekonsiliasi (satu baris per barang) dan cadangan JSON.",
+        "cat": "platforms"
       },
       {
         "q": "Apakah pesanan PChome 24h購物 juga bisa diekspor?",
-        "a": "Bisa. Di halaman pencarian pesanan PChome, tekan “採集全部訂單頁面” untuk menyimpan pesanan bertahap, lalu “補齊 PChome 訂單細項” untuk membaca detailnya. Pesanan PChome dan Shopee berada di CSV yang sama dengan platform di kolom pertama."
+        "a": "Bisa. Di halaman pencarian pesanan PChome, tekan “採集全部訂單頁面” untuk menyimpan pesanan bertahap, lalu “補齊 PChome 訂單細項” untuk membaca detailnya. Pesanan PChome dan Shopee berada di CSV yang sama dengan platform di kolom pertama.",
+        "cat": "platforms"
       },
       {
         "q": "Apakah mendukung momo購物網 dan mo店+?",
-        "a": "Sedang dikembangkan. Saat ini data mentah hanya dapat diekspor untuk pengujian dan belum masuk statistik atau CSV. Setelah siap, keduanya akan bergabung ke dasbor yang sama."
+        "a": "Sedang dikembangkan. Saat ini data mentah hanya dapat diekspor untuk pengujian dan belum masuk statistik atau CSV. Setelah siap, keduanya akan bergabung ke dasbor yang sama.",
+        "cat": "platforms"
       },
       {
         "q": "Apakah CSV bisa dibuka di Excel?",
-        "a": "Bisa. CSV rekonsiliasi berformat UTF-8 dengan BOM, sehingga Excel dan Google Sheets langsung menampilkannya dengan benar. Cocok untuk tabel pivot."
+        "a": "Bisa. CSV rekonsiliasi berformat UTF-8 dengan BOM, sehingga Excel dan Google Sheets langsung menampilkannya dengan benar. Cocok untuk tabel pivot.",
+        "cat": "privacy"
       },
       {
         "q": "Bagaimana melihat belanja sebulan di tiap situs?",
-        "a": "Buka Analisis belanja di dasbor dan pilih bulan untuk melihat porsi tiap platform, total belanja bersih, dan trennya. Pilih beberapa bulan untuk membandingkan."
+        "a": "Buka Analisis belanja di dasbor dan pilih bulan untuk melihat porsi tiap platform, total belanja bersih, dan trennya. Pilih beberapa bulan untuk membandingkan.",
+        "cat": "accounting"
       },
       {
         "q": "Apakah perlu memberikan kata sandi?",
-        "a": "Tidak. Masuk ke Shopee atau PChome di Chrome seperti biasa; ekstensi membaca halaman pesanan yang sudah Anda buka dan tidak pernah meminta atau menyimpan kata sandi."
+        "a": "Tidak. Masuk ke Shopee atau PChome di Chrome seperti biasa; ekstensi membaca halaman pesanan yang sudah Anda buka dan tidak pernah meminta atau menyimpan kata sandi.",
+        "cat": "privacy"
       },
       {
         "q": "Bagaimana total belanja dihitung?",
-        "a": "Dari jumlah dibayar tiap pesanan; satu pesanan dihitung sekali meski berisi beberapa barang atau paket. Refund yang dikonfirmasi lalu dikurangkan menjadi belanja bersih."
+        "a": "Dari jumlah dibayar tiap pesanan; satu pesanan dihitung sekali meski berisi beberapa barang atau paket. Refund yang dikonfirmasi lalu dikurangkan menjadi belanja bersih.",
+        "cat": "accounting"
       },
       {
         "q": "Apakah refund dikurangkan?",
-        "a": "Ya. Refund yang dikonfirmasi dikurangkan dari jumlah dibayar. Retur dan refund Shopee dapat disinkronkan dari popup; refund PChome dapat dicatat di detail pesanan."
+        "a": "Ya. Refund yang dikonfirmasi dikurangkan dari jumlah dibayar. Retur dan refund Shopee dapat disinkronkan dari popup; refund PChome dapat dicatat di detail pesanan.",
+        "cat": "accounting"
       },
       {
         "q": "Mengapa ada pesanan bertanda belum lengkap?",
-        "a": "Pesanan yang baru ditemukan di daftar tetapi belum dilengkapi akan bertanda demikian. Setelah detail dilengkapi, barang dan info pembayaran ditambahkan. Jumlah di daftar PChome sudah bisa dipakai untuk rekonsiliasi."
+        "a": "Pesanan yang baru ditemukan di daftar tetapi belum dilengkapi akan bertanda demikian. Setelah detail dilengkapi, barang dan info pembayaran ditambahkan. Jumlah di daftar PChome sudah bisa dipakai untuk rekonsiliasi.",
+        "cat": "accounting"
       },
       {
         "q": "Bisakah menangani ribuan pesanan lama?",
-        "a": "Bisa. Pembacaan dilakukan bertahap: Shopee hingga 50 pesanan per putaran secara bawaan (dapat diubah atau dimatikan di pengaturan lanjutan), PChome hingga 10 per batch. Jika berhenti, putaran berikutnya melanjutkan."
+        "a": "Bisa. Pembacaan dilakukan bertahap: Shopee hingga 50 pesanan per putaran secara bawaan (dapat diubah atau dimatikan di pengaturan lanjutan), PChome hingga 10 per batch. Jika berhenti, putaran berikutnya melanjutkan.",
+        "cat": "accounting"
       },
       {
         "q": "Metode pembayaran atau nomor faktur kosong?",
-        "a": "Gunakan “Ambil ulang pesanan” di pengaturan lanjutan. Berhasil tidaknya tergantung apakah halaman detail platform menyediakan data tersebut."
+        "a": "Gunakan “Ambil ulang pesanan” di pengaturan lanjutan. Berhasil tidaknya tergantung apakah halaman detail platform menyediakan data tersebut.",
+        "cat": "accounting"
       },
       {
         "q": "Apakah data ikut pindah ke komputer baru?",
-        "a": "Data tetap di browser asal dan tidak disinkronkan. Sebelum pindah, unduh cadangan data pesanan dan cadangan preferensi di Ekspor & cadangan, lalu impor di komputer baru."
+        "a": "Data tetap di browser asal dan tidak disinkronkan. Sebelum pindah, unduh cadangan data pesanan dan cadangan preferensi di Ekspor & cadangan, lalu impor di komputer baru.",
+        "cat": "privacy"
       },
       {
         "q": "Apakah mendukung Shopee negara lain, misalnya Shopee Indonesia?",
-        "a": "Saat ini mendukung Shopee Taiwan dan PChome 24h購物 di Chrome, dengan momo購物網 dan mo店+ dalam pengembangan. Shopee negara lain dan browser lain belum didukung."
+        "a": "Saat ini mendukung Shopee Taiwan dan PChome 24h購物 di Chrome, dengan momo購物網 dan mo店+ dalam pengembangan. Shopee negara lain dan browser lain belum didukung.",
+        "cat": "platforms"
       },
       {
         "q": "Apakah berbayar?",
-        "a": "Tidak. Buku Belanja Online gratis, dan kode sumbernya terbuka untuk umum di GitHub."
+        "a": "Tidak. Buku Belanja Online gratis, dan kode sumbernya terbuka untuk umum di GitHub.",
+        "cat": "privacy"
+      }
+    ],
+    "categories": [
+      {
+        "key": "all",
+        "label": "Semua"
+      },
+      {
+        "key": "platforms",
+        "label": "Platform"
+      },
+      {
+        "key": "accounting",
+        "label": "Analisis & Rekonsiliasi"
+      },
+      {
+        "key": "privacy",
+        "label": "Ekspor & Privasi"
       }
     ]
   },
@@ -405,7 +437,9 @@
     "privacy": "Privasi &amp; Ketentuan",
     "credits": "Kredit aset",
     "legal": "Proyek independen dengan kode sumber terbuka, tidak berafiliasi atau didukung oleh Shopee, PChome Online Inc. (PChome 24h購物), maupun Fubon Multimedia Technology (momo購物網, mo店+). Semua nama platform dan merek dagang milik pemiliknya masing-masing. Saat melaporkan masalah, sembunyikan dulu nomor pesanan, alamat, nomor telepon, dan kode pengambilan.",
-    "updated": "Terakhir diperbarui: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
+    "updated": "Terakhir diperbarui: <time datetime=\"{iso_date}\">{date}</time> · v{version}",
+    "group_product": "Produk",
+    "group_resources": "Privasi & Sumber"
   },
   "app": {
     "description": "Ekstensi Chrome gratis yang menyatukan pesanan Shopee Taiwan dan PChome 24h購物 dalam satu buku: bandingkan belanja per platform, kurangi refund untuk belanja bersih, serta ekspor CSV rekonsiliasi dan cadangan JSON. momo購物網 dan mo店+ sedang dikembangkan. Data disimpan di browser.",

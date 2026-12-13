@@ -2,7 +2,7 @@
 
 電商消費帳本（蝦皮購物、PChome 24h購物，momo購物網與 mo店+ 開發中）的多語系行銷網站。版型與文案分開維護，由建置腳本產生純靜態 HTML，GitHub Pages 從儲存庫根目錄發布。
 
-網址：<https://shopee-expense.stack-base.com/>
+網址：<https://buybook.stack-base.com/>
 
 ## 檔案結構
 
@@ -145,10 +145,10 @@ python -m http.server 8000
 
 ## 發布
 
-網站以自訂網域 `shopee-expense.stack-base.com` 發布在 GitHub Pages：
+網站以自訂網域 `buybook.stack-base.com` 發布在 GitHub Pages：
 
 1. GitHub 儲存庫 → Settings → Pages → Source 選 `main` 分支、`/ (root)`。
-2. Custom domain 填入 `shopee-expense.stack-base.com`（與根目錄的 `CNAME` 檔一致），DNS 檢查通過後勾選 Enforce HTTPS。
+2. Custom domain 填入 `buybook.stack-base.com`（與根目錄的 `CNAME` 檔一致），DNS 檢查通過後勾選 Enforce HTTPS。
 3. 在 `stack-base.com` 的 DNS 新增 CNAME 記錄：`shopee-expense` → `bruce-yang-422.github.io`。
 
 更換網域時，同步修改 `CNAME`、`scripts/build_site.py` 的 `BASE_URL`、`robots.txt`、`llms.txt` 與 README 的官網連結，再重新建置。

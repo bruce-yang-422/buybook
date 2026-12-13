@@ -27,28 +27,28 @@
 
 ## 官網 Website
 
-- [繁體中文](https://shopee-expense.stack-base.com/)
-- [English](https://shopee-expense.stack-base.com/en/)
-- [Bahasa Indonesia](https://shopee-expense.stack-base.com/id/)
-- [Tiếng Việt](https://shopee-expense.stack-base.com/vi/)
-- [ภาษาไทย](https://shopee-expense.stack-base.com/th/)
-- [日本語](https://shopee-expense.stack-base.com/ja/)
-- [한국어](https://shopee-expense.stack-base.com/ko/)
-- [简体中文](https://shopee-expense.stack-base.com/zh-hans/)
+- [繁體中文](https://buybook.stack-base.com/)
+- [English](https://buybook.stack-base.com/en/)
+- [Bahasa Indonesia](https://buybook.stack-base.com/id/)
+- [Tiếng Việt](https://buybook.stack-base.com/vi/)
+- [ภาษาไทย](https://buybook.stack-base.com/th/)
+- [日本語](https://buybook.stack-base.com/ja/)
+- [한국어](https://buybook.stack-base.com/ko/)
+- [简体中文](https://buybook.stack-base.com/zh-hans/)
 
 ## 文件 Docs
 
-- [README](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/README.md)：安裝、各平台使用方式、匯出格式與資料存放。
-- [消費紀錄採集概念筆記](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/消費紀錄採集概念筆記.md)：要解決的問題、使用情境、平台支援狀態與對帳原則。
-- [開發架構與串接規格](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/開發架構與串接規格.md)：檔案結構、資料流與備份格式。
-- [平台攔截參數地圖](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/平台攔截參數地圖.md)：各平台 API、欄位對應與金額單位。
+- [README](https://github.com/bruce-yang-422/buybook/blob/main/README.md)：安裝、各平台使用方式、匯出格式與資料存放。
+- [消費紀錄採集概念筆記](https://github.com/bruce-yang-422/buybook/blob/main/docs/消費紀錄採集概念筆記.md)：要解決的問題、使用情境、平台支援狀態與對帳原則。
+- [開發架構與串接規格](https://github.com/bruce-yang-422/buybook/blob/main/docs/開發架構與串接規格.md)：檔案結構、資料流與備份格式。
+- [平台攔截參數地圖](https://github.com/bruce-yang-422/buybook/blob/main/docs/平台攔截參數地圖.md)：各平台 API、欄位對應與金額單位。
 
 ## 政策 Policies
 
-- [隱私權政策與使用規範 Privacy & Terms](https://shopee-expense.stack-base.com/privacy.html)：開發者不蒐集任何資料，訂單只存在使用者瀏覽器。另有英文等 7 種語系版本（例如 /en/privacy.html）。
-- [素材與商標版權 Asset credits](https://shopee-expense.stack-base.com/credits.html)：各平台標誌來源與商標歸屬。
+- [隱私權政策與使用規範 Privacy & Terms](https://buybook.stack-base.com/privacy.html)：開發者不蒐集任何資料，訂單只存在使用者瀏覽器。另有英文等 7 種語系版本（例如 /en/privacy.html）。
+- [素材與商標版權 Asset credits](https://buybook.stack-base.com/credits.html)：各平台標誌來源與商標歸屬。
 
 ## 原始碼 Source
 
-- [GitHub repository](https://github.com/bruce-yang-422/shopee-expense-exporter-extension)
-- [Download source ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip)
+- [GitHub repository](https://github.com/bruce-yang-422/buybook)
+- [Download source ZIP](https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip)

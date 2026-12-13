@@ -5,15 +5,15 @@
 <h1 align="center">電商消費帳本</h1>
 
 <p align="center">
-  <a href="https://shopee-expense.stack-base.com/"><img src="https://img.shields.io/badge/官網-Website-EE4D2D?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
-  <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://buybook.stack-base.com/"><img src="https://img.shields.io/badge/官網-Website-EE4D2D?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
+  <a href="https://github.com/bruce-yang-422/buybook"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github" alt="GitHub"></a>
   <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Extension">
   <img src="https://img.shields.io/badge/Manifest-V3-EE4D2D?style=flat-square" alt="Manifest V3">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/Storage-IndexedDB-4B5563?style=flat-square" alt="IndexedDB">
 </p>
 
-把台灣常用電商的訂單整理成可搜尋的本機帳本，方便記帳和對帳。管理後台提供跨平台統計、訂單明細、CSV 和備份 JSON。
+把台灣常用電商的訂單整理成可搜尋的本機帳本，方便記帳和對帳。管理後台分成 **消費分析（BI 視覺統計）**、**訂單對帳（ERP 帳務明細表）** 與 **匯出與備份** 三大視圖。
 
 | 平台 | 狀態 | 可以做什麼 |
 | --- | --- | --- |
@@ -24,19 +24,19 @@
 
 <p align="center">
   <b>官網</b>：
-  <a href="https://shopee-expense.stack-base.com/">繁體中文</a> ｜
-  <a href="https://shopee-expense.stack-base.com/en/">English</a> ｜
-  <a href="https://shopee-expense.stack-base.com/id/">Bahasa Indonesia</a> ｜
-  <a href="https://shopee-expense.stack-base.com/vi/">Tiếng Việt</a> ｜
-  <a href="https://shopee-expense.stack-base.com/th/">ภาษาไทย</a> ｜
-  <a href="https://shopee-expense.stack-base.com/ja/">日本語</a> ｜
-  <a href="https://shopee-expense.stack-base.com/ko/">한국어</a> ｜
-  <a href="https://shopee-expense.stack-base.com/zh-hans/">简体中文</a>
+  <a href="https://buybook.stack-base.com/">繁體中文</a> ｜
+  <a href="https://buybook.stack-base.com/en/">English</a> ｜
+  <a href="https://buybook.stack-base.com/id/">Bahasa Indonesia</a> ｜
+  <a href="https://buybook.stack-base.com/vi/">Tiếng Việt</a> ｜
+  <a href="https://buybook.stack-base.com/th/">ภาษาไทย</a> ｜
+  <a href="https://buybook.stack-base.com/ja/">日本語</a> ｜
+  <a href="https://buybook.stack-base.com/ko/">한국어</a> ｜
+  <a href="https://buybook.stack-base.com/zh-hans/">简体中文</a>
 </p>
 
 ## 安裝
 
-1. 複製或下載本儲存庫的原始碼。本頁的多平台操作以目前原始碼為準。舊版 [v0.1.0 ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1)提供蝦皮功能。
+1. 複製或下載本儲存庫的原始碼。本頁的多平台操作以目前原始碼為準。舊版 [v0.1.0 ZIP](https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1)提供蝦皮功能。
 2. 在 Chrome 開啟 `chrome://extensions/`，啟用右上角的「開發人員模式」。
 3. 點選「載入未封裝項目」，選擇解壓後內含 `manifest.json` 的資料夾。若使用 Git 複製原始碼，請選擇 [browser-extension/](./browser-extension/)。
 4. 從 Chrome 工具列的擴充功能選單開啟「電商消費帳本」。
@@ -45,13 +45,16 @@
 
 ## 開始使用
 
-1. **找訂單**。蝦皮請在「我的購買」的「全部」分頁按「掃描購買清單」，達到上限後可繼續掃描。PChome 請在訂單查詢頁按「採集全部訂單頁面」，每批最多 10 筆，進度顯示已保存筆數。
-2. **補明細**。按「補齊明細」或「補齊 PChome 訂單細項」。工具會逐筆開啟待補訂單頁。PChome 整批跑完會返回訂單查詢頁，失敗的訂單可在下次操作重試。
-3. **查帳與下載**。按彈窗右上角「後台」。「消費分析」可比較各平台的花費占比與淨支出趨勢。「訂單對帳」提供平台、日期與狀態篩選，可展開商品或開啟整筆訂單明細。
+1. **找訂單**。在蝦皮「我的購買」按「掃描清單」（或「找新訂單」），達到上限後可繼續掃描；在 PChome 訂單查詢頁按「掃描全部訂單」（已有紀錄時顯示「重新掃描」），每批最多 10 筆並依實存筆數更新進度。若不在訂單頁，彈窗會直接提供前往對應訂單頁的快捷按鈕。
+2. **補明細**。按「補齊明細」（蝦皮）或「補齊 N 筆」（PChome），工具會逐筆開啟待補訂單頁並於頂部卡片顯示即時進度環與「停止採集」按鈕。PChome 整批跑完會自動返回訂單查詢頁，逾時失敗的訂單可在下次重試；全部齊全時顯示「已齊全」標記。
+3. **查帳與下載**。可直接於彈窗第 3 步按 **「下載 CSV」** 一鍵匯出完整對帳表，或按彈窗右上角 **「管理後台」** 進入完整系統：
+   - **消費分析**：預設顯示台灣時間當月，支援跨平台消費占比條、多選月份與淨支出趨勢圖。
+   - **訂單對帳**：採 ERP 高密度明細表格介面（預設顯示全部期間），提供快速日期預設、關鍵字／發票／付款方式搜尋、欄位排序、列內展開商品與勾選批次匯出。
+   - **匯出與備份**：集中管理全部對帳 CSV 匯出、跨裝置 JSON 備份還原與本機儲存空間狀態。
 
-管理後台預設顯示台灣時間的當月，可多選月份。蝦皮僅有佇列預覽的訂單會標示「資料不完整」。PChome 已保存的清單主檔會標示「待補明細」，其中已取得的金額可供對帳。淨支出以整單實付扣除已確認退款計算，每單只加總一次。
+蝦皮僅有佇列預覽的訂單會標示「待補明細」；PChome 已保存的清單主檔亦標示「待補明細」，其中已取得的金額可先供對帳。淨支出以整單實付扣除已確認退款計算，每單只加總一次。
 
-如果已採集的訂單缺少付款方式或發票號碼，可在外掛選擇「進階設定」中的「重撈已採集訂單」。它會重新讀取整批已採集訂單，是否能補齊取決於蝦皮明細有沒有提供相關資料。
+如果已採集的蝦皮訂單缺少付款方式或發票號碼，可在外掛選擇「進階設定」中的「重撈全部明細」重新讀取，是否能補齊取決於平台明細頁是否提供相關資料。
 
 ## 對帳匯出與備份還原
 
@@ -61,7 +64,7 @@
 
 | 檔案 | 操作位置 | 用途 |
 | --- | --- | --- |
-| 對帳 CSV | 訂單對帳 → 匯出此清單或勾選的訂單；匯出與備份 → 下載全部訂單對帳報表 | 第一欄為購物平台。「實付金額（可加總）」每筆訂單只填一次。 |
+| 對帳 CSV | 彈窗第 3 步 → 下載 CSV；訂單對帳 → 匯出查詢結果或已勾選 CSV；匯出與備份 → 下載全部對帳 CSV | 第一欄為購物平台，並分列原始實付、退款與淨支出。「實付金額（可加總）」每筆訂單只填一次。 |
 | 訂單備份 JSON | 匯出與備份 → 訂單資料備份 | 保存訂單、商品、識別碼、狀態代碼和包裹費用。匯入時依訂單 ID 合併，保留較新的紀錄。 |
 | 偏好設定 JSON | 匯出與備份 → 偏好設定備份 | 保存外觀、掃描上限開關和每輪筆數。 |
 

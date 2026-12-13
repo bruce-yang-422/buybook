@@ -338,59 +338,91 @@
     "items": [
       {
         "q": "Can I export my Shopee purchase history?",
-        "a": "Shopee doesn't offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON."
+        "a": "Shopee doesn't offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON.",
+        "cat": "platforms"
       },
       {
         "q": "Can I export PChome 24h購物 orders too?",
-        "a": "Yes. On the PChome order lookup page, press “採集全部訂單頁面” to save orders in batches, then “補齊 PChome 訂單細項” to read each order's details. PChome and Shopee orders share one reconciliation CSV, with the platform in the first column."
+        "a": "Yes. On the PChome order lookup page, press “採集全部訂單頁面” to save orders in batches, then “補齊 PChome 訂單細項” to read each order's details. PChome and Shopee orders share one reconciliation CSV, with the platform in the first column.",
+        "cat": "platforms"
       },
       {
         "q": "Does it support momo購物網 and mo店+?",
-        "a": "They are in development. For now, raw captured data can only be exported for testing and is not counted in statistics or the CSV. When ready, they will join the same dashboard."
+        "a": "They are in development. For now, raw captured data can only be exported for testing and is not counted in statistics or the CSV. When ready, they will join the same dashboard.",
+        "cat": "platforms"
       },
       {
         "q": "Does the CSV open in Excel?",
-        "a": "Yes. The reconciliation CSV is UTF-8 with BOM, so Excel and Google Sheets open it directly with Chinese text displayed correctly. It works well for pivot tables."
+        "a": "Yes. The reconciliation CSV is UTF-8 with BOM, so Excel and Google Sheets open it directly with Chinese text displayed correctly. It works well for pivot tables.",
+        "cat": "privacy"
       },
       {
         "q": "How do I see how much I spent on each site in a month?",
-        "a": "Open Spending analysis in the dashboard and pick a month to see each platform's share, total net spending and the trend. Select several months to compare periods."
+        "a": "Open Spending analysis in the dashboard and pick a month to see each platform's share, total net spending and the trend. Select several months to compare periods.",
+        "cat": "accounting"
       },
       {
         "q": "Do I need to give my password?",
-        "a": "No. Log in to Shopee or PChome in Chrome as usual; the extension reads the order pages you're already signed in to and never asks for or stores a password."
+        "a": "No. Log in to Shopee or PChome in Chrome as usual; the extension reads the order pages you're already signed in to and never asks for or stores a password.",
+        "cat": "privacy"
       },
       {
         "q": "How is total spending calculated?",
-        "a": "It adds up each order's amount paid, counting an order once even if it has several items or packages. Confirmed refunds are then subtracted to give net spending."
+        "a": "It adds up each order's amount paid, counting an order once even if it has several items or packages. Confirmed refunds are then subtracted to give net spending.",
+        "cat": "accounting"
       },
       {
         "q": "Are refunds deducted?",
-        "a": "Yes. Confirmed refunds are deducted from the amount paid. Shopee returns and refunds can be synced from the popup; PChome refunds can be recorded in the order details."
+        "a": "Yes. Confirmed refunds are deducted from the amount paid. Shopee returns and refunds can be synced from the popup; PChome refunds can be recorded in the order details.",
+        "cat": "accounting"
       },
       {
         "q": "Why are some orders marked incomplete or pending details?",
-        "a": "Orders found in the list but not yet filled in show this label. Once details are filled in, items and payment info are added. Amounts already shown in the PChome list can be used for reconciling in the meantime."
+        "a": "Orders found in the list but not yet filled in show this label. Once details are filled in, items and payment info are added. Amounts already shown in the PChome list can be used for reconciling in the meantime.",
+        "cat": "accounting"
       },
       {
         "q": "Can it handle thousands of past orders?",
-        "a": "Yes. It reads in batches: Shopee checks up to 50 orders per round by default (adjustable or removable in advanced settings), and PChome up to 10 per batch. If you stop, the next round continues from pending orders."
+        "a": "Yes. It reads in batches: Shopee checks up to 50 orders per round by default (adjustable or removable in advanced settings), and PChome up to 10 per batch. If you stop, the next round continues from pending orders.",
+        "cat": "accounting"
       },
       {
         "q": "Why is the payment method or invoice number empty?",
-        "a": "Use “Re-fetch captured orders” in advanced settings to read them again. Whether they can be filled in depends on whether the platform's order page provides them."
+        "a": "Use “Re-fetch captured orders” in advanced settings to read them again. Whether they can be filled in depends on whether the platform's order page provides them.",
+        "cat": "accounting"
       },
       {
         "q": "Will my data move to a new computer?",
-        "a": "Data stays in the original browser and doesn't sync. Before switching, download the order data backup and preferences backup JSON files in Export & backup, then import them on the new computer."
+        "a": "Data stays in the original browser and doesn't sync. Before switching, download the order data backup and preferences backup JSON files in Export & backup, then import them on the new computer.",
+        "cat": "privacy"
       },
       {
         "q": "Does it work with other Shopee countries or browsers?",
-        "a": "It currently supports Shopee Taiwan and PChome 24h購物 in Chrome, with momo購物網 and mo店+ in development. Shopee in other countries and other browsers are not supported yet."
+        "a": "It currently supports Shopee Taiwan and PChome 24h購物 in Chrome, with momo購物網 and mo店+ in development. Shopee in other countries and other browsers are not supported yet.",
+        "cat": "platforms"
       },
       {
         "q": "Is it free?",
-        "a": "Yes. E-commerce Expense Ledger is free, and its source code is public on GitHub."
+        "a": "Yes. E-commerce Expense Ledger is free, and its source code is public on GitHub.",
+        "cat": "privacy"
+      }
+    ],
+    "categories": [
+      {
+        "key": "all",
+        "label": "All"
+      },
+      {
+        "key": "platforms",
+        "label": "Platforms"
+      },
+      {
+        "key": "accounting",
+        "label": "Analytics & Ledger"
+      },
+      {
+        "key": "privacy",
+        "label": "Export & Privacy"
       }
     ]
   },
@@ -405,7 +437,9 @@
     "privacy": "Privacy &amp; Terms",
     "credits": "Credits &amp; Trademarks",
     "legal": "An independent project with public source code, not affiliated with or endorsed by Shopee, PChome Online Inc. (PChome 24h購物) or Fubon Multimedia Technology (momo購物網, mo店+). All platform names and trademarks belong to their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.",
-    "updated": "Last updated: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
+    "updated": "Last updated: <time datetime=\"{iso_date}\">{date}</time> · v{version}",
+    "group_product": "Product",
+    "group_resources": "Trust & Resources"
   },
   "app": {
     "description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.",

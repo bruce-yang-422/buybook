@@ -33,9 +33,12 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="{{home}}"><img src="{{root}}site/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">{{brand.name}}</span></a>
-    <nav class="site-nav" aria-label="{{nav.label|attr}}">
+    <nav class="site-nav site-nav--pill" aria-label="{{nav.label|attr}}">
       {{#doc_nav}}<a class="site-nav__link" href="{{href}}">{{label}}</a>
-      {{/doc_nav}}<details class="lang-menu">
+      {{/doc_nav}}
+    </nav>
+    <div class="site-header__actions">
+      <details class="lang-menu">
         <summary class="lang-menu__toggle" aria-label="{{nav.language|attr}}"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="lang-menu__current">{{meta.native_name}}</span></summary>
         <ul class="lang-menu__list">
           {{#languages}}<li><a class="lang-menu__link" href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a></li>
@@ -43,7 +46,7 @@
         </ul>
       </details>
       <a class="btn btn--ghost site-nav__cta" href="{{home}}">{{legal.home}}</a>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -53,18 +56,40 @@
   </article>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--home">
   <div class="wrap">
     <div class="site-footer__top">
-      <a class="brand" href="{{home}}"><img src="{{root}}site/assets/images/logo.svg" alt="" width="28" height="28">{{brand.name}}</a>
-      <nav class="site-footer__nav" aria-label="{{footer.label|attr}}">
-        <a href="{{home}}">{{legal.home}}</a>
-        <a href="privacy.html"{{privacy_current}}>{{footer.privacy}}</a>
-        <a href="credits.html"{{credits_current}}>{{footer.credits}}</a>
-        <a href="{{repo_url}}/issues">{{footer.issues}}</a>
+      <div class="site-footer__brand-col">
+        <a class="brand" href="{{home}}"><img src="{{root}}site/assets/images/logo.svg" alt="" width="30" height="30"><span>{{brand.name}}</span></a>
+        <p class="site-footer__tagline">{{cta.text}}</p>
+      </div>
+      <nav class="site-footer__nav site-footer__groups" aria-label="{{footer.label|attr}}">
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">{{footer.group_product}}</h3>
+          <ul class="site-footer__list">
+            <li><a href="{{home}}">{{legal.home}}</a></li>
+            <li><a href="{{home}}#platforms">{{nav.platforms}}</a></li>
+            <li><a href="{{home}}#faq">{{nav.faq}}</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">{{footer.group_resources}}</h3>
+          <ul class="site-footer__list">
+            <li><a href="privacy.html"{{privacy_current}}>{{footer.privacy}}</a></li>
+            <li><a href="credits.html"{{credits_current}}>{{footer.credits}}</a></li>
+            <li><a href="{{repo_url}}/issues">{{footer.issues}}</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
-    <p class="site-footer__langs">{{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}</p>
+    <nav class="site-footer__langs" aria-label="{{nav.language|attr}}">
+      <span class="site-footer__langs-ico" aria-hidden="true"><svg class="icon"><use href="#globe"/></svg></span>
+      {{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}
+    </nav>
+    <div class="site-footer__bottom">
+      <p class="site-footer__legal">{{footer.legal}}</p>
+      <p class="site-footer__updated">{{footer.updated}}</p>
+    </div>
   </div>
 </footer>
 </body>

@@ -17,4 +17,4 @@ User-agent: Bingbot
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://shopee-expense.stack-base.com/sitemap.xml
+Sitemap: https://buybook.stack-base.com/sitemap.xml
