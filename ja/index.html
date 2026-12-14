@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>台湾EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合</title>
-<meta name="description" content="台湾の Shopee と PChome 24h購物 の注文を一冊の台帳にまとめる無料の Chrome 拡張機能。プラットフォーム別の支出比較、返金を差し引いた純支出、照合用 CSV と JSON バックアップの書き出しに対応。momo購物網と mo店+ は開発中。データはブラウザ内に保存されます。">
+<title>台湾EC支出台帳 | 台湾 Shopee・PChome の注文管理と CSV 出力</title>
+<meta name="description" content="台湾EC支出台帳 v0.1.0 は、台湾 Shopee と PChome 24h の注文を Chrome 内に保存する無料拡張機能です。返金と実際の支出を照合し、明細を CSV に出力、注文を JSON にバックアップできます。">
 <meta name="keywords" content="Shopee 注文履歴 エクスポート,台湾 Shopee 購入履歴,PChome 24h購物 注文,momo購物網,台湾 ネット通販 家計簿,照合 CSV,Chrome 拡張機能">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
 
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <link rel="canonical" href="https://buybook.stack-base.com/ja/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="en" href="https://buybook.stack-base.com/en/">
@@ -33,8 +34,8 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://buybook.stack-base.com/ja/">
-<meta property="og:title" content="台湾EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合">
-<meta property="og:description" content="台湾の Shopee と PChome 24h購物 の注文を一冊の台帳にまとめる無料の Chrome 拡張機能。プラットフォーム別の支出比較、返金を差し引いた純支出、照合用 CSV と JSON バックアップの書き出しに対応。momo購物網と mo店+ は開発中。データはブラウザ内に保存されます。">
+<meta property="og:title" content="台湾EC支出台帳 | 台湾 Shopee・PChome の注文管理と CSV 出力">
+<meta property="og:description" content="台湾EC支出台帳 v0.1.0 は、台湾 Shopee と PChome 24h の注文を Chrome 内に保存する無料拡張機能です。返金と実際の支出を照合し、明細を CSV に出力、注文を JSON にバックアップできます。">
 <meta property="og:image" content="https://buybook.stack-base.com/site/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,21 +75,21 @@
       "@type": "WebPage",
       "@id": "https://buybook.stack-base.com/ja/#webpage",
       "url": "https://buybook.stack-base.com/ja/",
-      "name": "台湾EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合",
-      "description": "台湾の Shopee と PChome 24h購物 の注文を一冊の台帳にまとめる無料の Chrome 拡張機能。プラットフォーム別の支出比較、返金を差し引いた純支出、照合用 CSV と JSON バックアップの書き出しに対応。momo購物網と mo店+ は開発中。データはブラウザ内に保存されます。",
+      "name": "台湾EC支出台帳 | 台湾 Shopee・PChome の注文管理と CSV 出力",
+      "description": "台湾EC支出台帳 v0.1.0 は、台湾 Shopee と PChome 24h の注文を Chrome 内に保存する無料拡張機能です。返金と実際の支出を照合し、明細を CSV に出力、注文を JSON にバックアップできます。",
       "inLanguage": "ja",
       "isPartOf": {
         "@id": "https://buybook.stack-base.com/#website"
       },
       "about": {
-        "@id": "https://buybook.stack-base.com/ja/#app"
+        "@id": "https://buybook.stack-base.com/#app"
       },
       "primaryImageOfPage": "https://buybook.stack-base.com/site/assets/images/og-image.jpg",
       "dateModified": "2026-12-14"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://buybook.stack-base.com/ja/#app",
+      "@id": "https://buybook.stack-base.com/#app",
       "name": "台湾EC支出台帳",
       "alternateName": [
         "台灣電商消費帳本",
@@ -104,7 +105,7 @@
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.8",
+      "softwareVersion": "0.1.0",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "マルチサイト注文台帳：Shopee 台湾と PChome 24h購物、momo購物網と mo店+ は開発中",
@@ -120,7 +121,8 @@
       ],
       "keywords": "Shopee 注文履歴 エクスポート,台湾 Shopee 購入履歴,PChome 24h購物 注文,momo購物網,台湾 ネット通販 家計簿,照合 CSV,Chrome 拡張機能",
       "image": "https://buybook.stack-base.com/site/assets/images/logo.svg",
-      "downloadUrl": "https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip",
+      "downloadUrl": "https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip",
+      "releaseNotes": "https://github.com/bruce-yang-422/buybook/releases/tag/v0.1.0",
       "installUrl": "https://buybook.stack-base.com/ja/#install",
       "offers": {
         "@type": "Offer",
@@ -153,7 +155,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "拡張機能を導入",
-          "text": "ソースコードを解凍し、chrome://extensions/でデベロッパーモードを有効にしてbrowser-extensionフォルダーを読み込みます。"
+          "text": "buybook-v0.1.0.zip を解凍し、chrome://extensions/ でデベロッパーモードを有効にします。「パッケージ化されていない拡張機能を読み込む」から manifest.json があるフォルダーを選びます。"
         },
         {
           "@type": "HowToStep",
@@ -647,21 +649,21 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>ソースコードを解凍し、chrome://extensions/でデベロッパーモードを有効にしてbrowser-extensionフォルダーを読み込みます。</div></li>
+          <li><div>buybook-v0.1.0.zip を解凍し、chrome://extensions/ でデベロッパーモードを有効にします。「パッケージ化されていない拡張機能を読み込む」から manifest.json があるフォルダーを選びます。</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">無料ダウンロード</h3>
           <p class="install__text">ソースコード公開。ダウンロードしてすぐ読み込めます。コードの確認、更新のチェック、不具合の報告はGitHubへ。</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ソースコードを入手</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>拡張機能をダウンロード v0.1.0</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/buybook"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>ブラウザ</dt><dd>Google Chrome（Manifest V3）</dd>
             <dt>対応サイト</dt><dd>Shopee 台湾 · PChome 24h購物 · momo購物網・mo店+ 開発中</dd>
             <dt>画面の言語</dt><dd>繁体字中国語</dd>
-            <dt>バージョン</dt><dd>v0.1.8</dd>
+            <dt>バージョン</dt><dd>v0.1.0</dd>
             
           </dl>
         </aside>
@@ -826,7 +828,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">個人が開発しソースコードを公開しているプロジェクトであり、Shopee、PChome Online Inc.（PChome 24h購物）、富邦媒體科技（momo購物網、mo店+）とは提携・承認の関係にありません。各サイトの名称と商標はそれぞれの権利者に帰属します。問題を報告する際は、注文番号、住所、電話番号、受取コードなどの個人情報を隠してください。</p>
-      <p class="site-footer__updated">最終更新：<time datetime="2026-12-14">2026年12月14日</time>・v0.1.8</p>
+      <p class="site-footer__updated">最終更新：<time datetime="2026-12-14">2026年12月14日</time>・v0.1.0</p>
     </div>
   </div>
 </footer>

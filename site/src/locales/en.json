@@ -5,11 +5,11 @@
     "og_locale": "en_US",
     "path": "en/",
     "native_name": "English",
-    "title": "Taiwan E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking",
-    "description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.",
+    "title": "Taiwan E-commerce Expense Ledger | Shopee Taiwan and PChome order tracking",
+    "description": "Track Shopee Taiwan and PChome 24h orders locally in Chrome with Taiwan E-commerce Expense Ledger v{version}. Reconcile refunds, export CSVs and back up orders as JSON.",
     "keywords": "Shopee order history export,Shopee Taiwan purchase history,PChome 24h購物 order export,momo購物網,Taiwan online shopping expense tracker,order reconciliation CSV,credit card reconciliation,Chrome extension",
-    "og_title": "Taiwan E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking",
-    "og_description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.",
+    "og_title": "Taiwan E-commerce Expense Ledger | Shopee Taiwan and PChome order tracking",
+    "og_description": "Track Shopee Taiwan and PChome 24h orders locally in Chrome with Taiwan E-commerce Expense Ledger v{version}. Reconcile refunds, export CSVs and back up orders as JSON.",
     "skip": "Skip to content"
   },
   "brand": {
@@ -270,11 +270,11 @@
     "title": "Set up in about a minute",
     "lead": "Load it straight into Chrome. No Python, no build step.",
     "steps": [
-      "Download and extract the source code. Enable Developer mode at chrome://extensions/ and load the browser-extension folder."
+      "Extract buybook-v{version}.zip. Open chrome://extensions/, enable Developer mode, select Load unpacked, and choose the folder containing manifest.json."
     ],
     "card_title": "Free download",
     "card_text": "Public source code, ready to load. Visit GitHub to read the code, follow updates or report an issue.",
-    "download": "Download source code",
+    "download": "Download extension v{version}",
     "meta": [
       {
         "term": "Browser",
@@ -462,7 +462,7 @@
     "steps": [
       {
         "name": "Install the extension",
-        "text": "Download and extract the source code. Enable Developer mode at chrome://extensions/ and load the browser-extension folder."
+        "text": "Extract buybook-v{version}.zip. Open chrome://extensions/, enable Developer mode, select Load unpacked, and choose the folder containing manifest.json."
       },
       {
         "name": "Capture the order list",

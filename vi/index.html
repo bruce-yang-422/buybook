@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sổ chi tiêu mua sắm Đài Loan | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網</title>
-<meta name="description" content="Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo購物網 và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.">
+<title>Sổ chi tiêu mua sắm Đài Loan | Đối soát đơn Shopee Đài Loan và PChome</title>
+<meta name="description" content="Sổ chi tiêu mua sắm Đài Loan v0.1.0 lưu đơn Shopee Đài Loan và PChome 24h ngay trong Chrome. Đối soát tiền hoàn, xuất CSV và sao lưu đơn hàng bằng JSON.">
 <meta name="keywords" content="xuất lịch sử Shopee,lịch sử mua hàng Shopee Đài Loan,xuất đơn PChome 24h購物,momo購物網,ghi chép chi tiêu mua sắm online Đài Loan,CSV đối soát,tiện ích Chrome">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
 
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <link rel="canonical" href="https://buybook.stack-base.com/vi/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="en" href="https://buybook.stack-base.com/en/">
@@ -33,8 +34,8 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://buybook.stack-base.com/vi/">
-<meta property="og:title" content="Sổ chi tiêu mua sắm Đài Loan | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網">
-<meta property="og:description" content="Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo購物網 và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.">
+<meta property="og:title" content="Sổ chi tiêu mua sắm Đài Loan | Đối soát đơn Shopee Đài Loan và PChome">
+<meta property="og:description" content="Sổ chi tiêu mua sắm Đài Loan v0.1.0 lưu đơn Shopee Đài Loan và PChome 24h ngay trong Chrome. Đối soát tiền hoàn, xuất CSV và sao lưu đơn hàng bằng JSON.">
 <meta property="og:image" content="https://buybook.stack-base.com/site/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,21 +75,21 @@
       "@type": "WebPage",
       "@id": "https://buybook.stack-base.com/vi/#webpage",
       "url": "https://buybook.stack-base.com/vi/",
-      "name": "Sổ chi tiêu mua sắm Đài Loan | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網",
-      "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo購物網 và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
+      "name": "Sổ chi tiêu mua sắm Đài Loan | Đối soát đơn Shopee Đài Loan và PChome",
+      "description": "Sổ chi tiêu mua sắm Đài Loan v0.1.0 lưu đơn Shopee Đài Loan và PChome 24h ngay trong Chrome. Đối soát tiền hoàn, xuất CSV và sao lưu đơn hàng bằng JSON.",
       "inLanguage": "vi",
       "isPartOf": {
         "@id": "https://buybook.stack-base.com/#website"
       },
       "about": {
-        "@id": "https://buybook.stack-base.com/vi/#app"
+        "@id": "https://buybook.stack-base.com/#app"
       },
       "primaryImageOfPage": "https://buybook.stack-base.com/site/assets/images/og-image.jpg",
       "dateModified": "2026-12-14"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://buybook.stack-base.com/vi/#app",
+      "@id": "https://buybook.stack-base.com/#app",
       "name": "Sổ chi tiêu mua sắm Đài Loan",
       "alternateName": [
         "台灣電商消費帳本",
@@ -104,7 +105,7 @@
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.8",
+      "softwareVersion": "0.1.0",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "Sổ đơn hàng đa nền tảng: Shopee Đài Loan và PChome 24h購物; momo購物網 và mo店+ đang phát triển",
@@ -120,7 +121,8 @@
       ],
       "keywords": "xuất lịch sử Shopee,lịch sử mua hàng Shopee Đài Loan,xuất đơn PChome 24h購物,momo購物網,ghi chép chi tiêu mua sắm online Đài Loan,CSV đối soát,tiện ích Chrome",
       "image": "https://buybook.stack-base.com/site/assets/images/logo.svg",
-      "downloadUrl": "https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip",
+      "downloadUrl": "https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip",
+      "releaseNotes": "https://github.com/bruce-yang-422/buybook/releases/tag/v0.1.0",
       "installUrl": "https://buybook.stack-base.com/vi/#install",
       "offers": {
         "@type": "Offer",
@@ -153,7 +155,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Cài tiện ích",
-          "text": "Tải và giải nén mã nguồn. Bật chế độ nhà phát triển tại chrome://extensions/ và tải thư mục browser-extension."
+          "text": "Giải nén buybook-v0.1.0.zip. Mở chrome://extensions/, bật chế độ dành cho nhà phát triển và tải thư mục đã giải nén chứa manifest.json."
         },
         {
           "@type": "HowToStep",
@@ -647,21 +649,21 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>Tải và giải nén mã nguồn. Bật chế độ nhà phát triển tại chrome://extensions/ và tải thư mục browser-extension.</div></li>
+          <li><div>Giải nén buybook-v0.1.0.zip. Mở chrome://extensions/, bật chế độ dành cho nhà phát triển và tải thư mục đã giải nén chứa manifest.json.</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">Tải miễn phí</h3>
           <p class="install__text">Mã nguồn công khai, tải về là dùng được. Ghé GitHub để xem mã, theo dõi cập nhật hoặc báo lỗi.</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Tải mã nguồn</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Tải tiện ích v0.1.0</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/buybook"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>Trình duyệt</dt><dd>Google Chrome (Manifest V3)</dd>
             <dt>Trang web hỗ trợ</dt><dd>Shopee Đài Loan · PChome 24h購物 · momo購物網 & mo店+ sắp có</dd>
             <dt>Giao diện</dt><dd>Tiếng Trung phồn thể</dd>
-            <dt>Phiên bản</dt><dd>v0.1.8</dd>
+            <dt>Phiên bản</dt><dd>v0.1.0</dd>
             
           </dl>
         </aside>
@@ -826,7 +828,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">Dự án độc lập, mã nguồn công khai, không liên kết hay được bảo trợ bởi Shopee, PChome Online Inc. (PChome 24h購物) hay Fubon Multimedia Technology (momo購物網, mo店+). Tên và nhãn hiệu của các nền tảng thuộc về chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn, địa chỉ, số điện thoại và mã nhận hàng.</p>
-      <p class="site-footer__updated">Cập nhật lần cuối: <time datetime="2026-12-14">ngày 14 tháng 12 năm 2026</time> · v0.1.8</p>
+      <p class="site-footer__updated">Cập nhật lần cuối: <time datetime="2026-12-14">ngày 14 tháng 12 năm 2026</time> · v0.1.0</p>
     </div>
   </div>
 </footer>

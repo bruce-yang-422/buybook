@@ -5,11 +5,11 @@
     "og_locale": "vi_VN",
     "path": "vi/",
     "native_name": "Tiếng Việt",
-    "title": "Sổ chi tiêu mua sắm Đài Loan | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網",
-    "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo購物網 và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
+    "title": "Sổ chi tiêu mua sắm Đài Loan | Đối soát đơn Shopee Đài Loan và PChome",
+    "description": "Sổ chi tiêu mua sắm Đài Loan v{version} lưu đơn Shopee Đài Loan và PChome 24h ngay trong Chrome. Đối soát tiền hoàn, xuất CSV và sao lưu đơn hàng bằng JSON.",
     "keywords": "xuất lịch sử Shopee,lịch sử mua hàng Shopee Đài Loan,xuất đơn PChome 24h購物,momo購物網,ghi chép chi tiêu mua sắm online Đài Loan,CSV đối soát,tiện ích Chrome",
-    "og_title": "Sổ chi tiêu mua sắm Đài Loan | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網",
-    "og_description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo購物網 và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
+    "og_title": "Sổ chi tiêu mua sắm Đài Loan | Đối soát đơn Shopee Đài Loan và PChome",
+    "og_description": "Sổ chi tiêu mua sắm Đài Loan v{version} lưu đơn Shopee Đài Loan và PChome 24h ngay trong Chrome. Đối soát tiền hoàn, xuất CSV và sao lưu đơn hàng bằng JSON.",
     "skip": "Bỏ qua đến nội dung chính"
   },
   "brand": {
@@ -270,11 +270,11 @@
     "title": "Cài xong trong khoảng một phút",
     "lead": "Tải thẳng vào Chrome. Không cần Python, không cần bước build.",
     "steps": [
-      "Tải và giải nén mã nguồn. Bật chế độ nhà phát triển tại chrome://extensions/ và tải thư mục browser-extension."
+      "Giải nén buybook-v{version}.zip. Mở chrome://extensions/, bật chế độ dành cho nhà phát triển và tải thư mục đã giải nén chứa manifest.json."
     ],
     "card_title": "Tải miễn phí",
     "card_text": "Mã nguồn công khai, tải về là dùng được. Ghé GitHub để xem mã, theo dõi cập nhật hoặc báo lỗi.",
-    "download": "Tải mã nguồn",
+    "download": "Tải tiện ích v{version}",
     "meta": [
       {
         "term": "Trình duyệt",
@@ -462,7 +462,7 @@
     "steps": [
       {
         "name": "Cài tiện ích",
-        "text": "Tải và giải nén mã nguồn. Bật chế độ nhà phát triển tại chrome://extensions/ và tải thư mục browser-extension."
+        "text": "Giải nén buybook-v{version}.zip. Mở chrome://extensions/, bật chế độ dành cho nhà phát triển và tải thư mục đã giải nén chứa manifest.json."
       },
       {
         "name": "Thu thập danh sách đơn",

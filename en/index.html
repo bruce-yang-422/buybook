@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taiwan E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking</title>
-<meta name="description" content="A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.">
+<title>Taiwan E-commerce Expense Ledger | Shopee Taiwan and PChome order tracking</title>
+<meta name="description" content="Track Shopee Taiwan and PChome 24h orders locally in Chrome with Taiwan E-commerce Expense Ledger v0.1.0. Reconcile refunds, export CSVs and back up orders as JSON.">
 <meta name="keywords" content="Shopee order history export,Shopee Taiwan purchase history,PChome 24h購物 order export,momo購物網,Taiwan online shopping expense tracker,order reconciliation CSV,credit card reconciliation,Chrome extension">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
 
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <link rel="canonical" href="https://buybook.stack-base.com/en/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="en" href="https://buybook.stack-base.com/en/">
@@ -33,8 +34,8 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://buybook.stack-base.com/en/">
-<meta property="og:title" content="Taiwan E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking">
-<meta property="og:description" content="A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.">
+<meta property="og:title" content="Taiwan E-commerce Expense Ledger | Shopee Taiwan and PChome order tracking">
+<meta property="og:description" content="Track Shopee Taiwan and PChome 24h orders locally in Chrome with Taiwan E-commerce Expense Ledger v0.1.0. Reconcile refunds, export CSVs and back up orders as JSON.">
 <meta property="og:image" content="https://buybook.stack-base.com/site/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,21 +75,21 @@
       "@type": "WebPage",
       "@id": "https://buybook.stack-base.com/en/#webpage",
       "url": "https://buybook.stack-base.com/en/",
-      "name": "Taiwan E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking",
-      "description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.",
+      "name": "Taiwan E-commerce Expense Ledger | Shopee Taiwan and PChome order tracking",
+      "description": "Track Shopee Taiwan and PChome 24h orders locally in Chrome with Taiwan E-commerce Expense Ledger v0.1.0. Reconcile refunds, export CSVs and back up orders as JSON.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://buybook.stack-base.com/#website"
       },
       "about": {
-        "@id": "https://buybook.stack-base.com/en/#app"
+        "@id": "https://buybook.stack-base.com/#app"
       },
       "primaryImageOfPage": "https://buybook.stack-base.com/site/assets/images/og-image.jpg",
       "dateModified": "2026-12-14"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://buybook.stack-base.com/en/#app",
+      "@id": "https://buybook.stack-base.com/#app",
       "name": "Taiwan E-commerce Expense Ledger",
       "alternateName": [
         "台灣電商消費帳本",
@@ -104,7 +105,7 @@
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.8",
+      "softwareVersion": "0.1.0",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "Cross-platform order ledger: Shopee Taiwan and PChome 24h購物; momo購物網 and mo店+ in development",
@@ -120,7 +121,8 @@
       ],
       "keywords": "Shopee order history export,Shopee Taiwan purchase history,PChome 24h購物 order export,momo購物網,Taiwan online shopping expense tracker,order reconciliation CSV,credit card reconciliation,Chrome extension",
       "image": "https://buybook.stack-base.com/site/assets/images/logo.svg",
-      "downloadUrl": "https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip",
+      "downloadUrl": "https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip",
+      "releaseNotes": "https://github.com/bruce-yang-422/buybook/releases/tag/v0.1.0",
       "installUrl": "https://buybook.stack-base.com/en/#install",
       "offers": {
         "@type": "Offer",
@@ -153,7 +155,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Install the extension",
-          "text": "Download and extract the source code. Enable Developer mode at chrome://extensions/ and load the browser-extension folder."
+          "text": "Extract buybook-v0.1.0.zip. Open chrome://extensions/, enable Developer mode, select Load unpacked, and choose the folder containing manifest.json."
         },
         {
           "@type": "HowToStep",
@@ -647,21 +649,21 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>Download and extract the source code. Enable Developer mode at chrome://extensions/ and load the browser-extension folder.</div></li>
+          <li><div>Extract buybook-v0.1.0.zip. Open chrome://extensions/, enable Developer mode, select Load unpacked, and choose the folder containing manifest.json.</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">Free download</h3>
           <p class="install__text">Public source code, ready to load. Visit GitHub to read the code, follow updates or report an issue.</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download source code</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download extension v0.1.0</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/buybook"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>Browser</dt><dd>Google Chrome (Manifest V3)</dd>
             <dt>Works on</dt><dd>Shopee Taiwan · PChome 24h購物 · momo購物網 & mo店+ coming soon</dd>
             <dt>Interface</dt><dd>Traditional Chinese</dd>
-            <dt>Version</dt><dd>v0.1.8</dd>
+            <dt>Version</dt><dd>v0.1.0</dd>
             
           </dl>
         </aside>
@@ -826,7 +828,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">An independent project with public source code, not affiliated with or endorsed by Shopee, PChome Online Inc. (PChome 24h購物) or Fubon Multimedia Technology (momo購物網, mo店+). All platform names and trademarks belong to their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.</p>
-      <p class="site-footer__updated">Last updated: <time datetime="2026-12-14">December 14, 2026</time> · v0.1.8</p>
+      <p class="site-footer__updated">Last updated: <time datetime="2026-12-14">December 14, 2026</time> · v0.1.0</p>
     </div>
   </div>
 </footer>

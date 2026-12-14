@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>台灣電商消費帳本 | 蝦皮購物、PChome 24h購物、momo購物網訂單記帳與對帳</title>
-<meta name="description" content="免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h購物訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo購物網、mo店+ 開發中。資料只存在瀏覽器。">
+<title>台灣電商消費帳本 | 蝦皮與 PChome 訂單對帳、消費分析及 CSV 匯出</title>
+<meta name="description" content="台灣電商消費帳本 v0.1.0 是免費 Chrome 擴充功能，可將蝦皮購物與 PChome 24h 購物訂單整理成本機帳本，查詢退款與淨支出、匯出對帳 CSV，並以 JSON 備份。momo 購物網與 mo 店+ 功能開發中。">
 <meta name="keywords" content="蝦皮消費紀錄,蝦皮匯出訂單,PChome 訂單匯出,PChome 24h購物消費紀錄,momo 消費紀錄,mo店+,網購記帳,電商記帳,信用卡對帳,對帳 CSV,Chrome 擴充功能">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
 
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <link rel="canonical" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="en" href="https://buybook.stack-base.com/en/">
@@ -33,8 +34,8 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://buybook.stack-base.com/">
-<meta property="og:title" content="台灣電商消費帳本 | 蝦皮購物、PChome 24h購物、momo購物網訂單記帳與對帳">
-<meta property="og:description" content="免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h購物訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo購物網、mo店+ 開發中。資料只存在瀏覽器。">
+<meta property="og:title" content="台灣電商消費帳本 | 蝦皮與 PChome 訂單對帳、消費分析及 CSV 匯出">
+<meta property="og:description" content="台灣電商消費帳本 v0.1.0 是免費 Chrome 擴充功能，可將蝦皮購物與 PChome 24h 購物訂單整理成本機帳本，查詢退款與淨支出、匯出對帳 CSV，並以 JSON 備份。momo 購物網與 mo 店+ 功能開發中。">
 <meta property="og:image" content="https://buybook.stack-base.com/site/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,8 +75,8 @@
       "@type": "WebPage",
       "@id": "https://buybook.stack-base.com/#webpage",
       "url": "https://buybook.stack-base.com/",
-      "name": "台灣電商消費帳本 | 蝦皮購物、PChome 24h購物、momo購物網訂單記帳與對帳",
-      "description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h購物訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo購物網、mo店+ 開發中。資料只存在瀏覽器。",
+      "name": "台灣電商消費帳本 | 蝦皮與 PChome 訂單對帳、消費分析及 CSV 匯出",
+      "description": "台灣電商消費帳本 v0.1.0 是免費 Chrome 擴充功能，可將蝦皮購物與 PChome 24h 購物訂單整理成本機帳本，查詢退款與淨支出、匯出對帳 CSV，並以 JSON 備份。momo 購物網與 mo 店+ 功能開發中。",
       "inLanguage": "zh-Hant-TW",
       "isPartOf": {
         "@id": "https://buybook.stack-base.com/#website"
@@ -104,7 +105,7 @@
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.8",
+      "softwareVersion": "0.1.0",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "跨平台訂單帳本：蝦皮購物（台灣）與 PChome 24h購物；momo購物網、mo店+ 開發中",
@@ -120,7 +121,8 @@
       ],
       "keywords": "蝦皮消費紀錄,蝦皮匯出訂單,PChome 訂單匯出,PChome 24h購物消費紀錄,momo 消費紀錄,mo店+,網購記帳,電商記帳,信用卡對帳,對帳 CSV,Chrome 擴充功能",
       "image": "https://buybook.stack-base.com/site/assets/images/logo.svg",
-      "downloadUrl": "https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip",
+      "downloadUrl": "https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip",
+      "releaseNotes": "https://github.com/bruce-yang-422/buybook/releases/tag/v0.1.0",
       "installUrl": "https://buybook.stack-base.com/#install",
       "offers": {
         "@type": "Offer",
@@ -153,7 +155,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "安裝擴充功能",
-          "text": "下載原始碼並解壓縮。在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。"
+          "text": "解壓縮 buybook-v0.1.0.zip，在 chrome://extensions/ 啟用開發人員模式，點選「載入未封裝項目」，選擇含有 manifest.json 的資料夾。"
         },
         {
           "@type": "HowToStep",
@@ -647,21 +649,21 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>下載原始碼並解壓縮。在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。</div></li>
+          <li><div>解壓縮 buybook-v0.1.0.zip，在 chrome://extensions/ 啟用開發人員模式，點選「載入未封裝項目」，選擇含有 manifest.json 的資料夾。</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">免費下載</h3>
           <p class="install__text">原始碼公開，下載後即可載入使用。也歡迎到 GitHub 查看程式碼、追蹤更新或回報問題。</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下載原始碼</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下載擴充功能 v0.1.0</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/buybook"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>瀏覽器</dt><dd>Google Chrome（Manifest V3）</dd>
             <dt>適用網站</dt><dd>蝦皮購物（台灣）· PChome 24h購物 · momo購物網、mo店+ 開發中</dd>
             <dt>介面語言</dt><dd>繁體中文</dd>
-            <dt>版本</dt><dd>v0.1.8</dd>
+            <dt>版本</dt><dd>v0.1.0</dd>
             
           </dl>
         </aside>
@@ -826,7 +828,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">本工具為個人開發、原始碼公開的專案，與蝦皮購物（Shopee）、PChome 24h購物（網路家庭國際資訊）、momo購物網與 mo店+（富邦媒體科技）皆無隸屬或合作關係。各平台名稱與商標為其權利人所有。回報問題時請先遮蔽訂單編號、地址、電話、取件碼等個人資料。</p>
-      <p class="site-footer__updated">最後更新：<time datetime="2026-12-14">2026 年 12 月 14 日</time>・v0.1.8</p>
+      <p class="site-footer__updated">最後更新：<time datetime="2026-12-14">2026 年 12 月 14 日</time>・v0.1.0</p>
     </div>
   </div>
 </footer>

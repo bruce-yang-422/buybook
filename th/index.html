@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน | คำสั่งซื้อ Shopee ไต้หวัน, PChome 24h購物 และ momo購物網</title>
-<meta name="description" content="ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h購物 ไว้ในบัญชีเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ส่วน momo購物網 และ mo店+ กำลังพัฒนา ข้อมูลอยู่ในเบราว์เซอร์">
+<title>บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน | ตรวจสอบคำสั่งซื้อ Shopee ไต้หวันและ PChome</title>
+<meta name="description" content="บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน v0.1.0 บันทึกคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ใน Chrome ตรวจสอบยอดคืนเงิน ส่งออก CSV และสำรองคำสั่งซื้อเป็น JSON">
 <meta name="keywords" content="ส่งออกประวัติ Shopee,ประวัติการซื้อ Shopee ไต้หวัน,ส่งออกคำสั่งซื้อ PChome 24h購物,momo購物網,บันทึกค่าใช้จ่ายช้อปออนไลน์ไต้หวัน,CSV กระทบยอด,ส่วนขยาย Chrome">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
 
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <link rel="canonical" href="https://buybook.stack-base.com/th/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="en" href="https://buybook.stack-base.com/en/">
@@ -33,8 +34,8 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://buybook.stack-base.com/th/">
-<meta property="og:title" content="บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน | คำสั่งซื้อ Shopee ไต้หวัน, PChome 24h購物 และ momo購物網">
-<meta property="og:description" content="ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h購物 ไว้ในบัญชีเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ส่วน momo購物網 และ mo店+ กำลังพัฒนา ข้อมูลอยู่ในเบราว์เซอร์">
+<meta property="og:title" content="บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน | ตรวจสอบคำสั่งซื้อ Shopee ไต้หวันและ PChome">
+<meta property="og:description" content="บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน v0.1.0 บันทึกคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ใน Chrome ตรวจสอบยอดคืนเงิน ส่งออก CSV และสำรองคำสั่งซื้อเป็น JSON">
 <meta property="og:image" content="https://buybook.stack-base.com/site/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,21 +75,21 @@
       "@type": "WebPage",
       "@id": "https://buybook.stack-base.com/th/#webpage",
       "url": "https://buybook.stack-base.com/th/",
-      "name": "บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน | คำสั่งซื้อ Shopee ไต้หวัน, PChome 24h購物 และ momo購物網",
-      "description": "ส่วนขยาย Chrome ฟรีที่รวมคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h購物 ไว้ในบัญชีเดียว เปรียบเทียบค่าใช้จ่ายแต่ละแพลตฟอร์ม หักเงินคืนเป็นค่าใช้จ่ายสุทธิ และส่งออก CSV กระทบยอดกับไฟล์สำรอง JSON ส่วน momo購物網 และ mo店+ กำลังพัฒนา ข้อมูลอยู่ในเบราว์เซอร์",
+      "name": "บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน | ตรวจสอบคำสั่งซื้อ Shopee ไต้หวันและ PChome",
+      "description": "บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน v0.1.0 บันทึกคำสั่งซื้อ Shopee ไต้หวันและ PChome 24h ไว้ใน Chrome ตรวจสอบยอดคืนเงิน ส่งออก CSV และสำรองคำสั่งซื้อเป็น JSON",
       "inLanguage": "th",
       "isPartOf": {
         "@id": "https://buybook.stack-base.com/#website"
       },
       "about": {
-        "@id": "https://buybook.stack-base.com/th/#app"
+        "@id": "https://buybook.stack-base.com/#app"
       },
       "primaryImageOfPage": "https://buybook.stack-base.com/site/assets/images/og-image.jpg",
       "dateModified": "2026-12-14"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://buybook.stack-base.com/th/#app",
+      "@id": "https://buybook.stack-base.com/#app",
       "name": "บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน",
       "alternateName": [
         "台灣電商消費帳本",
@@ -104,7 +105,7 @@
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.8",
+      "softwareVersion": "0.1.0",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "บัญชีคำสั่งซื้อหลายแพลตฟอร์ม: Shopee ไต้หวันและ PChome 24h購物; momo購物網 และ mo店+ กำลังพัฒนา",
@@ -120,7 +121,8 @@
       ],
       "keywords": "ส่งออกประวัติ Shopee,ประวัติการซื้อ Shopee ไต้หวัน,ส่งออกคำสั่งซื้อ PChome 24h購物,momo購物網,บันทึกค่าใช้จ่ายช้อปออนไลน์ไต้หวัน,CSV กระทบยอด,ส่วนขยาย Chrome",
       "image": "https://buybook.stack-base.com/site/assets/images/logo.svg",
-      "downloadUrl": "https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip",
+      "downloadUrl": "https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip",
+      "releaseNotes": "https://github.com/bruce-yang-422/buybook/releases/tag/v0.1.0",
       "installUrl": "https://buybook.stack-base.com/th/#install",
       "offers": {
         "@type": "Offer",
@@ -153,7 +155,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "ติดตั้งส่วนขยาย",
-          "text": "ดาวน์โหลดและแตกไฟล์ซอร์ส เปิดโหมดนักพัฒนาที่ chrome://extensions/ แล้วโหลดโฟลเดอร์ browser-extension"
+          "text": "แตกไฟล์ buybook-v0.1.0.zip เปิด chrome://extensions/ และเปิดโหมดนักพัฒนา จากนั้นเลือกโหลดส่วนขยายที่แตกไฟล์แล้วและเลือกโฟลเดอร์ที่มี manifest.json"
         },
         {
           "@type": "HowToStep",
@@ -647,21 +649,21 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>ดาวน์โหลดและแตกไฟล์ซอร์ส เปิดโหมดนักพัฒนาที่ chrome://extensions/ แล้วโหลดโฟลเดอร์ browser-extension</div></li>
+          <li><div>แตกไฟล์ buybook-v0.1.0.zip เปิด chrome://extensions/ และเปิดโหมดนักพัฒนา จากนั้นเลือกโหลดส่วนขยายที่แตกไฟล์แล้วและเลือกโฟลเดอร์ที่มี manifest.json</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">ดาวน์โหลดฟรี</h3>
           <p class="install__text">เปิดเผยซอร์สโค้ด ดาวน์โหลดแล้วโหลดใช้งานได้เลย เข้าไปที่ GitHub เพื่ออ่านโค้ด ติดตามอัปเดต หรือแจ้งปัญหา</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ดาวน์โหลดซอร์สโค้ด</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ดาวน์โหลดส่วนขยาย v0.1.0</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/buybook"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>เบราว์เซอร์</dt><dd>Google Chrome (Manifest V3)</dd>
             <dt>เว็บไซต์ที่รองรับ</dt><dd>Shopee ไต้หวัน · PChome 24h購物 · momo購物網 และ mo店+ เร็ว ๆ นี้</dd>
             <dt>หน้าจอ</dt><dd>ภาษาจีนตัวเต็ม</dd>
-            <dt>เวอร์ชัน</dt><dd>v0.1.8</dd>
+            <dt>เวอร์ชัน</dt><dd>v0.1.0</dd>
             
           </dl>
         </aside>
@@ -826,7 +828,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">โปรเจกต์อิสระที่เปิดเผยซอร์สโค้ด ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Shopee, PChome Online Inc. (PChome 24h購物) หรือ Fubon Multimedia Technology (momo購物網, mo店+) ชื่อและเครื่องหมายการค้าของแพลตฟอร์มเป็นของเจ้าของแต่ละราย เมื่อรายงานปัญหา โปรดปิดเลขคำสั่งซื้อ ที่อยู่ เบอร์โทร และรหัสรับสินค้าก่อน</p>
-      <p class="site-footer__updated">อัปเดตล่าสุด: <time datetime="2026-12-14">14 ธันวาคม 2569</time> · v0.1.8</p>
+      <p class="site-footer__updated">อัปเดตล่าสุด: <time datetime="2026-12-14">14 ธันวาคม 2569</time> · v0.1.0</p>
     </div>
   </div>
 </footer>

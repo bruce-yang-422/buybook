@@ -5,11 +5,11 @@
     "og_locale": "id_ID",
     "path": "id/",
     "native_name": "Bahasa Indonesia",
-    "title": "Buku Belanja Online Taiwan | Pesanan Shopee Taiwan, PChome 24h購物, dan momo購物網",
-    "description": "Ekstensi Chrome gratis yang menyatukan pesanan Shopee Taiwan dan PChome 24h購物 dalam satu buku: bandingkan belanja per platform, kurangi refund untuk belanja bersih, serta ekspor CSV rekonsiliasi dan cadangan JSON. momo購物網 dan mo店+ sedang dikembangkan. Data disimpan di browser.",
+    "title": "Buku Belanja Online Taiwan | Rekap pesanan Shopee Taiwan dan PChome",
+    "description": "Rekap pesanan Shopee Taiwan dan PChome 24h di Chrome dengan Buku Belanja Online Taiwan v{version}. Cocokkan pengembalian dana, ekspor CSV, dan cadangkan pesanan sebagai JSON.",
     "keywords": "ekspor riwayat Shopee,riwayat belanja Shopee Taiwan,ekspor pesanan PChome 24h購物,momo購物網,catatan belanja online Taiwan,CSV rekonsiliasi,ekstensi Chrome",
-    "og_title": "Buku Belanja Online Taiwan | Pesanan Shopee Taiwan, PChome 24h購物, dan momo購物網",
-    "og_description": "Ekstensi Chrome gratis yang menyatukan pesanan Shopee Taiwan dan PChome 24h購物 dalam satu buku: bandingkan belanja per platform, kurangi refund untuk belanja bersih, serta ekspor CSV rekonsiliasi dan cadangan JSON. momo購物網 dan mo店+ sedang dikembangkan. Data disimpan di browser.",
+    "og_title": "Buku Belanja Online Taiwan | Rekap pesanan Shopee Taiwan dan PChome",
+    "og_description": "Rekap pesanan Shopee Taiwan dan PChome 24h di Chrome dengan Buku Belanja Online Taiwan v{version}. Cocokkan pengembalian dana, ekspor CSV, dan cadangkan pesanan sebagai JSON.",
     "skip": "Langsung ke konten"
   },
   "brand": {
@@ -270,11 +270,11 @@
     "title": "Siap dalam sekitar satu menit",
     "lead": "Muat langsung ke Chrome. Tanpa Python, tanpa proses build.",
     "steps": [
-      "Unduh dan ekstrak kode sumber. Aktifkan Mode developer di chrome://extensions/ dan muat folder browser-extension."
+      "Ekstrak buybook-v{version}.zip. Buka chrome://extensions/, aktifkan mode developer, lalu muat folder hasil ekstraksi yang berisi manifest.json."
     ],
     "card_title": "Unduh gratis",
     "card_text": "Kode sumber terbuka untuk umum dan siap dimuat. Kunjungi GitHub untuk membaca kode, mengikuti pembaruan, atau melaporkan masalah.",
-    "download": "Unduh kode sumber",
+    "download": "Unduh ekstensi v{version}",
     "meta": [
       {
         "term": "Browser",
@@ -462,7 +462,7 @@
     "steps": [
       {
         "name": "Pasang ekstensi",
-        "text": "Unduh dan ekstrak kode sumber. Aktifkan Mode developer di chrome://extensions/ dan muat folder browser-extension."
+        "text": "Ekstrak buybook-v{version}.zip. Buka chrome://extensions/, aktifkan mode developer, lalu muat folder hasil ekstraksi yang berisi manifest.json."
       },
       {
         "name": "Ambil daftar pesanan",

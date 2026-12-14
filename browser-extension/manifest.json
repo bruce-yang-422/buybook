@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "台灣電商消費帳本",
   "description": "整理台灣常用電商（蝦皮購物、PChome 24h購物）訂單成本機帳本，比較各平台花費、核對退款，匯出對帳 CSV 與備份 JSON。momo購物網、mo店+ 開發中。",
-  "version": "0.1.8",
+  "version": "0.1.0",
   "permissions": ["activeTab", "scripting", "storage", "downloads"],
   "background": {"service_worker": "src/background.js"},
   "icons": {

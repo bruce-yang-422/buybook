@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>台湾电商消费账本 | 虾皮购物、PChome 24h购物、momo购物网订单记账与对账</title>
-<meta name="description" content="免费 Chrome 扩展，把台湾虾皮购物与 PChome 24h购物订单整理成一本账：比较各平台花费、扣除退款算出净支出，导出对账 CSV 与备份 JSON。momo购物网、mo店+ 开发中。数据只存在浏览器。">
+<title>台湾电商消费账本 | 虾皮与 PChome 订单对账、消费分析及 CSV 导出</title>
+<meta name="description" content="台湾电商消费账本 v0.1.0 是免费的 Chrome 扩展程序，可将虾皮购物与 PChome 24h 购物订单整理为本地账本，核对退款与净支出、导出 CSV 并备份 JSON。momo 购物网与 mo 店+ 功能开发中。">
 <meta name="keywords" content="虾皮消费记录,虾皮导出订单,PChome 订单导出,PChome 24h购物,momo购物网,台湾网购记账,电商记账,信用卡对账,对账 CSV,Chrome 扩展">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
 
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <link rel="canonical" href="https://buybook.stack-base.com/zh-hans/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="en" href="https://buybook.stack-base.com/en/">
@@ -33,8 +34,8 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:url" content="https://buybook.stack-base.com/zh-hans/">
-<meta property="og:title" content="台湾电商消费账本 | 虾皮购物、PChome 24h购物、momo购物网订单记账与对账">
-<meta property="og:description" content="免费 Chrome 扩展，把台湾虾皮购物与 PChome 24h购物订单整理成一本账：比较各平台花费、扣除退款算出净支出，导出对账 CSV 与备份 JSON。momo购物网、mo店+ 开发中。数据只存在浏览器。">
+<meta property="og:title" content="台湾电商消费账本 | 虾皮与 PChome 订单对账、消费分析及 CSV 导出">
+<meta property="og:description" content="台湾电商消费账本 v0.1.0 是免费的 Chrome 扩展程序，可将虾皮购物与 PChome 24h 购物订单整理为本地账本，核对退款与净支出、导出 CSV 并备份 JSON。momo 购物网与 mo 店+ 功能开发中。">
 <meta property="og:image" content="https://buybook.stack-base.com/site/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,21 +75,21 @@
       "@type": "WebPage",
       "@id": "https://buybook.stack-base.com/zh-hans/#webpage",
       "url": "https://buybook.stack-base.com/zh-hans/",
-      "name": "台湾电商消费账本 | 虾皮购物、PChome 24h购物、momo购物网订单记账与对账",
-      "description": "免费 Chrome 扩展，把台湾虾皮购物与 PChome 24h购物订单整理成一本账：比较各平台花费、扣除退款算出净支出，导出对账 CSV 与备份 JSON。momo购物网、mo店+ 开发中。数据只存在浏览器。",
+      "name": "台湾电商消费账本 | 虾皮与 PChome 订单对账、消费分析及 CSV 导出",
+      "description": "台湾电商消费账本 v0.1.0 是免费的 Chrome 扩展程序，可将虾皮购物与 PChome 24h 购物订单整理为本地账本，核对退款与净支出、导出 CSV 并备份 JSON。momo 购物网与 mo 店+ 功能开发中。",
       "inLanguage": "zh-Hans",
       "isPartOf": {
         "@id": "https://buybook.stack-base.com/#website"
       },
       "about": {
-        "@id": "https://buybook.stack-base.com/zh-hans/#app"
+        "@id": "https://buybook.stack-base.com/#app"
       },
       "primaryImageOfPage": "https://buybook.stack-base.com/site/assets/images/og-image.jpg",
       "dateModified": "2026-12-14"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://buybook.stack-base.com/zh-hans/#app",
+      "@id": "https://buybook.stack-base.com/#app",
       "name": "台湾电商消费账本",
       "alternateName": [
         "台灣電商消費帳本",
@@ -104,7 +105,7 @@
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.8",
+      "softwareVersion": "0.1.0",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "跨平台订单账本：虾皮购物（台湾）与 PChome 24h购物；momo购物网、mo店+ 开发中",
@@ -120,7 +121,8 @@
       ],
       "keywords": "虾皮消费记录,虾皮导出订单,PChome 订单导出,PChome 24h购物,momo购物网,台湾网购记账,电商记账,信用卡对账,对账 CSV,Chrome 扩展",
       "image": "https://buybook.stack-base.com/site/assets/images/logo.svg",
-      "downloadUrl": "https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip",
+      "downloadUrl": "https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip",
+      "releaseNotes": "https://github.com/bruce-yang-422/buybook/releases/tag/v0.1.0",
       "installUrl": "https://buybook.stack-base.com/zh-hans/#install",
       "offers": {
         "@type": "Offer",
@@ -153,7 +155,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "安装扩展程序",
-          "text": "下载并解压源代码。在 chrome://extensions/ 启用开发者模式，加载 browser-extension 文件夹。"
+          "text": "解压 buybook-v0.1.0.zip，在 chrome://extensions/ 启用开发者模式，点击“加载已解压的扩展程序”，选择包含 manifest.json 的文件夹。"
         },
         {
           "@type": "HowToStep",
@@ -647,21 +649,21 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>下载并解压源代码。在 chrome://extensions/ 启用开发者模式，加载 browser-extension 文件夹。</div></li>
+          <li><div>解压 buybook-v0.1.0.zip，在 chrome://extensions/ 启用开发者模式，点击“加载已解压的扩展程序”，选择包含 manifest.json 的文件夹。</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">免费下载</h3>
           <p class="install__text">源代码公开，下载后即可加载使用。也欢迎到 GitHub 查看代码、关注更新或反馈问题。</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载源代码</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载扩展程序 v0.1.0</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/buybook"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>浏览器</dt><dd>Google Chrome（Manifest V3）</dd>
             <dt>适用网站</dt><dd>虾皮购物 · PChome 24h购物 · momo购物网、mo店+ 开发中</dd>
             <dt>界面语言</dt><dd>繁体中文</dd>
-            <dt>版本</dt><dd>v0.1.8</dd>
+            <dt>版本</dt><dd>v0.1.0</dd>
             
           </dl>
         </aside>
@@ -826,7 +828,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">本工具为个人开发、源代码公开的项目，与虾皮购物（Shopee）、PChome 24h购物（网络家庭国际资讯）、momo购物网与 mo店+（富邦媒体科技）均无隶属或合作关系。各平台名称与商标归其权利人所有。反馈问题时请先遮盖订单编号、地址、电话、取件码等个人信息。</p>
-      <p class="site-footer__updated">最后更新：<time datetime="2026-12-14">2026年12月14日</time>・v0.1.8</p>
+      <p class="site-footer__updated">最后更新：<time datetime="2026-12-14">2026年12月14日</time>・v0.1.0</p>
     </div>
   </div>
 </footer>

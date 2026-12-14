@@ -5,11 +5,11 @@
     "og_locale": "zh_TW",
     "path": "",
     "native_name": "繁體中文",
-    "title": "台灣電商消費帳本 | 蝦皮購物、PChome 24h購物、momo購物網訂單記帳與對帳",
-    "description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h購物訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo購物網、mo店+ 開發中。資料只存在瀏覽器。",
+    "title": "台灣電商消費帳本 | 蝦皮與 PChome 訂單對帳、消費分析及 CSV 匯出",
+    "description": "台灣電商消費帳本 v{version} 是免費 Chrome 擴充功能，可將蝦皮購物與 PChome 24h 購物訂單整理成本機帳本，查詢退款與淨支出、匯出對帳 CSV，並以 JSON 備份。momo 購物網與 mo 店+ 功能開發中。",
     "keywords": "蝦皮消費紀錄,蝦皮匯出訂單,PChome 訂單匯出,PChome 24h購物消費紀錄,momo 消費紀錄,mo店+,網購記帳,電商記帳,信用卡對帳,對帳 CSV,Chrome 擴充功能",
-    "og_title": "台灣電商消費帳本 | 蝦皮購物、PChome 24h購物、momo購物網訂單記帳與對帳",
-    "og_description": "免費 Chrome 擴充功能，把蝦皮購物與 PChome 24h購物訂單整理成一本帳：比較各平台花費、扣除退款算淨支出，匯出對帳 CSV 與備份 JSON。momo購物網、mo店+ 開發中。資料只存在瀏覽器。",
+    "og_title": "台灣電商消費帳本 | 蝦皮與 PChome 訂單對帳、消費分析及 CSV 匯出",
+    "og_description": "台灣電商消費帳本 v{version} 是免費 Chrome 擴充功能，可將蝦皮購物與 PChome 24h 購物訂單整理成本機帳本，查詢退款與淨支出、匯出對帳 CSV，並以 JSON 備份。momo 購物網與 mo 店+ 功能開發中。",
     "skip": "跳到主要內容"
   },
   "brand": {
@@ -270,11 +270,11 @@
     "title": "一分鐘完成安裝",
     "lead": "直接載入 Chrome 即可使用，無需安裝 Python 或執行建置指令。",
     "steps": [
-      "下載原始碼並解壓縮。在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。"
+      "解壓縮 buybook-v{version}.zip，在 chrome://extensions/ 啟用開發人員模式，點選「載入未封裝項目」，選擇含有 manifest.json 的資料夾。"
     ],
     "card_title": "免費下載",
     "card_text": "原始碼公開，下載後即可載入使用。也歡迎到 GitHub 查看程式碼、追蹤更新或回報問題。",
-    "download": "下載原始碼",
+    "download": "下載擴充功能 v{version}",
     "meta": [
       {
         "term": "瀏覽器",
@@ -462,7 +462,7 @@
     "steps": [
       {
         "name": "安裝擴充功能",
-        "text": "下載原始碼並解壓縮。在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。"
+        "text": "解壓縮 buybook-v{version}.zip，在 chrome://extensions/ 啟用開發人員模式，點選「載入未封裝項目」，選擇含有 manifest.json 的資料夾。"
       },
       {
         "name": "採集訂單清單",

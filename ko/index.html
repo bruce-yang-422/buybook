@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>대만 온라인 쇼핑 지출 장부 | Shopee 대만·PChome 24h購物·momo購物網 주문 관리와 대조</title>
-<meta name="description" content="Shopee 대만와 PChome 24h購物 주문을 하나의 장부로 정리하는 무료 Chrome 확장 프로그램. 플랫폼별 지출 비교, 환불을 뺀 순지출 계산, 대조용 CSV와 JSON 백업 내보내기를 지원합니다. momo購物網과 mo店+는 개발 중입니다. 데이터는 브라우저에만 저장됩니다.">
+<title>대만 온라인 쇼핑 지출 장부 | 대만 Shopee·PChome 주문 대조 및 CSV 내보내기</title>
+<meta name="description" content="대만 온라인 쇼핑 지출 장부 v0.1.0은 대만 Shopee와 PChome 24h 주문을 Chrome에 저장하는 무료 확장 프로그램입니다. 환불과 실제 지출을 대조하고 CSV로 내보내거나 JSON으로 백업하세요.">
 <meta name="keywords" content="Shopee 주문 내역 내보내기,Shopee 대만 구매 내역,PChome 24h購物 주문,momo購物網,대만 온라인 쇼핑 가계부,대조 CSV,Chrome 확장 프로그램">
 <meta name="author" content="bruce-yang-422">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#ee4d2d">
 
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <link rel="canonical" href="https://buybook.stack-base.com/ko/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://buybook.stack-base.com/">
 <link rel="alternate" hreflang="en" href="https://buybook.stack-base.com/en/">
@@ -33,8 +34,8 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://buybook.stack-base.com/ko/">
-<meta property="og:title" content="대만 온라인 쇼핑 지출 장부 | Shopee 대만·PChome 24h購物·momo購物網 주문 관리와 대조">
-<meta property="og:description" content="Shopee 대만와 PChome 24h購物 주문을 하나의 장부로 정리하는 무료 Chrome 확장 프로그램. 플랫폼별 지출 비교, 환불을 뺀 순지출 계산, 대조용 CSV와 JSON 백업 내보내기를 지원합니다. momo購物網과 mo店+는 개발 중입니다. 데이터는 브라우저에만 저장됩니다.">
+<meta property="og:title" content="대만 온라인 쇼핑 지출 장부 | 대만 Shopee·PChome 주문 대조 및 CSV 내보내기">
+<meta property="og:description" content="대만 온라인 쇼핑 지출 장부 v0.1.0은 대만 Shopee와 PChome 24h 주문을 Chrome에 저장하는 무료 확장 프로그램입니다. 환불과 실제 지출을 대조하고 CSV로 내보내거나 JSON으로 백업하세요.">
 <meta property="og:image" content="https://buybook.stack-base.com/site/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,21 +75,21 @@
       "@type": "WebPage",
       "@id": "https://buybook.stack-base.com/ko/#webpage",
       "url": "https://buybook.stack-base.com/ko/",
-      "name": "대만 온라인 쇼핑 지출 장부 | Shopee 대만·PChome 24h購物·momo購物網 주문 관리와 대조",
-      "description": "Shopee 대만와 PChome 24h購物 주문을 하나의 장부로 정리하는 무료 Chrome 확장 프로그램. 플랫폼별 지출 비교, 환불을 뺀 순지출 계산, 대조용 CSV와 JSON 백업 내보내기를 지원합니다. momo購物網과 mo店+는 개발 중입니다. 데이터는 브라우저에만 저장됩니다.",
+      "name": "대만 온라인 쇼핑 지출 장부 | 대만 Shopee·PChome 주문 대조 및 CSV 내보내기",
+      "description": "대만 온라인 쇼핑 지출 장부 v0.1.0은 대만 Shopee와 PChome 24h 주문을 Chrome에 저장하는 무료 확장 프로그램입니다. 환불과 실제 지출을 대조하고 CSV로 내보내거나 JSON으로 백업하세요.",
       "inLanguage": "ko",
       "isPartOf": {
         "@id": "https://buybook.stack-base.com/#website"
       },
       "about": {
-        "@id": "https://buybook.stack-base.com/ko/#app"
+        "@id": "https://buybook.stack-base.com/#app"
       },
       "primaryImageOfPage": "https://buybook.stack-base.com/site/assets/images/og-image.jpg",
       "dateModified": "2026-12-14"
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://buybook.stack-base.com/ko/#app",
+      "@id": "https://buybook.stack-base.com/#app",
       "name": "대만 온라인 쇼핑 지출 장부",
       "alternateName": [
         "台灣電商消費帳本",
@@ -104,7 +105,7 @@
       "applicationSubCategory": "Browser extension",
       "operatingSystem": "Windows, macOS, Linux, ChromeOS",
       "browserRequirements": "Google Chrome (Manifest V3)",
-      "softwareVersion": "0.1.8",
+      "softwareVersion": "0.1.0",
       "inLanguage": "zh-Hant-TW",
       "featureList": [
         "멀티 플랫폼 주문 장부: Shopee 대만와 PChome 24h購物, momo購物網과 mo店+는 개발 중",
@@ -120,7 +121,8 @@
       ],
       "keywords": "Shopee 주문 내역 내보내기,Shopee 대만 구매 내역,PChome 24h購物 주문,momo購物網,대만 온라인 쇼핑 가계부,대조 CSV,Chrome 확장 프로그램",
       "image": "https://buybook.stack-base.com/site/assets/images/logo.svg",
-      "downloadUrl": "https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip",
+      "downloadUrl": "https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip",
+      "releaseNotes": "https://github.com/bruce-yang-422/buybook/releases/tag/v0.1.0",
       "installUrl": "https://buybook.stack-base.com/ko/#install",
       "offers": {
         "@type": "Offer",
@@ -153,7 +155,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "확장 프로그램 설치",
-          "text": "소스 코드를 압축 해제한 뒤 chrome://extensions/에서 개발자 모드를 켜고 browser-extension 폴더를 로드하세요."
+          "text": "buybook-v0.1.0.zip의 압축을 풀고 chrome://extensions/에서 개발자 모드를 켭니다. 압축해제된 확장 프로그램을 로드하는 옵션을 선택하고 manifest.json이 들어 있는 폴더를 엽니다."
         },
         {
           "@type": "HowToStep",
@@ -647,21 +649,21 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>소스 코드를 압축 해제한 뒤 chrome://extensions/에서 개발자 모드를 켜고 browser-extension 폴더를 로드하세요.</div></li>
+          <li><div>buybook-v0.1.0.zip의 압축을 풀고 chrome://extensions/에서 개발자 모드를 켭니다. 압축해제된 확장 프로그램을 로드하는 옵션을 선택하고 manifest.json이 들어 있는 폴더를 엽니다.</div></li>
           
         </ol>
         <aside class="install__card reveal">
           <h3 class="install__title">무료 다운로드</h3>
           <p class="install__text">소스 코드가 공개되어 있으며 내려받아 바로 로드할 수 있습니다. 코드 확인, 업데이트 확인, 문제 신고는 GitHub에서 할 수 있습니다.</p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>소스 코드 다운로드</a>
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>확장 프로그램 다운로드 v0.1.0</a>
             <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/buybook"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
           <dl class="install__meta">
             <dt>브라우저</dt><dd>Google Chrome (Manifest V3)</dd>
             <dt>지원 사이트</dt><dd>Shopee 대만 · PChome 24h購物 · momo購物網·mo店+ 개발 중</dd>
             <dt>화면 언어</dt><dd>번체 중국어</dd>
-            <dt>버전</dt><dd>v0.1.8</dd>
+            <dt>버전</dt><dd>v0.1.0</dd>
             
           </dl>
         </aside>
@@ -826,7 +828,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
     </nav>
     <div class="site-footer__bottom">
       <p class="site-footer__legal">개인이 개발하고 소스 코드를 공개한 프로젝트로, Shopee, PChome Online Inc.(PChome 24h購物), 富邦媒體科技(momo購物網, mo店+)와 제휴하거나 승인받은 관계가 아닙니다. 각 플랫폼의 이름과 상표는 해당 권리자에게 있습니다. 문제를 신고할 때는 주문 번호, 주소, 전화번호, 수령 코드 등 개인정보를 가려 주세요.</p>
-      <p class="site-footer__updated">최종 업데이트: <time datetime="2026-12-14">2026년 12월 14일</time> · v0.1.8</p>
+      <p class="site-footer__updated">최종 업데이트: <time datetime="2026-12-14">2026년 12월 14일</time> · v0.1.0</p>
     </div>
   </div>
 </footer>

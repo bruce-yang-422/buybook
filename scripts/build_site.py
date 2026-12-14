@@ -29,7 +29,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site" / "src"
 BASE_URL = "https://buybook.stack-base.com/"
 REPO_URL = "https://github.com/bruce-yang-422/buybook"
-SOURCE_ZIP_URL = REPO_URL + "/archive/refs/heads/main.zip"
 OG_IMAGE = BASE_URL + "site/assets/images/og-image.jpg"
 LOGO = BASE_URL + "site/assets/images/logo.svg"
 
@@ -153,7 +152,7 @@ def page_url(locale: dict) -> str:
     return BASE_URL + locale["meta"]["path"]
 
 
-def build_jsonld(locale: dict, code: str, all_locales: dict) -> str:
+def build_jsonld(locale: dict, code: str, all_locales: dict, release_url: str, zip_url: str) -> str:
     url = page_url(locale)
     names = [all_locales[c]["brand"]["name"] for c in LOCALES if c != code]
     graph = [
@@ -161,16 +160,16 @@ def build_jsonld(locale: dict, code: str, all_locales: dict) -> str:
          "name": all_locales[REFERENCE]["brand"]["name"], "inLanguage": LOCALES},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": plain(locale["meta"]["title"]),
          "description": plain(locale["meta"]["description"]), "inLanguage": code,
-         "isPartOf": {"@id": BASE_URL + "#website"}, "about": {"@id": url + "#app"},
+         "isPartOf": {"@id": BASE_URL + "#website"}, "about": {"@id": BASE_URL + "#app"},
          "primaryImageOfPage": OG_IMAGE, "dateModified": UPDATED.isoformat()},
-        {"@type": "SoftwareApplication", "@id": url + "#app", "name": locale["brand"]["name"],
+        {"@type": "SoftwareApplication", "@id": BASE_URL + "#app", "name": locale["brand"]["name"],
          "alternateName": list(dict.fromkeys(names)), "description": plain(locale["app"]["description"]),
          "applicationCategory": "FinanceApplication", "applicationSubCategory": "Browser extension",
          "operatingSystem": "Windows, macOS, Linux, ChromeOS", "browserRequirements": "Google Chrome (Manifest V3)",
          "softwareVersion": locale["_version"], "inLanguage": "zh-Hant-TW",
          "featureList": [plain(f) for f in locale["app"]["features"]],
          "keywords": plain(locale["meta"]["keywords"]),
-         "image": LOGO, "downloadUrl": SOURCE_ZIP_URL, "installUrl": url + "#install",
+         "image": LOGO, "downloadUrl": zip_url, "releaseNotes": release_url, "installUrl": url + "#install",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
          "author": {"@type": "Person", "name": "bruce-yang-422", "url": "https://github.com/bruce-yang-422"},
          "sameAs": [REPO_URL]},
@@ -223,6 +222,9 @@ def main() -> int:
     sprite = inline_sprite()
     version = json.loads((ROOT / "browser-extension" / "manifest.json").read_text(encoding="utf-8"))["version"]
 
+    release_url = f"{REPO_URL}/releases/tag/v{version}"
+    zip_url = f"{REPO_URL}/releases/download/v{version}/buybook-v{version}.zip"
+
     raw = {c: json.loads((SRC / "locales" / f"{c}.json").read_text(encoding="utf-8")) for c in LOCALES}
     expected = set(shape(raw[REFERENCE]))
     problems = []
@@ -253,13 +255,13 @@ def main() -> int:
             "root": root,
             "page_url": page_url(locale),
             "repo_url": REPO_URL,
-            "zip_url": SOURCE_ZIP_URL,
+            "zip_url": zip_url,
             "og_image": OG_IMAGE,
             "languages": languages,
             "alternates": [{"hreflang": locales[c]["meta"]["hreflang"], "href": page_url(locales[c])} for c in LOCALES]
                           + [{"hreflang": "x-default", "href": BASE_URL}],
             "og_alternates": [locales[c]["meta"]["og_locale"] for c in LOCALES if c != code],
-            "jsonld": build_jsonld(locale, code, locales),
+            "jsonld": build_jsonld(locale, code, locales, release_url, zip_url),
             "sprite": sprite,
         }
         out = ROOT / path / "index.html"

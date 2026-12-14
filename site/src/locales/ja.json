@@ -5,11 +5,11 @@
     "og_locale": "ja_JP",
     "path": "ja/",
     "native_name": "日本語",
-    "title": "台湾EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合",
-    "description": "台湾の Shopee と PChome 24h購物 の注文を一冊の台帳にまとめる無料の Chrome 拡張機能。プラットフォーム別の支出比較、返金を差し引いた純支出、照合用 CSV と JSON バックアップの書き出しに対応。momo購物網と mo店+ は開発中。データはブラウザ内に保存されます。",
+    "title": "台湾EC支出台帳 | 台湾 Shopee・PChome の注文管理と CSV 出力",
+    "description": "台湾EC支出台帳 v{version} は、台湾 Shopee と PChome 24h の注文を Chrome 内に保存する無料拡張機能です。返金と実際の支出を照合し、明細を CSV に出力、注文を JSON にバックアップできます。",
     "keywords": "Shopee 注文履歴 エクスポート,台湾 Shopee 購入履歴,PChome 24h購物 注文,momo購物網,台湾 ネット通販 家計簿,照合 CSV,Chrome 拡張機能",
-    "og_title": "台湾EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合",
-    "og_description": "台湾の Shopee と PChome 24h購物 の注文を一冊の台帳にまとめる無料の Chrome 拡張機能。プラットフォーム別の支出比較、返金を差し引いた純支出、照合用 CSV と JSON バックアップの書き出しに対応。momo購物網と mo店+ は開発中。データはブラウザ内に保存されます。",
+    "og_title": "台湾EC支出台帳 | 台湾 Shopee・PChome の注文管理と CSV 出力",
+    "og_description": "台湾EC支出台帳 v{version} は、台湾 Shopee と PChome 24h の注文を Chrome 内に保存する無料拡張機能です。返金と実際の支出を照合し、明細を CSV に出力、注文を JSON にバックアップできます。",
     "skip": "本文へスキップ"
   },
   "brand": {
@@ -270,11 +270,11 @@
     "title": "1分ほどで導入完了",
     "lead": "Chromeにそのまま読み込むだけ。Pythonもビルドも不要です。",
     "steps": [
-      "ソースコードを解凍し、chrome://extensions/でデベロッパーモードを有効にしてbrowser-extensionフォルダーを読み込みます。"
+      "buybook-v{version}.zip を解凍し、chrome://extensions/ でデベロッパーモードを有効にします。「パッケージ化されていない拡張機能を読み込む」から manifest.json があるフォルダーを選びます。"
     ],
     "card_title": "無料ダウンロード",
     "card_text": "ソースコード公開。ダウンロードしてすぐ読み込めます。コードの確認、更新のチェック、不具合の報告はGitHubへ。",
-    "download": "ソースコードを入手",
+    "download": "拡張機能をダウンロード v{version}",
     "meta": [
       {
         "term": "ブラウザ",
@@ -462,7 +462,7 @@
     "steps": [
       {
         "name": "拡張機能を導入",
-        "text": "ソースコードを解凍し、chrome://extensions/でデベロッパーモードを有効にしてbrowser-extensionフォルダーを読み込みます。"
+        "text": "buybook-v{version}.zip を解凍し、chrome://extensions/ でデベロッパーモードを有効にします。「パッケージ化されていない拡張機能を読み込む」から manifest.json があるフォルダーを選びます。"
       },
       {
         "name": "注文一覧を取得",

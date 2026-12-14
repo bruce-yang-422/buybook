@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://buybook.stack-base.com/"><img src="https://img.shields.io/badge/官網-Website-243074?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
   <a href="https://github.com/bruce-yang-422/buybook"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github" alt="GitHub"></a>
-  <img src="https://img.shields.io/badge/Version-0.1.8-243074?style=flat-square" alt="Version 0.1.8">
+  <img src="https://img.shields.io/badge/Version-0.1.0-243074?style=flat-square" alt="Version 0.1.0">
   <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Manifest V3">
   <img src="https://img.shields.io/badge/Storage-IndexedDB-4B5563?style=flat-square" alt="IndexedDB">
 </p>
@@ -52,14 +52,14 @@
 
 擴充功能採用原生 HTML／CSS／JavaScript 與 Manifest V3，直接載入即可使用，無需安裝 Python 或執行建置指令。
 
-1. 取得專案原始碼：
+1. 準備擴充功能檔案：
    - 下載並解壓縮[主分支原始碼 ZIP](https://github.com/bruce-yang-422/buybook/archive/refs/heads/main.zip)，或執行：
      ```bash
      git clone https://github.com/bruce-yang-422/buybook.git
      ```
-   - 舊版 [v0.1.0 ZIP](https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1) 僅含蝦皮購物功能；多平台版本請以目前原始碼為準。
+   - 也可下載[台灣電商消費帳本 v0.1.0 安裝 ZIP](https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/buybook-v0.1.0.zip) 並解壓縮。
 2. 在 Chrome 開啟 `chrome://extensions/`，啟用右上角的 **開發人員模式**。
-3. 點選 **載入未封裝項目**，選擇專案內的 [`browser-extension/`](./browser-extension/) 資料夾（內含 `manifest.json`）。
+3. 點選 **載入未封裝項目**，選擇專案內的 [`browser-extension/`](./browser-extension/) 資料夾，或發行檔解壓後含有 `manifest.json` 的資料夾。
 4. 從 Chrome 工具列的擴充功能選單釘選並開啟 **台灣電商消費帳本**。
 
 ## 開始使用
