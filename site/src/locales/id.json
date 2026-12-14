@@ -26,16 +26,17 @@
     "platforms": "Platform"
   },
   "hero": {
-    "eyebrow": "Chrome · Shopee Taiwan · PChome 24h購物 · momo購物網 & mo店+ segera hadir",
+    "eyebrow": "Chrome · Shopee Taiwan dan PChome 24h",
     "title": "Pesanan Shopee dan PChome dalam satu buku",
-    "lead": "Ekstensi Chrome gratis yang mengumpulkan pesanan Shopee Taiwan dan PChome 24h購物 di satu dasbor. Bandingkan belanja per platform, kurangi refund untuk belanja bersih, serta ekspor CSV rekonsiliasi dan cadangan JSON. Data tetap di browser Anda.",
+    "lead": "Ekstensi Chrome gratis yang mengumpulkan pesanan Shopee Taiwan dan PChome 24h di satu dasbor. Bandingkan belanja per platform, kurangi refund untuk belanja bersih, serta ekspor CSV rekonsiliasi dan cadangan JSON. Data tetap di browser Anda.",
     "cta_primary": "Pasang gratis",
     "cta_secondary": "Lihat cara kerjanya",
     "notes": [
       "Gratis, kode sumber terbuka untuk umum",
       "Data tetap di browser Anda",
       "Tidak perlu memasang program lain"
-    ]
+    ],
+    "in_development": "Dalam pengembangan: momo dan mo Store+"
   },
   "mock": {
     "aria": "Contoh dasbor: analisis belanja dengan total belanja, jumlah pesanan, grafik batang bulanan, dan pesanan terbaru",
@@ -282,7 +283,7 @@
       },
       {
         "term": "Situs",
-        "desc": "Shopee Taiwan · PChome 24h購物 · momo購物網 & mo店+ segera hadir"
+        "desc": "Shopee Taiwan dan PChome 24h · Dalam pengembangan: momo dan mo Store+"
       },
       {
         "term": "Antarmuka",

@@ -26,16 +26,17 @@
     "platforms": "Platforms"
   },
   "hero": {
-    "eyebrow": "Chrome · Shopee Taiwan · PChome 24h購物 · momo購物網 & mo店+ coming soon",
+    "eyebrow": "Chrome · Shopee Taiwan & PChome 24h",
     "title": "Shopee and PChome orders in one ledger",
-    "lead": "A free Chrome extension that brings your Shopee Taiwan and PChome 24h購物 orders into one dashboard. Compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.",
+    "lead": "A free Chrome extension that brings your Shopee Taiwan and PChome 24h orders into one dashboard. Compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. Data stays in your browser.",
     "cta_primary": "Get it free",
     "cta_secondary": "See how it works",
     "notes": [
       "Free, with public source code",
       "Data stays in your browser",
       "Nothing else to install"
-    ]
+    ],
+    "in_development": "In development: momo & mo Store+"
   },
   "mock": {
     "aria": "Dashboard mockup: spending analysis with total spent, order count, a monthly paid-amount bar chart and recent orders",
@@ -282,7 +283,7 @@
       },
       {
         "term": "Works on",
-        "desc": "Shopee Taiwan · PChome 24h購物 · momo購物網 & mo店+ coming soon"
+        "desc": "Shopee Taiwan & PChome 24h · In development: momo & mo Store+"
       },
       {
         "term": "Interface",

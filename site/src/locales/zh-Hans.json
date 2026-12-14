@@ -26,7 +26,7 @@
     "platforms": "支持平台"
   },
   "hero": {
-    "eyebrow": "Chrome · 虾皮购物 · PChome 24h购物 · momo购物网、mo店+ 开发中",
+    "eyebrow": "Chrome · 台湾虾皮、PChome 24h 购物",
     "title": "虾皮、PChome 网购订单，整理成一本账",
     "lead": "免费 Chrome 扩展。把台湾虾皮购物与 PChome 24h购物的订单集中到同一个后台，比较各平台花费、扣除退款算出净支出，并导出对账 CSV 和备份 JSON。数据只存在你的浏览器。",
     "cta_primary": "免费安装",
@@ -35,7 +35,8 @@
       "免费、源代码公开",
       "数据只保存在你的浏览器",
       "无需安装其他软件"
-    ]
+    ],
+    "in_development": "开发中：momo 购物网、mo店+"
   },
   "mock": {
     "aria": "管理后台示意画面：消费分析显示消费金额、订单数、每月实付趋势柱状图及最近订单",
@@ -282,7 +283,7 @@
       },
       {
         "term": "适用网站",
-        "desc": "虾皮购物 · PChome 24h购物 · momo购物网、mo店+ 开发中"
+        "desc": "台湾虾皮、PChome 24h 购物 · 开发中：momo 购物网、mo店+"
       },
       {
         "term": "界面语言",

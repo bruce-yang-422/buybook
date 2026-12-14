@@ -17,11 +17,11 @@
 .hero__grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
 .hero__grid > * { min-width: 0; }
 .hero__eyebrow {
-  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; padding: 6px 14px;
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; max-width: 100%; margin-bottom: 22px; padding: 6px 14px;
   border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
   color: var(--brand-ink); font-size: .88rem; font-weight: 600;
 }
-.hero__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.hero__supported::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--green); }
 .hero__title { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 900; }
 :lang(en) .hero__title { font-size: clamp(2rem, 4.2vw, 3.1rem); letter-spacing: -.01em; }
 .hero__highlight { position: relative; color: var(--brand); white-space: nowrap; }

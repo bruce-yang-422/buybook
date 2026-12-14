@@ -26,7 +26,7 @@
     "platforms": "支援平台"
   },
   "hero": {
-    "eyebrow": "Chrome · 蝦皮購物 · PChome 24h購物 · momo購物網、mo店+ 開發中",
+    "eyebrow": "Chrome · 蝦皮台灣、PChome 24h 購物",
     "title": "蝦皮、PChome 網購訂單，整理成一本帳",
     "lead": "免費 Chrome 擴充功能。把蝦皮購物與 PChome 24h購物的訂單集中到同一個後台，比較各平台花費、扣除退款算出淨支出，並匯出對帳 CSV 和備份 JSON。資料只存在你的瀏覽器。",
     "cta_primary": "免費安裝",
@@ -35,7 +35,8 @@
       "免費、原始碼公開",
       "資料只存在你的瀏覽器",
       "不需安裝其他程式"
-    ]
+    ],
+    "in_development": "開發中：momo 購物網、mo店+"
   },
   "mock": {
     "aria": "管理後台示意畫面：消費分析顯示消費金額、訂單數、每月實付趨勢長條圖及最近訂單",
@@ -282,7 +283,7 @@
       },
       {
         "term": "適用網站",
-        "desc": "蝦皮購物（台灣）· PChome 24h購物 · momo購物網、mo店+ 開發中"
+        "desc": "蝦皮台灣、PChome 24h 購物 · 開發中：momo 購物網、mo店+"
       },
       {
         "term": "介面語言",

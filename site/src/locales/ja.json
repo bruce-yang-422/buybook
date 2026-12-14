@@ -26,16 +26,17 @@
     "platforms": "対応サイト"
   },
   "hero": {
-    "eyebrow": "Chrome · Shopee 台湾 · PChome 24h購物 · momo購物網・mo店+ 開発中",
+    "eyebrow": "Chrome · 台湾Shopee・PChome 24h に対応",
     "title": "Shopee と PChome の注文を一冊の台帳に",
-    "lead": "台湾の Shopee と PChome 24h購物 の注文を一つの管理画面に集める無料の Chrome 拡張機能。サイト別の支出を比較し、返金を差し引いた純支出を計算、照合用 CSV と JSON バックアップを書き出せます。データはブラウザの中だけに保存されます。",
+    "lead": "台湾の Shopee と PChome 24h の注文を一つの管理画面に集める無料の Chrome 拡張機能。サイト別の支出を比較し、返金を差し引いた純支出を計算、照合用 CSV と JSON バックアップを書き出せます。データはブラウザの中だけに保存されます。",
     "cta_primary": "無料で導入",
     "cta_secondary": "使い方を見る",
     "notes": [
       "無料・ソースコード公開",
       "データはブラウザ内だけに保存",
       "ほかのソフトのインストール不要"
-    ]
+    ],
+    "in_development": "開発中：momo・mo Store+"
   },
   "mock": {
     "aria": "管理画面のイメージ：支出分析に支出額、注文数、月別支払額の棒グラフ、最近の注文を表示",
@@ -282,7 +283,7 @@
       },
       {
         "term": "対応サイト",
-        "desc": "Shopee 台湾 · PChome 24h購物 · momo購物網・mo店+ 開発中"
+        "desc": "台湾Shopee・PChome 24h に対応 · 開発中：momo・mo Store+"
       },
       {
         "term": "画面の言語",

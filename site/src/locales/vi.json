@@ -26,16 +26,17 @@
     "platforms": "Nền tảng"
   },
   "hero": {
-    "eyebrow": "Chrome · Shopee Đài Loan · PChome 24h購物 · momo購物網 & mo店+ sắp có",
+    "eyebrow": "Chrome · Shopee Đài Loan và PChome 24h",
     "title": "Đơn Shopee và PChome trong một cuốn sổ",
-    "lead": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một bảng điều khiển. So sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. Dữ liệu ở lại trong trình duyệt của bạn.",
+    "lead": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h vào một bảng điều khiển. So sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. Dữ liệu ở lại trong trình duyệt của bạn.",
     "cta_primary": "Cài miễn phí",
     "cta_secondary": "Xem cách hoạt động",
     "notes": [
       "Miễn phí, mã nguồn công khai",
       "Dữ liệu chỉ nằm trong trình duyệt",
       "Không cần cài thêm phần mềm"
-    ]
+    ],
+    "in_development": "Đang phát triển: momo và mo Store+"
   },
   "mock": {
     "aria": "Minh họa bảng điều khiển: phân tích chi tiêu với tổng chi, số đơn, biểu đồ cột theo tháng và đơn gần đây",
@@ -282,7 +283,7 @@
       },
       {
         "term": "Trang web hỗ trợ",
-        "desc": "Shopee Đài Loan · PChome 24h購物 · momo購物網 & mo店+ sắp có"
+        "desc": "Shopee Đài Loan và PChome 24h · Đang phát triển: momo và mo Store+"
       },
       {
         "term": "Giao diện",
