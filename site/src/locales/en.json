@@ -5,15 +5,15 @@
     "og_locale": "en_US",
     "path": "en/",
     "native_name": "English",
-    "title": "E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking",
+    "title": "Taiwan E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking",
     "description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.",
     "keywords": "Shopee order history export,Shopee Taiwan purchase history,PChome 24h購物 order export,momo購物網,Taiwan online shopping expense tracker,order reconciliation CSV,credit card reconciliation,Chrome extension",
-    "og_title": "E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking",
+    "og_title": "Taiwan E-commerce Expense Ledger | Shopee Taiwan, PChome 24h購物 and momo購物網 order tracking",
     "og_description": "A free Chrome extension that turns your Shopee Taiwan and PChome 24h購物 orders into one ledger: compare spending by platform, subtract refunds for net spending, and export reconciliation CSVs and JSON backups. momo購物網 and mo店+ are in development. Data stays in your browser.",
     "skip": "Skip to content"
   },
   "brand": {
-    "name": "E-commerce Expense Ledger"
+    "name": "Taiwan E-commerce Expense Ledger"
   },
   "nav": {
     "label": "Main",
@@ -39,7 +39,7 @@
   },
   "mock": {
     "aria": "Dashboard mockup: spending analysis with total spent, order count, a monthly paid-amount bar chart and recent orders",
-    "window": "E-commerce Expense Ledger",
+    "window": "Taiwan E-commerce Expense Ledger",
     "tabs": [
       "Spending",
       "Reconcile",
@@ -298,11 +298,11 @@
     "kicker": "A better way",
     "title": "Skip the screenshots and copying",
     "lead": "Each site's order pages work for checking one order. For budgeting or reconciling across sites, the extension saves the searching and copying.",
-    "caption": "Organizing online shopping orders by hand compared with E-commerce Expense Ledger",
+    "caption": "Organizing online shopping orders by hand compared with Taiwan E-commerce Expense Ledger",
     "head": [
       "Task",
       "Screenshots by hand",
-      "E-commerce Expense Ledger"
+      "Taiwan E-commerce Expense Ledger"
     ],
     "rows": [
       {
@@ -338,7 +338,7 @@
     "items": [
       {
         "q": "Can I export my Shopee purchase history?",
-        "a": "Shopee doesn't offer buyers a download of their purchase history. With E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON.",
+        "a": "Shopee doesn't offer buyers a download of their purchase history. With Taiwan E-commerce Expense Ledger you can export it as a reconciliation CSV (one row per item) and an order backup JSON.",
         "cat": "platforms"
       },
       {
@@ -397,13 +397,13 @@
         "cat": "privacy"
       },
       {
-        "q": "Does it work with other Shopee countries or browsers?",
-        "a": "It currently supports Shopee Taiwan and PChome 24h購物 in Chrome, with momo購物網 and mo店+ in development. Shopee in other countries and other browsers are not supported yet.",
+        "q": "Does it support international shopping sites, other countries' platforms, or other browsers?",
+        "a": "No. This project focuses exclusively on major e-commerce platforms in Taiwan, with no plans to expand to international shopping sites or other countries' local platforms. It currently supports Shopee Taiwan and PChome 24h購物 in Chrome, with momo購物網 and mo店+ in development; browsers other than Chrome are not supported.",
         "cat": "platforms"
       },
       {
         "q": "Is it free?",
-        "a": "Yes. E-commerce Expense Ledger is free, and its source code is public on GitHub.",
+        "a": "Yes. Taiwan E-commerce Expense Ledger is free, and its source code is public on GitHub.",
         "cat": "privacy"
       }
     ],
@@ -458,7 +458,7 @@
   },
   "howto": {
     "name": "How to export Shopee and PChome 24h購物 purchase history",
-    "description": "Use the E-commerce Expense Ledger Chrome extension to turn Shopee Taiwan and PChome 24h購物 purchase history into a reconciliation CSV.",
+    "description": "Use the Taiwan E-commerce Expense Ledger Chrome extension to turn Shopee Taiwan and PChome 24h購物 purchase history into a reconciliation CSV.",
     "steps": [
       {
         "name": "Install the extension",
@@ -481,9 +481,9 @@
   "legal": {
     "home": "Home",
     "privacy_title": "Privacy Policy and Terms of Use",
-    "privacy_description": "Privacy Policy and Terms of Use for the E-commerce Expense Ledger Chrome extension and website. Order data stays in your browser; the developer collects no personal data.",
+    "privacy_description": "Privacy Policy and Terms of Use for the Taiwan E-commerce Expense Ledger Chrome extension and website. Order data stays in your browser; the developer collects no personal data.",
     "credits_title": "Credits and Trademarks",
-    "credits_description": "Sources, licenses and trademark notices for the platform logos and assets used by E-commerce Expense Ledger: Shopee, PChome 24h購物, momo購物網 and mo店+.",
+    "credits_description": "Sources, licenses and trademark notices for the platform logos and assets used by Taiwan E-commerce Expense Ledger: Shopee, PChome 24h購物, momo購物網 and mo店+.",
     "nav_privacy": "Privacy",
     "nav_terms": "Terms",
     "nav_platforms": "Logos",

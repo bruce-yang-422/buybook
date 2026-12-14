@@ -1,4 +1,4 @@
-# 電商消費帳本 | E-commerce Expense Ledger
+# 台灣電商消費帳本 | Taiwan E-commerce Expense Ledger
 
 > 免費、原始碼公開的 Chrome 擴充功能。把台灣電商的訂單整理成瀏覽器本機帳本，提供跨平台消費分析、訂單對帳、對帳 CSV 與 JSON 備份。已支援蝦皮購物（台灣）與 PChome 24h購物；momo購物網與 mo店+ 開發中。
 
@@ -13,7 +13,7 @@
 | momo購物網 | 開發中 In development | 目前只能匯出原始攔截資料供開發測試，不計入統計與 CSV |
 | mo店+ | 開發中 In development | 同上 |
 
-不支援其他國家的蝦皮，也不支援 Chrome 以外的瀏覽器。Shopee outside Taiwan and browsers other than Chrome are not supported.
+本專案僅針對台灣常用電商平台開發，沒有擴展至國際購物網站或其他國家在地網站的計畫，亦不支援 Chrome 以外的瀏覽器。This project focuses exclusively on major e-commerce platforms in Taiwan, with no plans to expand to international shopping sites or other countries' local platforms; browsers other than Chrome are not supported.
 
 ## 重點事實 Key facts
 

@@ -34,7 +34,7 @@ OG_IMAGE = BASE_URL + "site/assets/images/og-image.jpg"
 LOGO = BASE_URL + "site/assets/images/logo.svg"
 
 # 最後更新日期：改版時調整。
-UPDATED = dt.date(2026, 12, 13)
+UPDATED = dt.date(2026, 12, 14)
 
 # 語系順序即語系選單順序。第一個為預設語系（根目錄、x-default）。
 LOCALES = ["zh-Hant-TW", "en", "id", "vi", "th", "ja", "ko", "zh-Hans"]

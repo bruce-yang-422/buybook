@@ -5,15 +5,15 @@
     "og_locale": "ja_JP",
     "path": "ja/",
     "native_name": "日本語",
-    "title": "EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合",
+    "title": "台湾EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合",
     "description": "台湾の Shopee と PChome 24h購物 の注文を一冊の台帳にまとめる無料の Chrome 拡張機能。プラットフォーム別の支出比較、返金を差し引いた純支出、照合用 CSV と JSON バックアップの書き出しに対応。momo購物網と mo店+ は開発中。データはブラウザ内に保存されます。",
     "keywords": "Shopee 注文履歴 エクスポート,台湾 Shopee 購入履歴,PChome 24h購物 注文,momo購物網,台湾 ネット通販 家計簿,照合 CSV,Chrome 拡張機能",
-    "og_title": "EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合",
+    "og_title": "台湾EC支出台帳 | 台湾 Shopee・PChome 24h購物・momo購物網の注文管理と照合",
     "og_description": "台湾の Shopee と PChome 24h購物 の注文を一冊の台帳にまとめる無料の Chrome 拡張機能。プラットフォーム別の支出比較、返金を差し引いた純支出、照合用 CSV と JSON バックアップの書き出しに対応。momo購物網と mo店+ は開発中。データはブラウザ内に保存されます。",
     "skip": "本文へスキップ"
   },
   "brand": {
-    "name": "EC支出台帳"
+    "name": "台湾EC支出台帳"
   },
   "nav": {
     "label": "メインメニュー",
@@ -39,7 +39,7 @@
   },
   "mock": {
     "aria": "管理画面のイメージ：支出分析に支出額、注文数、月別支払額の棒グラフ、最近の注文を表示",
-    "window": "EC支出台帳",
+    "window": "台湾EC支出台帳",
     "tabs": [
       "支出分析",
       "注文照合",
@@ -298,11 +298,11 @@
     "kicker": "もっと手軽に",
     "title": "スクショと書き写しは、もう必要ありません",
     "lead": "各サイトの注文ページは1件ずつ確認するのに向いています。サイトをまたいで記帳や照合をするなら、拡張機能で探す手間と書き写す手間を省けます。",
-    "caption": "EC の注文を手作業で整理する場合と EC支出台帳を使う場合の比較",
+    "caption": "EC の注文を手作業で整理する場合と 台湾EC支出台帳を使う場合の比較",
     "head": [
       "やりたいこと",
       "手作業のスクショ",
-      "EC支出台帳"
+      "台湾EC支出台帳"
     ],
     "rows": [
       {
@@ -338,7 +338,7 @@
     "items": [
       {
         "q": "Shopee の購入履歴を書き出せますか？",
-        "a": "Shopee には購入者向けの履歴ダウンロードがありません。EC支出台帳を使えば、照合用 CSV（商品ごとに1行）と注文バックアップ JSON として書き出せます。",
+        "a": "Shopee には購入者向けの履歴ダウンロードがありません。台湾EC支出台帳を使えば、照合用 CSV（商品ごとに1行）と注文バックアップ JSON として書き出せます。",
         "cat": "platforms"
       },
       {
@@ -397,13 +397,13 @@
         "cat": "privacy"
       },
       {
-        "q": "他の国の Shopee や他のブラウザに対応していますか？",
-        "a": "現在は Chrome 上の Shopee 台湾と PChome 24h購物 に対応し、momo購物網と mo店+ は開発中です。他の国の Shopee や他のブラウザは未対応です。",
+        "q": "海外通販サイトや他国のローカルサイト、他のブラウザに対応していますか？",
+        "a": "非対応です。本プロジェクトは台湾でよく使われる EC サイトのみを対象としており、国際通販サイトや他国のローカルサイトへ拡大する予定はありません。現在は Chrome 上の Shopee 台湾と PChome 24h購物 に対応し、momo購物網と mo店+ は開発中です。Chrome 以外のブラウザにも対応していません。",
         "cat": "platforms"
       },
       {
         "q": "料金はかかりますか？",
-        "a": "かかりません。EC支出台帳は無料で、ソースコードは GitHub で公開されています。",
+        "a": "かかりません。台湾EC支出台帳は無料で、ソースコードは GitHub で公開されています。",
         "cat": "privacy"
       }
     ],
@@ -458,7 +458,7 @@
   },
   "howto": {
     "name": "Shopee と PChome 24h購物 の購入履歴を書き出す方法",
-    "description": "EC支出台帳の Chrome 拡張機能で、台湾の Shopee と PChome 24h購物 の購入履歴を照合用 CSV にまとめます。",
+    "description": "台湾EC支出台帳の Chrome 拡張機能で、台湾の Shopee と PChome 24h購物 の購入履歴を照合用 CSV にまとめます。",
     "steps": [
       {
         "name": "拡張機能を導入",
@@ -481,9 +481,9 @@
   "legal": {
     "home": "ホーム",
     "privacy_title": "プライバシーポリシーと利用規約",
-    "privacy_description": "EC支出台帳の Chrome 拡張機能とサイトのプライバシーポリシーと利用規約。注文データはブラウザ内に保存され、開発者は個人データを収集しません。",
+    "privacy_description": "台湾EC支出台帳の Chrome 拡張機能とサイトのプライバシーポリシーと利用規約。注文データはブラウザ内に保存され、開発者は個人データを収集しません。",
     "credits_title": "クレジットと商標",
-    "credits_description": "EC支出台帳で使用している各サイトのロゴと素材の出典、ライセンス、商標表示：Shopee、PChome 24h購物、momo購物網、mo店+。",
+    "credits_description": "台湾EC支出台帳で使用している各サイトのロゴと素材の出典、ライセンス、商標表示：Shopee、PChome 24h購物、momo購物網、mo店+。",
     "nav_privacy": "プライバシー",
     "nav_terms": "利用規約",
     "nav_platforms": "ロゴ",

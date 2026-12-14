@@ -5,15 +5,15 @@
     "og_locale": "vi_VN",
     "path": "vi/",
     "native_name": "Tiếng Việt",
-    "title": "Sổ chi tiêu mua sắm | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網",
+    "title": "Sổ chi tiêu mua sắm Đài Loan | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網",
     "description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo購物網 và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
     "keywords": "xuất lịch sử Shopee,lịch sử mua hàng Shopee Đài Loan,xuất đơn PChome 24h購物,momo購物網,ghi chép chi tiêu mua sắm online Đài Loan,CSV đối soát,tiện ích Chrome",
-    "og_title": "Sổ chi tiêu mua sắm | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網",
+    "og_title": "Sổ chi tiêu mua sắm Đài Loan | Đơn Shopee Đài Loan, PChome 24h購物 và momo購物網",
     "og_description": "Tiện ích Chrome miễn phí gom đơn Shopee Đài Loan và PChome 24h購物 vào một sổ: so sánh chi tiêu theo nền tảng, trừ hoàn tiền để ra chi tiêu ròng, xuất CSV đối soát và bản sao lưu JSON. momo購物網 và mo店+ đang được phát triển. Dữ liệu ở lại trong trình duyệt.",
     "skip": "Bỏ qua đến nội dung chính"
   },
   "brand": {
-    "name": "Sổ chi tiêu mua sắm"
+    "name": "Sổ chi tiêu mua sắm Đài Loan"
   },
   "nav": {
     "label": "Điều hướng chính",
@@ -39,7 +39,7 @@
   },
   "mock": {
     "aria": "Minh họa bảng điều khiển: phân tích chi tiêu với tổng chi, số đơn, biểu đồ cột theo tháng và đơn gần đây",
-    "window": "Sổ chi tiêu mua sắm",
+    "window": "Sổ chi tiêu mua sắm Đài Loan",
     "tabs": [
       "Phân tích",
       "Đối soát",
@@ -298,11 +298,11 @@
     "kicker": "Cách làm nhẹ nhàng hơn",
     "title": "Không còn chụp màn hình và chép tay",
     "lead": "Trang đơn hàng của từng trang phù hợp để xem một đơn. Khi cần ghi sổ hay đối soát nhiều trang, tiện ích giúp bạn khỏi tìm và chép tay.",
-    "caption": "So sánh sắp xếp đơn mua sắm online thủ công với Sổ chi tiêu mua sắm",
+    "caption": "So sánh sắp xếp đơn mua sắm online thủ công với Sổ chi tiêu mua sắm Đài Loan",
     "head": [
       "Nhu cầu",
       "Chụp màn hình thủ công",
-      "Sổ chi tiêu mua sắm"
+      "Sổ chi tiêu mua sắm Đài Loan"
     ],
     "rows": [
       {
@@ -338,7 +338,7 @@
     "items": [
       {
         "q": "Có xuất được lịch sử mua hàng Shopee không?",
-        "a": "Shopee không cho người mua tải lịch sử mua hàng. Với Sổ chi tiêu mua sắm, bạn có thể xuất thành CSV đối soát (mỗi sản phẩm một dòng) và bản sao lưu JSON.",
+        "a": "Shopee không cho người mua tải lịch sử mua hàng. Với Sổ chi tiêu mua sắm Đài Loan, bạn có thể xuất thành CSV đối soát (mỗi sản phẩm một dòng) và bản sao lưu JSON.",
         "cat": "platforms"
       },
       {
@@ -397,13 +397,13 @@
         "cat": "privacy"
       },
       {
-        "q": "Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?",
-        "a": "Hiện hỗ trợ Shopee Đài Loan và PChome 24h購物 trên Chrome, momo購物網 và mo店+ đang phát triển. Shopee các nước khác và trình duyệt khác chưa được hỗ trợ.",
+        "q": "Có hỗ trợ trang mua sắm quốc tế, nền tảng nước khác hay trình duyệt khác không?",
+        "a": "Không. Dự án này chỉ tập trung vào các nền tảng thương mại điện tử phổ biến tại Đài Loan và không có kế hoạch mở rộng sang trang mua sắm quốc tế hay nền tảng địa phương của quốc gia khác. Hiện hỗ trợ Shopee Đài Loan và PChome 24h購物 trên Chrome, momo購物網 và mo店+ đang phát triển; không hỗ trợ trình duyệt ngoài Chrome.",
         "cat": "platforms"
       },
       {
         "q": "Có mất phí không?",
-        "a": "Không. Sổ chi tiêu mua sắm miễn phí và mã nguồn được công khai trên GitHub.",
+        "a": "Không. Sổ chi tiêu mua sắm Đài Loan miễn phí và mã nguồn được công khai trên GitHub.",
         "cat": "privacy"
       }
     ],
@@ -458,7 +458,7 @@
   },
   "howto": {
     "name": "Cách xuất lịch sử mua hàng Shopee và PChome 24h購物",
-    "description": "Dùng tiện ích Chrome Sổ chi tiêu mua sắm để chuyển lịch sử mua hàng Shopee Đài Loan và PChome 24h購物 thành CSV đối soát.",
+    "description": "Dùng tiện ích Chrome Sổ chi tiêu mua sắm Đài Loan để chuyển lịch sử mua hàng Shopee Đài Loan và PChome 24h購物 thành CSV đối soát.",
     "steps": [
       {
         "name": "Cài tiện ích",
@@ -481,9 +481,9 @@
   "legal": {
     "home": "Trang chủ",
     "privacy_title": "Chính sách quyền riêng tư và Điều khoản sử dụng",
-    "privacy_description": "Chính sách quyền riêng tư và Điều khoản sử dụng của tiện ích Chrome và trang web Sổ chi tiêu mua sắm. Dữ liệu đơn hàng ở lại trong trình duyệt; nhà phát triển không thu thập dữ liệu cá nhân.",
+    "privacy_description": "Chính sách quyền riêng tư và Điều khoản sử dụng của tiện ích Chrome và trang web Sổ chi tiêu mua sắm Đài Loan. Dữ liệu đơn hàng ở lại trong trình duyệt; nhà phát triển không thu thập dữ liệu cá nhân.",
     "credits_title": "Ghi công và Nhãn hiệu",
-    "credits_description": "Nguồn, giấy phép và thông báo nhãn hiệu cho logo nền tảng và tài nguyên của Sổ chi tiêu mua sắm: Shopee, PChome 24h購物, momo購物網 và mo店+.",
+    "credits_description": "Nguồn, giấy phép và thông báo nhãn hiệu cho logo nền tảng và tài nguyên của Sổ chi tiêu mua sắm Đài Loan: Shopee, PChome 24h購物, momo購物網 và mo店+.",
     "nav_privacy": "Quyền riêng tư",
     "nav_terms": "Điều khoản",
     "nav_platforms": "Logo",

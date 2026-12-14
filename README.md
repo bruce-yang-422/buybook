@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./docs/assets/readme-banner.png" width="100%" alt="電商消費帳本：跨平台記帳、訂單對帳與 CSV 匯出">
+  <img src="./docs/assets/readme-banner.png" width="100%" alt="台灣電商消費帳本：跨平台記帳、訂單對帳與 CSV 匯出">
 </p>
 
-<h1 align="center">電商消費帳本</h1>
+<h1 align="center">台灣電商消費帳本</h1>
 
 <p align="center">
   <a href="https://buybook.stack-base.com/"><img src="https://img.shields.io/badge/官網-Website-243074?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
@@ -24,7 +24,7 @@
   <a href="https://buybook.stack-base.com/zh-hans/">简体中文</a>
 </p>
 
-**電商消費帳本**是一款免費、原始碼公開的 Google Chrome（Manifest V3）擴充功能，能將台灣常用電商平台的購買紀錄整理成可搜尋的瀏覽器本機帳本。管理後台提供 **消費分析（BI 視覺統計）**、**訂單對帳（ERP 明細表格）** 與 **匯出與備份（CSV／JSON）** 三個視圖，方便日常記帳與核對信用卡帳單。
+**台灣電商消費帳本**是一款免費、原始碼公開的 Google Chrome（Manifest V3）擴充功能，能將台灣常用電商平台的購買紀錄整理成可搜尋的瀏覽器本機帳本。管理後台提供 **消費分析（BI 視覺統計）**、**訂單對帳（ERP 明細表格）** 與 **匯出與備份（CSV／JSON）** 三個視圖，方便日常記帳與核對信用卡帳單。
 
 ## 支援平台
 
@@ -36,11 +36,11 @@
 | mo店+ | 🚧 開發中 | 與 momo購物網共用開發中流程，尚不計入統計與 CSV |
 
 > [!NOTE]
-> 目前僅支援 Google Chrome 上的台灣站點（`shopee.tw`、`24h.pchome.com.tw`），尚未支援其他國家的蝦皮或其他瀏覽器。
+> 本專案僅針對台灣常用電商平台開發，沒有擴展至國際購物網站或其他國家在地網站的計畫。目前僅支援 Google Chrome 上的台灣站點（`shopee.tw`、`24h.pchome.com.tw`），亦不支援 Chrome 以外的瀏覽器。
 
 ## 為什麼需要這個工具
 
-台灣主要電商的買家端都沒有提供「下載消費紀錄」功能。當帳單出現一筆「蝦皮購物」或「PChome」扣款，或想統計每月網購開銷時，手動截圖與抄寫既費時又容易出錯。電商消費帳本針對這些痛點設計：
+台灣主要電商的買家端都沒有提供「下載消費紀錄」功能。當帳單出現一筆「蝦皮購物」或「PChome」扣款，或想統計每月網購開銷時，手動截圖與抄寫既費時又容易出錯。台灣電商消費帳本針對這些痛點設計：
 
 - **跨平台集中對帳**：將蝦皮與 PChome 訂單整合到同一本帳，可依平台、日期、商品名稱、賣場、付款方式或發票號碼快速搜尋。
 - **整單實付只算一次**：統計與 CSV 皆以整筆訂單的實付金額為準，同一筆訂單即使包含多項商品或多個包裹也不會重複加總；運費、優惠券與蝦幣僅作為差額明細參考。
@@ -60,7 +60,7 @@
    - 舊版 [v0.1.0 ZIP](https://github.com/bruce-yang-422/buybook/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1) 僅含蝦皮購物功能；多平台版本請以目前原始碼為準。
 2. 在 Chrome 開啟 `chrome://extensions/`，啟用右上角的 **開發人員模式**。
 3. 點選 **載入未封裝項目**，選擇專案內的 [`browser-extension/`](./browser-extension/) 資料夾（內含 `manifest.json`）。
-4. 從 Chrome 工具列的擴充功能選單釘選並開啟 **電商消費帳本**。
+4. 從 Chrome 工具列的擴充功能選單釘選並開啟 **台灣電商消費帳本**。
 
 ## 開始使用
 
@@ -170,6 +170,6 @@ Get-ChildItem -LiteralPath dist -Recurse -Filter *.js | ForEach-Object {
 
 ## 維護者、授權與聲明
 
-- **維護者**：本專案由 [@bruce-yang-422](https://github.com/bruce-yang-422) 個人開發與維護。歡迎透過 [GitHub Issues](https://github.com/bruce-yang-422/buybook/issues) 提出問題回報或討論新平台支援（欲協助整理新平台欄位映射可參考[新平台加入檢查表](./docs/平台攔截參數地圖.md#新平台加入檢查表)）。
+- **維護者**：本專案由 [@bruce-yang-422](https://github.com/bruce-yang-422) 個人開發與維護。歡迎透過 [GitHub Issues](https://github.com/bruce-yang-422/buybook/issues) 提出問題回報或討論台灣電商平台支援（欲協助整理台灣平台欄位映射可參考[新平台加入檢查表](./docs/平台攔截參數地圖.md#新平台加入檢查表)）。
 - **授權說明**：本儲存庫原始碼公開供檢視與個人在自己的瀏覽器使用，目前尚未附加開源授權條款。如需重新散布、修改後發布或商業使用，請先透過 GitHub 聯絡作者取得同意。
 - **獨立聲明**：本專案為獨立個人專案，與蝦皮購物（Shopee）、PChome 24h購物（網路家庭國際資訊）、momo購物網與 mo店+（富邦媒體科技）皆無隸屬、合作或背書關係。各平台名稱與標誌權利歸原權利人所有，詳見[素材與商標版權](https://buybook.stack-base.com/credits.html)。

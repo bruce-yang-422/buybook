@@ -5,15 +5,15 @@
     "og_locale": "id_ID",
     "path": "id/",
     "native_name": "Bahasa Indonesia",
-    "title": "Buku Belanja Online | Pesanan Shopee Taiwan, PChome 24h購物, dan momo購物網",
+    "title": "Buku Belanja Online Taiwan | Pesanan Shopee Taiwan, PChome 24h購物, dan momo購物網",
     "description": "Ekstensi Chrome gratis yang menyatukan pesanan Shopee Taiwan dan PChome 24h購物 dalam satu buku: bandingkan belanja per platform, kurangi refund untuk belanja bersih, serta ekspor CSV rekonsiliasi dan cadangan JSON. momo購物網 dan mo店+ sedang dikembangkan. Data disimpan di browser.",
     "keywords": "ekspor riwayat Shopee,riwayat belanja Shopee Taiwan,ekspor pesanan PChome 24h購物,momo購物網,catatan belanja online Taiwan,CSV rekonsiliasi,ekstensi Chrome",
-    "og_title": "Buku Belanja Online | Pesanan Shopee Taiwan, PChome 24h購物, dan momo購物網",
+    "og_title": "Buku Belanja Online Taiwan | Pesanan Shopee Taiwan, PChome 24h購物, dan momo購物網",
     "og_description": "Ekstensi Chrome gratis yang menyatukan pesanan Shopee Taiwan dan PChome 24h購物 dalam satu buku: bandingkan belanja per platform, kurangi refund untuk belanja bersih, serta ekspor CSV rekonsiliasi dan cadangan JSON. momo購物網 dan mo店+ sedang dikembangkan. Data disimpan di browser.",
     "skip": "Langsung ke konten"
   },
   "brand": {
-    "name": "Buku Belanja Online"
+    "name": "Buku Belanja Online Taiwan"
   },
   "nav": {
     "label": "Navigasi utama",
@@ -39,7 +39,7 @@
   },
   "mock": {
     "aria": "Contoh dasbor: analisis belanja dengan total belanja, jumlah pesanan, grafik batang bulanan, dan pesanan terbaru",
-    "window": "Buku Belanja Online",
+    "window": "Buku Belanja Online Taiwan",
     "tabs": [
       "Analisis",
       "Rekonsiliasi",
@@ -298,11 +298,11 @@
     "kicker": "Cara yang lebih praktis",
     "title": "Tak perlu lagi tangkapan layar dan salin manual",
     "lead": "Halaman pesanan tiap situs cocok untuk mengecek satu pesanan. Untuk mencatat atau mencocokkan lintas situs, ekstensi ini menghemat waktu mencari dan menyalin.",
-    "caption": "Perbandingan mengelola pesanan belanja online secara manual dengan Buku Belanja Online",
+    "caption": "Perbandingan mengelola pesanan belanja online secara manual dengan Buku Belanja Online Taiwan",
     "head": [
       "Kebutuhan",
       "Tangkapan layar manual",
-      "Buku Belanja Online"
+      "Buku Belanja Online Taiwan"
     ],
     "rows": [
       {
@@ -338,7 +338,7 @@
     "items": [
       {
         "q": "Bisakah mengekspor riwayat belanja Shopee?",
-        "a": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Buku Belanja Online, Anda dapat mengekspornya sebagai CSV rekonsiliasi (satu baris per barang) dan cadangan JSON.",
+        "a": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Buku Belanja Online Taiwan, Anda dapat mengekspornya sebagai CSV rekonsiliasi (satu baris per barang) dan cadangan JSON.",
         "cat": "platforms"
       },
       {
@@ -397,13 +397,13 @@
         "cat": "privacy"
       },
       {
-        "q": "Apakah mendukung Shopee negara lain, misalnya Shopee Indonesia?",
-        "a": "Saat ini mendukung Shopee Taiwan dan PChome 24h購物 di Chrome, dengan momo購物網 dan mo店+ dalam pengembangan. Shopee negara lain dan browser lain belum didukung.",
+        "q": "Apakah mendukung situs belanja internasional, platform negara lain, atau browser lain?",
+        "a": "Tidak. Proyek ini hanya ditujukan untuk platform e-commerce yang umum digunakan di Taiwan dan tidak direncanakan untuk diperluas ke situs belanja internasional atau situs lokal negara lain. Saat ini mendukung Shopee Taiwan dan PChome 24h購物 di Chrome, dengan momo購物網 dan mo店+ dalam pengembangan; browser selain Chrome tidak didukung.",
         "cat": "platforms"
       },
       {
         "q": "Apakah berbayar?",
-        "a": "Tidak. Buku Belanja Online gratis, dan kode sumbernya terbuka untuk umum di GitHub.",
+        "a": "Tidak. Buku Belanja Online Taiwan gratis, dan kode sumbernya terbuka untuk umum di GitHub.",
         "cat": "privacy"
       }
     ],
@@ -458,7 +458,7 @@
   },
   "howto": {
     "name": "Cara mengekspor riwayat belanja Shopee dan PChome 24h購物",
-    "description": "Gunakan ekstensi Chrome Buku Belanja Online untuk mengubah riwayat belanja Shopee Taiwan dan PChome 24h購物 menjadi CSV rekonsiliasi.",
+    "description": "Gunakan ekstensi Chrome Buku Belanja Online Taiwan untuk mengubah riwayat belanja Shopee Taiwan dan PChome 24h購物 menjadi CSV rekonsiliasi.",
     "steps": [
       {
         "name": "Pasang ekstensi",
@@ -481,9 +481,9 @@
   "legal": {
     "home": "Beranda",
     "privacy_title": "Kebijakan Privasi dan Ketentuan Penggunaan",
-    "privacy_description": "Kebijakan Privasi dan Ketentuan Penggunaan ekstensi Chrome dan situs web Buku Belanja Online. Data pesanan tetap di browser Anda; pengembang tidak mengumpulkan data pribadi.",
+    "privacy_description": "Kebijakan Privasi dan Ketentuan Penggunaan ekstensi Chrome dan situs web Buku Belanja Online Taiwan. Data pesanan tetap di browser Anda; pengembang tidak mengumpulkan data pribadi.",
     "credits_title": "Kredit dan Merek Dagang",
-    "credits_description": "Sumber, lisensi, dan pemberitahuan merek dagang untuk logo platform dan aset Buku Belanja Online: Shopee, PChome 24h購物, momo購物網, dan mo店+.",
+    "credits_description": "Sumber, lisensi, dan pemberitahuan merek dagang untuk logo platform dan aset Buku Belanja Online Taiwan: Shopee, PChome 24h購物, momo購物網, dan mo店+.",
     "nav_privacy": "Privasi",
     "nav_terms": "Ketentuan",
     "nav_platforms": "Logo",
