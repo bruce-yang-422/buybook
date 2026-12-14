@@ -55,18 +55,6 @@ const tfootGross = document.querySelector('#tfoot-gross');
 const tfootRefund = document.querySelector('#tfoot-refund');
 const tfootNet = document.querySelector('#tfoot-net');
 const resetFiltersBtn = document.querySelector('#reset-filters');
-const platformShareCard = document.querySelector('#platform-share-card');
-const platformShareBar = document.querySelector('#platform-share-bar');
-const platformShareLegend = document.querySelector('#platform-share-legend');
-const momPill = document.querySelector('#mom-pill');
-const trendPlot = document.querySelector('#trend-plot');
-const trendButtons = [...document.querySelectorAll('[data-trend-type]')];
-for (const button of trendButtons) {
-  button.addEventListener('click', () => {
-    trendPlot.dataset.trendView = button.dataset.trendType;
-    for (const option of trendButtons) option.setAttribute('aria-pressed', String(option === button));
-  });
-}
 let pageSize = 50;
 let erpSortKey = 'orderedAt';
 let erpSortDir = 'desc';
@@ -207,11 +195,16 @@ function syncPlatformTabs() {
   }
 }
 
-function updatePlatformCounts() {
-  const counts = {'': orders.length, shopee: 0, pchome: 0};
-  for (const order of orders) {
-    const p = order.platform || 'shopee';
-    if (Object.hasOwn(counts, p)) counts[p]++;
+function updatePlatformCounts(customCounts = null) {
+  let counts = customCounts;
+  if (!counts) {
+    counts = {'': 0, shopee: 0, pchome: 0};
+    for (const order of orders) {
+      if (!inSelectedPeriod(order)) continue;
+      counts['']++;
+      const p = order.platform || 'shopee';
+      if (Object.hasOwn(counts, p)) counts[p]++;
+    }
   }
   for (const badge of document.querySelectorAll('[data-count-for]')) {
     const key = badge.dataset.countFor;
@@ -419,8 +412,8 @@ applySelectedMonths();
 function amount(value, currency = 'TWD') {
   if (value === '' || value == null || !Number.isFinite(Number(value))) return '';
   return new Intl.NumberFormat('zh-TW', {
-    style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: 2
-  }).format(Number(value));
+    style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: 0
+  }).format(Math.round(Number(value)));
 }
 
 function billRows(entries) {
@@ -1046,83 +1039,48 @@ function isIncompleteOrder(order) {
   return Boolean(order.incomplete || (order.captureStage && order.captureStage !== 'detail'));
 }
 
-function renderPlatformShare(periodOrders) {
-  if (filterPlatform.value) {
-    platformShareCard.hidden = true;
-    return;
-  }
-  const byPlatform = new Map();
-  let totalSpent = 0;
-  for (const order of periodOrders) {
-    const paid = paidAmount(order);
-    if (paid === null || paid <= 0) continue;
-    if ((order.currency || 'TWD') !== 'TWD') continue;
-    const p = order.platform || 'shopee';
-    const current = byPlatform.get(p) || {amount: 0, count: 0};
-    current.amount += paid;
-    current.count++;
-    byPlatform.set(p, current);
-    totalSpent += paid;
-  }
-  const entries = [...byPlatform.entries()].sort((a, b) => b[1].amount - a[1].amount);
-  if (entries.length < 2 || totalSpent <= 0) {
-    platformShareCard.hidden = true;
-    return;
-  }
-  platformShareCard.hidden = false;
-  platformShareBar.replaceChildren(...entries.map(([p, stat]) => {
-    const seg = document.createElement('span');
-    seg.className = 'stacked-seg';
-    seg.dataset.platform = p;
-    seg.style.width = `${(stat.amount / totalSpent) * 100}%`;
-    return seg;
-  }));
-  platformShareLegend.replaceChildren(...entries.map(([p, stat]) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'share-pill';
-    const dot = document.createElement('span');
-    dot.className = 'share-dot';
-    dot.dataset.platform = p;
-    const pct = Math.round((stat.amount / totalSpent) * 100);
-    const label = document.createElement('span');
-    label.textContent = `${platformLabels[p] || p}`;
-    const num = document.createElement('strong');
-    num.className = 'number';
-    num.textContent = `${amount(stat.amount, 'TWD')} (${pct}%)`;
-    const cnt = document.createElement('span');
-    cnt.className = 'muted number';
-    cnt.textContent = `${stat.count} 筆`;
-    btn.append(dot, label, num, cnt);
-    btn.addEventListener('click', () => {
-      filterPlatform.value = p;
+function renderAnalytics() {
+  analytics.render(orders, {
+    from: dateFrom.value,
+    to: dateTo.value,
+    year: filterYear.value,
+    months: selectedMonths,
+    today,
+    activePlatform: filterPlatform.value,
+    inPeriod: inSelectedPeriod,
+    openOrder: showOrder,
+    updatePlatformCounts,
+    selectPlatform(platform) {
+      filterPlatform.value = platform;
       syncPlatformTabs();
-      page = 0;
       render();
-    });
-    return btn;
-  }));
+    },
+    selectYearMonth(year, month) {
+      const y = String(year);
+      if (y === 'all') {
+        filterYear.value = 'all';
+        selectedMonths = new Set();
+        initialMonth = false;
+        applySelectedMonths();
+        return;
+      }
+      if (![...filterYear.options].some(option => option.value === y)) {
+        const option = document.createElement('option');
+        option.value = y;
+        option.textContent = `${y} 年`;
+        filterYear.append(option);
+      }
+      filterYear.value = y;
+      selectedMonths = new Set(month ? [Number(month)] : []);
+      initialMonth = false;
+      applySelectedMonths();
+    }
+  });
 }
 
 function render() {
   const term = query.value.trim().toLocaleLowerCase();
-
-  // 1) Scope for Analytics (strictly Platform + Period; unaffected by Orders search/status filters)
-  const periodAllPlatforms = orders.filter(inSelectedPeriod);
-  const analyticsComparable = orders.filter(order =>
-    (!filterPlatform.value || (order.platform || 'shopee') === filterPlatform.value) && !order.incomplete
-  );
-  const analyticsComplete = analyticsComparable.filter(inSelectedPeriod);
-  const analyticsTotals = new Map();
-  for (const order of analyticsComplete) {
-    const paid = paidAmount(order);
-    if (paid === null) continue;
-    const currency = order.currency || 'TWD';
-    analyticsTotals.set(currency, (analyticsTotals.get(currency) || 0) + paid);
-  }
-  const analyticsTotalText = [...analyticsTotals].map(([currency, value]) => amount(value, currency)).join(' / ') || '—';
-  renderMetrics(analyticsComplete, analyticsComparable, analyticsTotals, analyticsTotalText);
-  renderPlatformShare(periodAllPlatforms.filter(order => !order.incomplete));
+  if (!document.querySelector('#overview').hidden) renderAnalytics();
 
   // 2) Scope for ERP Orders Reconciliation (independent ERP query bar: platform + date range + tabs + search + sort)
   const erpBaseOrders = orders.filter(order =>
@@ -1178,7 +1136,7 @@ function render() {
   pagerEl.hidden = matched.length === 0;
   navOrdersCount.textContent = matched.length.toLocaleString('zh-TW');
   navOrdersCount.hidden = orders.length === 0;
-  updatePlatformCounts();
+  if (document.querySelector('#overview').hidden) updatePlatformCounts();
   updateFilterIndicators();
   updateSelectionUi(pageSlice);
   updateExpandUi(pageSlice);
@@ -1255,420 +1213,11 @@ function showDashboardView() {
   jumpToOrders.hidden = selected.hash !== '#view-overview';
   downloadFiltered.hidden = selected.hash !== '#view-orders';
 }
-window.addEventListener('hashchange', showDashboardView);
+window.addEventListener('hashchange', () => {
+  showDashboardView();
+  if (!document.querySelector('#overview').hidden) renderAnalytics();
+});
 showDashboardView();
-
-function renderMetrics(matched, comparable, totals, total) {
-  const count = value => value.toLocaleString('zh-TW');
-  let items = 0;
-  let received = 0;
-  let awaiting = 0;
-  let refundedOrders = 0;
-  const paidCounts = new Map();
-  for (const order of matched) {
-    const status = buyerLabels.status(order.status);
-    if (status === '訂單已完成' || status === '已收貨' || status === '已取貨' ||
-        (order.platform === 'pchome' && String(order.status) === '4')) received++;
-    if (status === '待收貨' || status === '已送達') awaiting++;
-    if (order.refundTotal > 0) refundedOrders++;
-    const paid = paidAmount(order);
-    if (paid !== null && !isUnpaidOrder(order) && !(paid === 0 && order.refundTotal > 0)) {
-      const currency = order.currency || 'TWD';
-      paidCounts.set(currency, (paidCounts.get(currency) || 0) + 1);
-    }
-    for (const product of order.products || []) {
-      if (!Number.isSafeInteger(product.quantity) || product.quantity < 1) continue;
-      items += product.quantity;
-    }
-  }
-  const avgText = [...totals].map(([currency, sum]) => {
-    const n = paidCounts.get(currency) || 0;
-    return n ? amount(sum / n, currency) : '';
-  }).filter(Boolean).join(' / ') || '—';
-
-  document.querySelector('#history-count').textContent = `${count(matched.length)} 筆`;
-  document.querySelector('#order-breakdown').textContent = `已完成 ${count(received)} 筆 · 配送中 ${count(awaiting)} 筆`;
-  document.querySelector('#average-order').textContent = avgText;
-  document.querySelector('#refund-summary-note').textContent = refundedOrders
-    ? `其中 ${count(refundedOrders)} 筆已扣除確認退款`
-    : '依已取得實付金額的訂單計算';
-  document.querySelector('#item-count').textContent = `${count(items)} 件`;
-  document.querySelector('#item-avg-note').textContent = matched.length > 0 && items > 0
-    ? `平均每筆訂單 ${(items / matched.length).toFixed(1)} 件商品`
-    : '涵蓋各平台完整明細商品';
-  document.querySelector('#total-paid').textContent = total;
-  renderTrend(matched, comparable, totals);
-  renderSpendingBreakdowns(matched);
-}
-
-function renderSpendingBreakdowns(orders) {
-  const currencies = new Map();
-  const days = Array(7).fill(0);
-  for (const order of orders) {
-    const day = order.orderedAt?.slice(0, 10);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(day || '')) {
-      const weekday = new Date(day).getUTCDay();
-      if (Number.isInteger(weekday)) days[weekday]++;
-    }
-    const paid = paidAmount(order);
-    if (paid === null || isUnpaidOrder(order)) continue;
-    const currency = order.currency || 'TWD';
-    if (!currencies.has(currency)) currencies.set(currency, {shops: new Map(), methods: new Map()});
-    const {shops, methods} = currencies.get(currency);
-    const names = new Set((order.products || [])
-      .map(product => cleanShopName(product.shopName, order.platform)).filter(Boolean));
-    const shop = names.size > 1 ? '多賣場訂單' : names.values().next().value || '賣場未取得';
-    const method = orderPaymentMethod(order) || '付款方式未取得';
-    shops.set(shop, (shops.get(shop) || 0) + paid);
-    methods.set(method, (methods.get(method) || 0) + paid);
-  }
-
-  for (const [id, field] of [['merchant-spending', 'shops'], ['payment-spending', 'methods']]) {
-    const container = document.getElementById(id);
-    container.replaceChildren();
-    for (const [currency, breakdown] of currencies) {
-      const sorted = [...breakdown[field]].sort((a, b) => b[1] - a[1]);
-      const entries = sorted.slice(0, 5);
-      if (sorted.length > 5) {
-        entries.push([field === 'shops' ? '其他賣場' : '其他付款方式', sorted.slice(5).reduce((sum, [, value]) => sum + value, 0)]);
-      }
-      const max = Math.max(1, ...entries.map(([, value]) => Math.abs(value)));
-      const grandTotal = entries.reduce((sum, [, value]) => sum + Math.max(0, value), 0);
-      const list = document.createElement('ul');
-      list.className = 'breakdown-list';
-      for (const [label, value] of entries) {
-        const item = document.createElement('li');
-        const name = document.createElement('span');
-        name.className = 'breakdown-name';
-        name.textContent = label;
-        name.title = label;
-        const amountWrap = document.createElement('span');
-        amountWrap.className = 'breakdown-amount';
-        if (grandTotal > 0 && value > 0) {
-          const share = document.createElement('span');
-          share.className = 'breakdown-share number';
-          share.textContent = `${Math.round(value / grandTotal * 100)}%`;
-          amountWrap.append(share);
-        }
-        const total = document.createElement('strong');
-        total.className = 'number';
-        total.textContent = amount(value, currency);
-        amountWrap.append(total);
-        const track = document.createElement('span');
-        track.className = 'breakdown-track';
-        track.setAttribute('aria-hidden', 'true');
-        const bar = document.createElement('span');
-        bar.className = value < 0 ? 'negative' : '';
-        bar.style.width = `${Math.abs(value) / max * 100}%`;
-        track.append(bar);
-        item.append(name, amountWrap, track);
-        list.append(item);
-      }
-      if (currencies.size > 1) {
-        const heading = document.createElement('h3');
-        heading.className = 'breakdown-currency muted';
-        heading.textContent = currency;
-        container.append(heading);
-      }
-      container.append(list);
-    }
-    if (!currencies.size) addBreakdownEmpty(container, '這段期間沒有已知實付資料。');
-  }
-
-  const weekday = document.querySelector('#weekday-orders');
-  weekday.replaceChildren();
-  const peak = Math.max(...days);
-  if (!peak) {
-    addBreakdownEmpty(weekday, '這段期間沒有已知下單日期。');
-    return;
-  }
-  const list = document.createElement('ul');
-  list.className = 'weekday-bars';
-  for (const [index, label] of [...'日一二三四五六'].entries()) {
-    const item = document.createElement('li');
-    const count = document.createElement('strong');
-    const track = document.createElement('span');
-    const bar = document.createElement('span');
-    const name = document.createElement('span');
-    count.className = 'number';
-    count.textContent = days[index].toLocaleString('zh-TW');
-    count.title = `星期${label}共 ${count.textContent} 筆訂單`;
-    track.className = 'weekday-track';
-    track.setAttribute('aria-hidden', 'true');
-    bar.style.height = `${days[index] / peak * 100}%`;
-    if (days[index] === peak) bar.className = 'weekday-peak';
-    name.textContent = `週${label}`;
-    track.append(bar);
-    item.append(count, track, name);
-    list.append(item);
-  }
-  weekday.append(list);
-}
-
-function addBreakdownEmpty(container, message) {
-  const note = document.createElement('p');
-  note.className = 'muted';
-  note.textContent = message;
-  container.append(note);
-}
-
-function renderHighlights(groups, scope) {
-  const {granularity, keys, dayCount, bucketKey, averageUnit, averageCount} = scope;
-  const highestOrders = document.querySelector('#highest-orders');
-  const highestPeriod = document.querySelector('#highest-period');
-  const averagePeriod = document.querySelector('#average-period');
-  const averageDay = document.querySelector('#average-day');
-  const containers = [highestOrders, highestPeriod, averagePeriod, averageDay];
-  for (const container of containers) container.replaceChildren();
-  const extended = granularity !== '日';
-  document.querySelector('.highlights').dataset.extended = String(extended);
-  document.querySelector('#average-period-card').hidden = !extended;
-  document.querySelector('#highest-period-title').textContent =
-    '金額最高' + ({日: '日期', 週: '週次', 月: '月份', 季: '季度', 年: '年份'})[granularity];
-  document.querySelector('#average-period-title').textContent = averageUnit + '均花費';
-
-  function insight(container, label, paid, currency) {
-    const row = document.createElement('div');
-    row.className = 'insight';
-    const price = document.createElement('strong');
-    price.className = 'number';
-    price.textContent = amount(paid, currency);
-    const context = document.createElement('span');
-    context.className = 'metric-note muted';
-    context.textContent = label;
-    row.append(price, context);
-    container.append(row);
-  }
-
-  const eligible = new Set(keys);
-  for (const [currency, {topOrders, daily}] of groups) {
-    if (groups.size > 1) {
-      const caption = document.createElement('p');
-      caption.className = 'muted metric-note';
-      caption.textContent = currency;
-      highestOrders.append(caption);
-    }
-    const list = document.createElement('ol');
-    list.className = 'order-ranking';
-    for (const [index, {order, paid}] of topOrders.sort((a, b) => b.paid - a.paid).slice(0, 3).entries()) {
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      button.className = 'ranked-order';
-      button.type = 'button';
-      const rank = document.createElement('span');
-      rank.className = 'rank-index number';
-      rank.textContent = String(index + 1);
-      rank.setAttribute('aria-hidden', 'true');
-      const label = document.createElement('span');
-      label.className = 'rank-order-number';
-      label.textContent = order.orderNumber || '查看訂單明細';
-      const price = document.createElement('strong');
-      price.className = 'number';
-      price.textContent = amount(paid, currency);
-      button.append(rank, label, price);
-      button.addEventListener('click', () => showOrder(order, button));
-      item.append(button);
-      list.append(item);
-    }
-    highestOrders.append(list);
-    const values = new Map();
-    let total = 0;
-    for (const [day, value] of daily) {
-      const key = bucketKey(day);
-      if (!eligible.has(key)) continue;
-      values.set(key, (values.get(key) || 0) + value);
-      total += value;
-    }
-    const best = [...values].sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0];
-    if (!best) continue;
-    insight(highestPeriod, best[0], best[1], currency);
-    if (dayCount > 0) insight(averageDay, dayCount + ' 天', total / dayCount, currency);
-    if (extended && averageCount > 0) {
-      insight(averagePeriod, averageCount + ' ' + averageUnit, total / averageCount, currency);
-    }
-  }
-  for (const container of containers) {
-    if (!container.childElementCount) addBreakdownEmpty(container, '這段期間沒有可比較的實付金額。');
-  }
-}
-
-function trendScope(observed, months, currentMonthSelected) {
-  const start = new Date((dateFrom.value || observed[0] || dateTo.value || today) + 'T00:00:00Z');
-  const endDate = currentMonthSelected
-    ? [today, observed.at(-1) || today].sort().at(-1) : dateTo.value || observed.at(-1) || dateFrom.value || today;
-  const end = new Date(endDate + 'T00:00:00Z');
-  const span = Math.round((end - start) / 86_400_000) + 1;
-  const disjoint = months.some((month, index) => index > 0 && month !== months[index - 1] + 1);
-  const granularity = months.length === 1 || !disjoint && span <= 31 ? '日'
-    : !disjoint && span <= 120 ? '週'
-    : span <= 731 || disjoint ? '月' : span <= 2922 ? '季' : '年';
-  const bucketStart = day => {
-    const date = new Date(day);
-    if (granularity === '週') date.setUTCDate(date.getUTCDate() - date.getUTCDay());
-    if (granularity === '月') date.setUTCDate(1);
-    if (granularity === '季') date.setUTCMonth(Math.floor(date.getUTCMonth() / 3) * 3, 1);
-    if (granularity === '年') date.setUTCMonth(0, 1);
-    return date;
-  };
-  const keyOf = date => {
-    const [year, month, day] = date.toISOString().slice(0, 10).split('-');
-    if (granularity === '年') return year;
-    if (granularity === '季') return `${year} Q${Math.ceil(Number(month) / 3)}`;
-    if (granularity === '月') return `${year}-${month}`;
-    return `${year}-${month}-${day}`;
-  };
-  const keys = [];
-  let dayCount = disjoint ? 0 : Math.max(0, span);
-  for (const cursor = bucketStart(start); cursor <= end; ) {
-    if (!disjoint || months.includes(cursor.getUTCMonth() + 1)) {
-      keys.push(keyOf(cursor));
-      if (disjoint) dayCount += new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 0)).getUTCDate();
-    }
-    if (granularity === '日' || granularity === '週') {
-      cursor.setUTCDate(cursor.getUTCDate() + (granularity === '日' ? 1 : 7));
-    } else {
-      cursor.setUTCMonth(cursor.getUTCMonth() + (granularity === '月' ? 1 : granularity === '季' ? 3 : 12));
-    }
-  }
-  // The selected end date is inclusive. Thirty months end just before this anniversary.
-  const anniversary = new Date(start);
-  anniversary.setUTCMonth(start.getUTCMonth() + 30, 1);
-  const lastDay = new Date(anniversary);
-  lastDay.setUTCMonth(lastDay.getUTCMonth() + 1, 0);
-  anniversary.setUTCDate(Math.min(start.getUTCDate(), lastDay.getUTCDate()));
-  const useYearAverage = end >= anniversary;
-  const averageUnit = useYearAverage ? '年' : granularity;
-  const averageCount = useYearAverage ? end.getUTCFullYear() - start.getUTCFullYear() + 1 : keys.length;
-  return {granularity, keys, dayCount, bucketKey: day => keyOf(bucketStart(day)), averageUnit, averageCount};
-}
-
-function renderTrend(matched, comparable, totals) {
-  const trendCurrency = totals.has('TWD') ? 'TWD' : totals.keys().next().value;
-  const year = filterYear.value;
-  const months = selectedMonths === null ? [] : [...selectedMonths].sort((a, b) => a - b);
-  const single = year !== 'all' && months.length === 1;
-  const prefix = single ? monthRange(year, months[0])[0].slice(0, 7) : '';
-  const currentMonthSelected = prefix === today.slice(0, 7);
-  const groups = new Map();
-  const observed = new Set();
-  for (const order of matched) {
-    const paid = paidAmount(order);
-    if (paid === null || isUnpaidOrder(order) || (paid === 0 && order.refundTotal > 0)) continue;
-    const currency = order.currency || 'TWD';
-    if (!groups.has(currency)) groups.set(currency, {topOrders: [], daily: new Map()});
-    const group = groups.get(currency);
-    group.topOrders.push({order, paid});
-    const day = order.orderedAt?.slice(0, 10);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(day || '') && Number.isFinite(Date.parse(day))) {
-      group.daily.set(day, (group.daily.get(day) || 0) + paid);
-      observed.add(day);
-    }
-  }
-  const scope = trendScope([...observed].sort(), months, currentMonthSelected);
-  renderHighlights(groups, scope);
-  const {granularity, keys, bucketKey} = scope;
-  const daily = groups.get(trendCurrency)?.daily || new Map();
-  const chart = document.querySelector('#spending-trend');
-  const note = document.querySelector('#month-comparison');
-  note.classList.remove('positive', 'negative');
-  momPill.hidden = true;
-  momPill.className = 'delta-pill number';
-  trendPlot.hidden = !daily.size || !keys.length;
-  if (trendPlot.hidden) {
-    note.textContent = '這段期間沒有已知實付資料';
-    return;
-  }
-  const currencyLabel = `（${trendCurrency}）`;
-  const values = new Map();
-  for (const [day, value] of daily) {
-    const key = bucketKey(day);
-    values.set(key, (values.get(key) || 0) + value);
-  }
-  if (single) {
-    const priorMonth = months[0] === 1 ? 12 : months[0] - 1;
-    const priorYear = months[0] === 1 ? String(Number(year) - 1) : year;
-    const [priorStart, priorEnd] = monthRange(priorYear, priorMonth);
-    const comparisonEnd = currentMonthSelected
-      ? `${priorStart.slice(0, 7)}-${String(Math.min(Number(currentDay), Number(priorEnd.slice(-2)))).padStart(2, '0')}`
-      : priorEnd;
-    let prior = 0;
-    for (const order of comparable) {
-      const day = order.orderedAt?.slice(0, 10);
-      if (day && day >= priorStart && day <= comparisonEnd && (order.currency || 'TWD') === trendCurrency) {
-        prior += paidAmount(order) ?? 0;
-      }
-    }
-    note.textContent = `${months[0]} 月每日淨支出${currencyLabel}`;
-    if (prior > 0) {
-      const current = [...daily].reduce((sum, [day, value]) => !currentMonthSelected || day <= today ? sum + value : sum, 0);
-      const change = (current - prior) / prior;
-      const percent = new Intl.NumberFormat('zh-TW', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero'});
-      const formatted = percent.format(change);
-      note.textContent += ` · 較${currentMonthSelected ? '上月同期' : '前一月'} ${formatted}`;
-      note.classList.toggle('positive', change > 0);
-      note.classList.toggle('negative', change < 0);
-      momPill.textContent = `${change > 0 ? '↑' : change < 0 ? '↓' : '→'} ${formatted}`;
-      momPill.className = 'delta-pill number' + (change > 0 ? ' up' : change < 0 ? ' down' : '');
-      momPill.hidden = false;
-    }
-  } else {
-    const detail = granularity === '週' ? ' · 週日為起始日' : '';
-    note.textContent = `淨支出按${granularity}彙總${currencyLabel}${detail}`;
-  }
-  const series = keys.map(key => values.get(key) || 0);
-  const max = Math.max(1, ...series);
-  const min = Math.min(0, ...series);
-  const y = value => 42 - 38 * (value - min) / (max - min);
-  const plot = series.length === 1 ? [...series, ...series] : series;
-  const points = plot.map((value, index) =>
-    `${index * 240 / (plot.length - 1)},${y(value)}`).join(' ');
-  chart.querySelector('polyline').setAttribute('points', points);
-  chart.querySelector('polygon').setAttribute('points', `0,44 ${points} 240,44`);
-  const labels = keys.map((key, index) =>
-    `${key}：${values.has(key) ? amount(series[index], trendCurrency) : '無已知實付'}`);
-  document.querySelector('#trend-description').textContent = labels.join('；');
-  const svg = 'http://www.w3.org/2000/svg';
-  const slot = 240 / series.length;
-  const width = Math.min(32, slot * .78);
-  const peak = Math.max(...values.values());
-  const baseline = y(0);
-  const bars = series.flatMap((value, index) => {
-    if (!values.has(keys[index])) return [];
-    const rect = document.createElementNS(svg, 'rect');
-    rect.setAttribute('x', (index + .5) * slot - width / 2);
-    rect.setAttribute('y', Math.min(y(value), baseline) - (value === 0 ? .6 : 0));
-    rect.setAttribute('width', width);
-    rect.setAttribute('height', Math.max(.6, Math.abs(y(value) - baseline)));
-    rect.setAttribute('rx', Math.min(.6, width / 4));
-    if (value === peak) rect.classList.add('trend-peak');
-    const title = document.createElementNS(svg, 'title');
-    title.textContent = labels[index];
-    rect.append(title);
-    return [rect];
-  });
-  chart.querySelector('.trend-bars').replaceChildren(...bars);
-  const barDates = document.querySelector('#trend-bar-dates');
-  barDates.replaceChildren();
-  if (keys.length <= 12) {
-    barDates.style.gridTemplateColumns = `repeat(${keys.length}, minmax(0, 1fr))`;
-    const sameYear = granularity === '月' && keys[0].slice(0, 4) === keys.at(-1).slice(0, 4);
-    for (const key of keys) {
-      const span = document.createElement('span');
-      span.textContent = sameYear ? `${Number(key.slice(5))}月` : key;
-      barDates.append(span);
-    }
-  }
-  for (const [id, labels] of [
-    ['trend-values', [max, min].map(value => amount(value, trendCurrency))],
-    ['trend-dates', [...new Set([keys[0], keys[Math.floor((keys.length - 1) / 2)], keys.at(-1)])]]
-  ]) {
-    document.getElementById(id).replaceChildren(...labels.map(label => {
-      const span = document.createElement('span');
-      span.textContent = label;
-      return span;
-    }));
-  }
-}
 
 function renderQueueCount(queue, archivedIds, values) {
   const known = new Set(archivedIds);
@@ -1813,6 +1362,10 @@ filterStatus.addEventListener('change', () => {
   render();
 });
 filterPlatform.addEventListener('change', () => { syncPlatformTabs(); page = 0; render(); });
+for (const id of ['bi-currency', 'bi-calendar-month', 'bi-weekday-metric']) {
+  document.getElementById(id).addEventListener('change', render);
+}
+
 filterCaptureStage.addEventListener('change', () => { page = 0; render(); });
 filterYear.addEventListener('change', () => {
   if (filterYear.value === 'all') {

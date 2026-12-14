@@ -92,6 +92,14 @@
 
         <div class="scope-meta-right">
           <span id="month-scope" class="scope-badge"></span>
+          <label id="bi-currency-label" class="bi-scope-currency" hidden>
+            <span class="sr-only">金額幣別</span>
+            <select id="bi-currency" aria-label="金額幣別"></select>
+          </label>
+          <button id="bi-quality-toggle" class="bi-quality-pill" type="button" aria-expanded="false" aria-controls="bi-quality-panel">
+            <span class="bi-quality-dot" aria-hidden="true"></span>
+            <span id="bi-quality-summary" class="number">資料完整度 —</span>
+          </button>
           <button id="reset-period" class="ghost-link" type="button">看全部年份</button>
         </div>
       </div>
@@ -103,106 +111,189 @@
         </div>
         <div id="month-buttons" class="month-buttons" role="group" aria-label="依月份篩選，可多選"></div>
       </div>
+
+      <div id="bi-active-filters" class="bi-filter-bar" hidden aria-label="已套用圖表篩選條件">
+        <span class="bi-filter-bar-label">交叉篩選</span>
+        <div id="bi-filter-chips" class="bi-filter-chips"></div>
+        <span id="bi-filter-summary" class="bi-filter-summary muted number"></span>
+        <button id="bi-clear-filters" class="ghost-link" type="button">重設篩選</button>
+      </div>
+
+      <div id="bi-quality-panel" class="bi-quality-panel" hidden>
+        <div id="bi-quality-detail"></div>
+      </div>
     </section>
 
-    <!-- VIEW 1: 消費分析 (Analytics & Insights ONLY) -->
     <section id="overview" aria-label="消費分析">
-      <div class="bento">
-        <article class="card kpi-card hero">
-          <div class="kpi-head">
-            <span class="kpi-title">期間淨支出</span>
-            <span id="mom-pill" class="delta-pill number" hidden></span>
+      <!-- Row 1: 4 Core KPI Cards -->
+      <div class="bento bi-kpi-row" id="bi-kpis" aria-label="核心消費指標"></div>
+
+      <!-- Row 2: Trend Comparison (left) + Platform Structure Donut (right) -->
+      <div class="bi-row bi-row-hero">
+        <article class="card analysis-card bi-card-trend">
+          <div class="bi-card-head">
+            <div>
+              <h2>消費趨勢與同期比較</h2>
+              <p id="bi-trend-note" class="metric-note muted"></p>
+            </div>
+            <div class="trend-toggle" role="group" aria-label="趨勢圖表切換">
+              <button type="button" data-trend-mode="monthly" aria-pressed="true">月度均線</button>
+              <button type="button" data-trend-mode="yoy" aria-pressed="false">年度累計</button>
+              <button type="button" data-trend-mode="period" aria-pressed="false">期間明細</button>
+            </div>
           </div>
-          <strong id="total-paid" class="kpi-figure number">—</strong>
-          <p class="metric-note muted">實付金額扣除已確認退款</p>
+          <div id="bi-trend-chart" class="bi-chart-stage"></div>
         </article>
-        <article class="card kpi-card">
-          <div class="kpi-head"><span class="kpi-title">累計訂單</span></div>
-          <strong id="history-count" class="kpi-figure number">—</strong>
-          <p id="order-breakdown" class="metric-note muted"></p>
-        </article>
-        <article class="card kpi-card">
-          <div class="kpi-head"><span class="kpi-title">平均每筆消費</span></div>
-          <strong id="average-order" class="kpi-figure number">—</strong>
-          <p id="refund-summary-note" class="metric-note muted">依已取得實付金額計算</p>
-        </article>
-        <article class="card kpi-card">
-          <div class="kpi-head"><span class="kpi-title">商品總件數</span></div>
-          <strong id="item-count" class="kpi-figure number">—</strong>
-          <p id="item-avg-note" class="metric-note muted">涵蓋各平台完整明細</p>
+
+        <article class="card analysis-card bi-card-platform">
+          <div class="bi-card-head">
+            <div>
+              <h2>平台消費結構</h2>
+              <p id="bi-platform-note" class="metric-note muted">點擊平台可快速篩選</p>
+            </div>
+            <div class="trend-toggle bi-mini-toggle" role="group" aria-label="平台占比依據">
+              <button type="button" data-platform-metric="net" aria-pressed="true">金額</button>
+              <button type="button" data-platform-metric="count" aria-pressed="false">筆數</button>
+            </div>
+          </div>
+          <div id="bi-platform-share" class="bi-donut-layout"></div>
         </article>
       </div>
 
-      <!-- Platform Share Comparison (unique to Analytics) -->
-      <article id="platform-share-card" class="card analysis-card platform-share-card" hidden>
-        <div class="share-head">
-          <h2>跨平台消費占比</h2>
-          <span class="muted metric-note">點擊平台可聚焦檢視</span>
-        </div>
-        <div id="platform-share-bar" class="stacked-bar" aria-hidden="true"></div>
-        <div id="platform-share-legend" class="share-legend"></div>
-      </article>
+      <!-- Row 3: Order Amount Distribution (left) + Top Merchants (right) -->
+      <div class="bi-row bi-row-pair">
+        <article class="card analysis-card bi-card-dist">
+          <div class="bi-card-head">
+            <div>
+              <h2>訂單金額分布</h2>
+              <p id="bi-dist-note" class="metric-note muted"></p>
+            </div>
+            <div class="trend-toggle bi-mini-toggle" role="group" aria-label="金額分布檢視">
+              <button type="button" data-dist-view="hist" aria-pressed="true">區間分布</button>
+              <button type="button" data-dist-view="top" aria-pressed="false">最高額</button>
+            </div>
+          </div>
+          <div id="bi-distribution"></div>
+          <div id="bi-top-orders" hidden></div>
+        </article>
 
-      <article class="card analysis-card trend-card">
-        <div class="trend-heading">
+        <article class="card analysis-card bi-card-merchants">
+          <div class="bi-card-head">
+            <div>
+              <h2>賣場支出排行</h2>
+              <p id="bi-merchants-note" class="metric-note muted"></p>
+            </div>
+          </div>
+          <div id="bi-merchants-content"></div>
+        </article>
+      </div>
+
+      <!-- Row 4: Full-width Year x Month Heatmap + Optional Calendar View -->
+      <article class="card analysis-card bi-card-heatmap">
+        <div class="bi-card-head">
           <div>
-            <h2>淨支出趨勢</h2>
-            <p id="month-comparison" class="metric-note muted"></p>
+            <h2>歷年月度消費熱力圖</h2>
+            <p id="bi-heatmap-note" class="metric-note muted">色階越深代表淨支出越高，點擊任一月份可直接切換檢視範圍</p>
           </div>
-          <div class="trend-toggle" role="group" aria-label="圖表類型">
-            <button type="button" data-trend-type="line" aria-pressed="true">折線圖</button>
-            <button type="button" data-trend-type="bar" aria-pressed="false">長條圖</button>
+          <div class="bi-heatmap-controls">
+            <div id="bi-heat-scale" class="bi-heat-scale" aria-hidden="true">
+              <span>低</span>
+              <i style="--heat:16%"></i>
+              <i style="--heat:38%"></i>
+              <i style="--heat:62%"></i>
+              <i style="--heat:86%"></i>
+              <span>高</span>
+            </div>
+            <label id="bi-calendar-month-wrap" class="bi-control" hidden>
+              <span class="sr-only">選擇日曆月份</span>
+              <select id="bi-calendar-month" aria-label="選擇日曆月份"></select>
+            </label>
+            <div class="trend-toggle bi-mini-toggle" role="group" aria-label="熱力圖視角">
+              <button type="button" data-heatmap-view="year" aria-pressed="true">歷年熱力圖</button>
+              <button type="button" data-heatmap-view="calendar" aria-pressed="false">單月日曆</button>
+            </div>
           </div>
         </div>
-        <div id="trend-plot" class="trend-plot" hidden>
-          <div id="trend-values" class="trend-values muted number" aria-hidden="true"></div>
-          <svg id="spending-trend" class="spending-trend" viewBox="-2 0 244 44" preserveAspectRatio="none" role="img" aria-labelledby="trend-description">
-            <title id="trend-description">實付金額趨勢</title>
-            <line class="trend-grid" x1="0" y1="10" x2="240" y2="10"/>
-            <line class="trend-grid" x1="0" y1="26" x2="240" y2="26"/>
-            <line class="trend-grid" x1="0" y1="42" x2="240" y2="42"/>
-            <polygon class="trend-area"></polygon>
-            <polyline class="trend-line"></polyline>
-            <g class="trend-bars"></g>
-          </svg>
-          <div id="trend-dates" class="trend-dates muted number" aria-hidden="true"></div>
-          <div id="trend-bar-dates" class="trend-bar-dates muted number" aria-hidden="true"></div>
-        </div>
+        <div id="bi-heatmap"></div>
+        <div id="bi-calendar" hidden></div>
       </article>
 
-      <div class="highlights">
-        <article class="card analysis-card ranking-card">
-          <h2>支出最高的 3 筆訂單</h2>
-          <div id="highest-orders"></div>
-        </article>
+      <!-- Row 5: Payment Methods + Weekday Frequency + Refund Waterfall -->
+      <div class="bi-row bi-row-triple">
         <article class="card analysis-card">
-          <h2 id="highest-period-title">金額最高日期</h2>
-          <div id="highest-period"></div>
+          <div class="bi-card-head">
+            <div>
+              <h2>付款方式</h2>
+              <p id="bi-payments-note" class="metric-note muted"></p>
+            </div>
+          </div>
+          <div id="bi-payments"></div>
         </article>
-        <article class="card analysis-card" id="average-period-card" hidden>
-          <h2 id="average-period-title">期間平均花費</h2>
-          <div id="average-period"></div>
-        </article>
+
         <article class="card analysis-card">
-          <h2>日均花費</h2>
-          <div id="average-day"></div>
+          <div class="bi-card-head">
+            <div>
+              <h2>星期購物頻率</h2>
+              <p id="bi-weekday-note" class="metric-note muted"></p>
+            </div>
+            <label class="sr-only" for="bi-weekday-metric">星期統計指標</label>
+            <select id="bi-weekday-metric" class="bi-select">
+              <option value="count">訂單數</option>
+              <option value="net">淨支出</option>
+              <option value="average">日均支出</option>
+            </select>
+          </div>
+          <div id="bi-weekday"></div>
+        </article>
+
+        <article class="card analysis-card">
+          <div class="bi-card-head">
+            <div>
+              <h2>退款分析</h2>
+              <p id="bi-refund-note" class="metric-note muted"></p>
+            </div>
+          </div>
+          <div id="bi-refund-waterfall"></div>
+          <div id="bi-refund-metrics"></div>
         </article>
       </div>
 
-      <div class="spending-breakdowns">
-        <article class="card analysis-card">
-          <h2>消費最多的賣場</h2>
-          <div id="merchant-spending"></div>
-        </article>
-        <article class="card analysis-card">
-          <h2>付款方式分布</h2>
-          <div id="payment-spending"></div>
-        </article>
-        <article class="card analysis-card">
-          <h2>星期幾最常下單</h2>
-          <div id="weekday-orders"></div>
-        </article>
-      </div>
+      <!-- Advanced Detail Reports (always open, synced with all BI filters) -->
+      <section class="card analysis-card bi-advanced" id="bi-advanced" aria-labelledby="bi-advanced-title">
+        <div class="bi-card-head">
+          <div>
+            <h2 id="bi-advanced-title">進階明細與對比報表</h2>
+            <p class="metric-note muted">月度數據表 · 平台細項與月度對比 · 重複購買與退貨商品 · 運費優惠</p>
+          </div>
+        </div>
+        <div class="bi-advanced-grid">
+          <section class="bi-adv-panel bi-adv-wide">
+            <h3>月度消費與同期比較明細</h3>
+            <div id="bi-monthly"></div>
+          </section>
+          <section class="bi-adv-panel bi-adv-wide">
+            <h3>平台詳細對比</h3>
+            <div id="bi-platform-table"></div>
+            <h3 class="bi-subhead">各平台月度支出</h3>
+            <div id="bi-platform-trend"></div>
+          </section>
+          <section class="bi-adv-panel">
+            <h3>重複購買商品</h3>
+            <p class="muted metric-note">按平台與商品名稱、規格比對，依不同訂單的出現次數排行。</p>
+            <div id="bi-repeat-products"></div>
+          </section>
+          <section class="bi-adv-panel">
+            <h3>退貨商品與月度退款</h3>
+            <div id="bi-returned-products"></div>
+            <h3 class="bi-subhead">月度退款金額</h3>
+            <div id="bi-refund-trend"></div>
+          </section>
+          <section class="bi-adv-panel bi-adv-wide" id="bi-costs" hidden>
+            <h3>運費與優惠明細</h3>
+            <div id="bi-cost-content"></div>
+          </section>
+        </div>
+      </section>
     </section>
 
     <!-- VIEW 2: 訂單對帳 (ERP Ledger & Reconciliation Workspace) -->
@@ -555,6 +646,7 @@
 <script src="../history.js" defer></script>
 <script src="../buyer-labels.js" defer></script>
 <script src="../popup/purchases.js" defer></script>
+<script src="analytics.js" defer></script>
 <script src="records.js" defer></script>
 <script src="backup.js" defer></script>
 </html>
