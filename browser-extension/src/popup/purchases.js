@@ -299,7 +299,10 @@ function purchaseCsv(responses, exported = new Set()) {
     const processing = detail?.pc_processing_info;
     const status = detail?.status || list?.status;
     const statusCode = status?.status_label?.text;
-    const orderStatus = buyerLabels.status(statusCode) || buyerLabels.status(status?.list_view_status_label?.text);
+    const listStatusCode = status?.list_view_status_label?.text;
+    const resolvedStatusCode = buyerLabels.status(statusCode) ? statusCode
+      : buyerLabels.status(listStatusCode) ? listStatusCode : statusCode || listStatusCode;
+    const orderStatus = buyerLabels.status(resolvedStatusCode);
     const paymentMethod = detailPaymentMethod(detail);
     const invoiceNumbers = detailInvoiceNumbers(detail);
     const cards = card.parcel_cards?.length ? card.parcel_cards : card.order_list_cards || [];
@@ -366,7 +369,7 @@ function purchaseCsv(responses, exported = new Set()) {
         id, platform: 'shopee', platformOrderId: id,
         orderNumber: processing?.order_sn || '', orderedAt: date(processing?.create_time), products,
         currency: card.currency || 'TWD', paidTotal: money(card.amount_paid),
-        checkoutTotal: money(card.final_total), status: statusCode, paymentMethod, invoiceNumbers,
+        checkoutTotal: money(card.final_total), status: resolvedStatusCode, paymentMethod, invoiceNumbers,
         updatedAt: entry.detail.time, csvRows: rows.slice(firstRow),
         ...(refundDetectedTotal == null ? {} : {
           refundDetectedTotal, refundDetectedAt: entry.detail.time, refundDetectedSource: 'shopee-detail'

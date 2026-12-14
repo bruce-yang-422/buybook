@@ -9,6 +9,7 @@
     label_to_receive: '待收貨',
     label_order_delivered: '已送達',
     label_to_ship: '待出貨',
+    label_waiting_pickup: '待出貨',
     label_to_pay: '待付款',
     label_unpaid: '待付款',
     label_refund: '退貨／退款',
