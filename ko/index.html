@@ -192,15 +192,15 @@
         },
         {
           "@type": "Question",
-          "name": "PChome 24h購物 주문도 내보낼 수 있나요?",
+          "name": "PChome 24h 주문도 내보낼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. PChome 주문 조회 페이지에서 ‘採集全部訂單頁面’을 눌러 주문을 나눠 저장한 뒤 ‘補齊 PChome 訂單細項’으로 상세 내역을 읽습니다. PChome과 Shopee 주문은 같은 대조 CSV에 들어가며 첫 열에 플랫폼이 표시됩니다."
+            "text": "네. PChome 24h 주문 조회 페이지에서 확장 프로그램으로 주문을 스캔하고 상세 내역을 채우세요. 대조용 CSV에는 PChome 24h와 Shopee 주문이 함께 들어가며, 첫 열에 플랫폼 이름이 표시됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "momo購物網과 mo店+도 지원하나요?",
+          "name": "momo와 mo Store+도 지원하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "개발 중입니다. 지금은 테스트용 원시 데이터만 내보낼 수 있고 통계와 대조 CSV에는 포함되지 않습니다. 완성되면 같은 관리 화면으로 합쳐집니다."
@@ -444,15 +444,15 @@
   <section class="section section--alt section--compact" id="platforms" aria-labelledby="platforms-title">
     <div class="wrap">
       <header class="section-head reveal">
-        <p class="section-head__kicker">지원 플랫폼</p>
-        <h2 class="section-head__title" id="platforms-title">대만 주요 쇼핑몰 네 곳을 하나의 장부로</h2>
-        <p class="section-head__lead">Shopee 대만와 PChome 24h購物는 수집부터 대조까지 지원합니다. momo購物網과 mo店+는 개발 중이며, 완성되면 같은 장부로 합쳐집니다.</p>
+        <p class="section-head__kicker">쇼핑 플랫폼</p>
+        <h2 class="section-head__title" id="platforms-title">대만 Shopee와 PChome 24h 주문을 한 장부에</h2>
+        <p class="section-head__lead">대만 Shopee와 PChome 24h 주문을 수집하고 대조할 수 있습니다. momo와 mo Store+ 지원은 개발 중입니다.</p>
       </header>
       <ul class="platform-grid">
         <li class="platform platform--shopee reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">Shopee 대만</h3><span class="platform__badge platform__badge--ready">지원</span><p class="platform__text">‘나의 구매’ 목록을 스캔하고 상품 옵션, 결제 금액, 결제 수단, 영수증 번호를 채웁니다. 완료된 환불도 동기화할 수 있습니다.</p></div></li>
-        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h購物</h3><span class="platform__badge platform__badge--ready">지원</span><p class="platform__text">주문 조회 페이지에서 모든 주문을 나눠 수집한 뒤 주문별로 상세 내역을 채웁니다. 확인된 환불은 주문 상세에서 등록할 수 있습니다.</p></div></li>
-        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo購物網</h3><span class="platform__badge">개발 중</span><p class="platform__text">주문 분석을 개발 중입니다. 지금은 테스트용 원시 데이터를 내보낼 수 있지만 통계에는 아직 포함되지 않습니다.</p></div></li>
-        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo店+</h3><span class="platform__badge">개발 중</span><p class="platform__text">momo購物網과 함께 개발 중이며, 완성되면 같은 관리 화면에 표시됩니다.</p></div></li>
+        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h</h3><span class="platform__badge platform__badge--ready">지원</span><p class="platform__text">주문 조회 페이지에서 주문을 나눠 수집하고 상세 내역을 채웁니다. 반품과 환불 내역도 동기화할 수 있습니다.</p></div></li>
+        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo</h3><span class="platform__badge">개발 중</span><p class="platform__text">주문 분석을 개발 중입니다. 지금은 테스트용 원시 데이터를 내보낼 수 있지만 통계에는 아직 포함되지 않습니다.</p></div></li>
+        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo Store+</h3><span class="platform__badge">개발 중</span><p class="platform__text">momo와 함께 개발 중이며 두 플랫폼을 같은 장부에서 관리할 수 있도록 준비하고 있습니다.</p></div></li>
       </ul>
     </div>
   </section>
@@ -721,11 +721,11 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
           <p class="faq__a">Shopee는 구매자에게 구매 내역 다운로드를 제공하지 않습니다. 대만 온라인 쇼핑 지출 장부를 쓰면 대조용 CSV(상품마다 한 줄)와 주문 백업 JSON으로 내보낼 수 있습니다.</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">PChome 24h購物 주문도 내보낼 수 있나요?</summary>
-          <p class="faq__a">네. PChome 주문 조회 페이지에서 ‘採集全部訂單頁面’을 눌러 주문을 나눠 저장한 뒤 ‘補齊 PChome 訂單細項’으로 상세 내역을 읽습니다. PChome과 Shopee 주문은 같은 대조 CSV에 들어가며 첫 열에 플랫폼이 표시됩니다.</p>
+          <summary class="faq__q">PChome 24h 주문도 내보낼 수 있나요?</summary>
+          <p class="faq__a">네. PChome 24h 주문 조회 페이지에서 확장 프로그램으로 주문을 스캔하고 상세 내역을 채우세요. 대조용 CSV에는 PChome 24h와 Shopee 주문이 함께 들어가며, 첫 열에 플랫폼 이름이 표시됩니다.</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">momo購物網과 mo店+도 지원하나요?</summary>
+          <summary class="faq__q">momo와 mo Store+도 지원하나요?</summary>
           <p class="faq__a">개발 중입니다. 지금은 테스트용 원시 데이터만 내보낼 수 있고 통계와 대조 CSV에는 포함되지 않습니다. 완성되면 같은 관리 화면으로 합쳐집니다.</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="privacy">

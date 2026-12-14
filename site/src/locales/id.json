@@ -119,9 +119,9 @@
     "text": "Cocokkan tanggal dan jumlah pembayaran, lalu cari di dasbor berdasarkan platform, tanggal, nama produk, atau nomor pesanan untuk menemukan pesanan beserta varian dan total yang dibayar."
   },
   "platforms": {
-    "kicker": "Platform yang didukung",
-    "title": "Empat situs belanja populer di Taiwan, satu buku",
-    "lead": "Shopee Taiwan dan PChome 24h購物 sudah didukung penuh. momo購物網 dan mo店+ sedang dikembangkan dan akan bergabung ke buku yang sama.",
+    "kicker": "Platform",
+    "title": "Shopee Taiwan dan PChome 24h dalam satu buku",
+    "lead": "Kumpulkan dan cocokkan pesanan dari Shopee Taiwan dan PChome 24h. Dukungan untuk momo dan mo Store+ sedang dikembangkan.",
     "ready": "Didukung",
     "soon": "Dalam pengembangan",
     "items": [
@@ -130,16 +130,16 @@
         "text": "Pindai daftar Pesanan Saya lalu lengkapi detail: varian, jumlah dibayar, metode pembayaran, dan nomor faktur. Refund yang selesai dapat disinkronkan."
       },
       {
-        "name": "PChome 24h購物",
-        "text": "Ambil semua pesanan dari halaman pencarian pesanan secara bertahap, lalu lengkapi detail tiap pesanan. Refund yang dikonfirmasi dapat dicatat."
+        "name": "PChome 24h",
+        "text": "Ambil pesanan dari halaman pencarian secara bertahap, lengkapi detailnya, lalu sinkronkan retur dan pengembalian dana."
       },
       {
-        "name": "momo購物網",
+        "name": "momo",
         "text": "Pembacaan pesanan sedang dikembangkan. Data mentah dapat diekspor untuk pengujian, tetapi belum masuk statistik."
       },
       {
-        "name": "mo店+",
-        "text": "Dikembangkan bersama momo購物網 dan akan tampil di dasbor yang sama setelah siap."
+        "name": "mo Store+",
+        "text": "Dukungan dikembangkan bersama momo agar kedua platform bisa memakai buku yang sama."
       }
     ]
   },
@@ -343,12 +343,12 @@
         "cat": "platforms"
       },
       {
-        "q": "Apakah pesanan PChome 24h購物 juga bisa diekspor?",
-        "a": "Bisa. Di halaman pencarian pesanan PChome, tekan “採集全部訂單頁面” untuk menyimpan pesanan bertahap, lalu “補齊 PChome 訂單細項” untuk membaca detailnya. Pesanan PChome dan Shopee berada di CSV yang sama dengan platform di kolom pertama.",
+        "q": "Bisakah pesanan PChome 24h diekspor?",
+        "a": "Bisa. Buka halaman pencarian pesanan PChome 24h, pindai pesanan lewat ekstensi, lalu lengkapi detailnya. Ekspor CSV rekonsiliasi dari ekstensi. Pesanan PChome 24h dan Shopee masuk ke CSV yang sama, dengan nama platform pada kolom pertama.",
         "cat": "platforms"
       },
       {
-        "q": "Apakah mendukung momo購物網 dan mo店+?",
+        "q": "Apakah ekstensi mendukung momo dan mo Store+?",
         "a": "Sedang dikembangkan. Saat ini data mentah hanya dapat diekspor untuk pengujian dan belum masuk statistik atau CSV. Setelah siap, keduanya akan bergabung ke dasbor yang sama.",
         "cat": "platforms"
       },

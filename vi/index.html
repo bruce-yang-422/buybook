@@ -192,15 +192,15 @@
         },
         {
           "@type": "Question",
-          "name": "Có xuất được đơn PChome 24h購物 không?",
+          "name": "Có thể xuất đơn hàng PChome 24h không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Có. Ở trang tra cứu đơn PChome, nhấn “採集全部訂單頁面” để lưu đơn theo đợt, rồi “補齊 PChome 訂單細項” để đọc chi tiết. Đơn PChome và Shopee nằm chung một CSV, cột đầu ghi nền tảng."
+            "text": "Có. Mở trang tra cứu đơn của PChome 24h, dùng tiện ích để quét đơn và bổ sung chi tiết. Tệp CSV đối soát chứa đơn từ cả PChome 24h và Shopee, với tên nền tảng ở cột đầu tiên."
           }
         },
         {
           "@type": "Question",
-          "name": "Có hỗ trợ momo購物網 và mo店+ không?",
+          "name": "Tiện ích có hỗ trợ momo và mo Store+ không?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Đang phát triển. Hiện chỉ có thể xuất dữ liệu thô để thử nghiệm, chưa tính vào thống kê hay CSV. Khi hoàn tất sẽ gộp vào cùng bảng điều khiển."
@@ -444,15 +444,15 @@
   <section class="section section--alt section--compact" id="platforms" aria-labelledby="platforms-title">
     <div class="wrap">
       <header class="section-head reveal">
-        <p class="section-head__kicker">Nền tảng hỗ trợ</p>
-        <h2 class="section-head__title" id="platforms-title">Bốn trang mua sắm phổ biến ở Đài Loan, một cuốn sổ</h2>
-        <p class="section-head__lead">Shopee Đài Loan và PChome 24h購物 đã được hỗ trợ đầy đủ. momo購物網 và mo店+ đang được phát triển và sẽ gộp vào cùng cuốn sổ.</p>
+        <p class="section-head__kicker">Nền tảng mua sắm</p>
+        <h2 class="section-head__title" id="platforms-title">Đơn Shopee Đài Loan và PChome 24h trong cùng một sổ</h2>
+        <p class="section-head__lead">Thu thập và đối soát đơn hàng từ Shopee Đài Loan và PChome 24h. Tính năng hỗ trợ momo và mo Store+ đang được phát triển.</p>
       </header>
       <ul class="platform-grid">
         <li class="platform platform--shopee reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">Shopee Đài Loan</h3><span class="platform__badge platform__badge--ready">Đã hỗ trợ</span><p class="platform__text">Quét danh sách Đơn mua rồi bổ sung chi tiết: phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn. Có thể đồng bộ hoàn tiền đã xong.</p></div></li>
-        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h購物</h3><span class="platform__badge platform__badge--ready">Đã hỗ trợ</span><p class="platform__text">Thu thập toàn bộ đơn từ trang tra cứu đơn theo từng đợt, rồi bổ sung chi tiết từng đơn. Hoàn tiền đã xác nhận có thể ghi lại trong chi tiết đơn.</p></div></li>
-        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo購物網</h3><span class="platform__badge">Đang phát triển</span><p class="platform__text">Đang phát triển phần đọc đơn. Hiện có thể xuất dữ liệu thô để thử nghiệm nhưng chưa tính vào thống kê.</p></div></li>
-        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo店+</h3><span class="platform__badge">Đang phát triển</span><p class="platform__text">Phát triển cùng momo購物網 và sẽ xuất hiện trong cùng bảng điều khiển khi hoàn tất.</p></div></li>
+        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h</h3><span class="platform__badge platform__badge--ready">Đã hỗ trợ</span><p class="platform__text">Thu thập đơn từ trang tra cứu theo từng đợt, bổ sung chi tiết và đồng bộ thông tin trả hàng, hoàn tiền.</p></div></li>
+        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo</h3><span class="platform__badge">Đang phát triển</span><p class="platform__text">Đang phát triển phần đọc đơn. Hiện có thể xuất dữ liệu thô để thử nghiệm nhưng chưa tính vào thống kê.</p></div></li>
+        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo Store+</h3><span class="platform__badge">Đang phát triển</span><p class="platform__text">Tính năng này đang được phát triển cùng momo để cả hai nền tảng dùng chung một sổ.</p></div></li>
       </ul>
     </div>
   </section>
@@ -721,11 +721,11 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
           <p class="faq__a">Shopee không cho người mua tải lịch sử mua hàng. Với Sổ chi tiêu mua sắm Đài Loan, bạn có thể xuất thành CSV đối soát (mỗi sản phẩm một dòng) và bản sao lưu JSON.</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">Có xuất được đơn PChome 24h購物 không?</summary>
-          <p class="faq__a">Có. Ở trang tra cứu đơn PChome, nhấn “採集全部訂單頁面” để lưu đơn theo đợt, rồi “補齊 PChome 訂單細項” để đọc chi tiết. Đơn PChome và Shopee nằm chung một CSV, cột đầu ghi nền tảng.</p>
+          <summary class="faq__q">Có thể xuất đơn hàng PChome 24h không?</summary>
+          <p class="faq__a">Có. Mở trang tra cứu đơn của PChome 24h, dùng tiện ích để quét đơn và bổ sung chi tiết. Tệp CSV đối soát chứa đơn từ cả PChome 24h và Shopee, với tên nền tảng ở cột đầu tiên.</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">Có hỗ trợ momo購物網 và mo店+ không?</summary>
+          <summary class="faq__q">Tiện ích có hỗ trợ momo và mo Store+ không?</summary>
           <p class="faq__a">Đang phát triển. Hiện chỉ có thể xuất dữ liệu thô để thử nghiệm, chưa tính vào thống kê hay CSV. Khi hoàn tất sẽ gộp vào cùng bảng điều khiển.</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="privacy">

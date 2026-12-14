@@ -192,15 +192,15 @@
         },
         {
           "@type": "Question",
-          "name": "PChome 24h购物的订单也能导出吗？",
+          "name": "可以导出 PChome 24h 购物订单吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以。在 PChome 订单查询页按“采集全部订单页面”分批保存订单，再按“补齐 PChome 订单细项”逐笔读取明细。PChome 与虾皮的订单会放在同一份对账 CSV，第一列标示购物平台。"
+            "text": "可以。在 PChome 订单查询页用扩展程序扫描订单，再补齐订单明细。导出的对账 CSV 包含 PChome 24h 购物与虾皮的订单，第一列标示购物平台。"
           }
         },
         {
           "@type": "Question",
-          "name": "支持 momo购物网和 mo店+ 吗？",
+          "name": "扩展程序支持 momo 购物网和 mo店+ 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "正在开发。目前只能导出原始拦截数据供开发测试，还不会计入统计与对账 CSV。完成后会合并到同一个管理后台。"
@@ -444,15 +444,15 @@
   <section class="section section--alt section--compact" id="platforms" aria-labelledby="platforms-title">
     <div class="wrap">
       <header class="section-head reveal">
-        <p class="section-head__kicker">支持平台</p>
-        <h2 class="section-head__title" id="platforms-title">台湾常用的四个电商，一本账管理</h2>
-        <p class="section-head__lead">虾皮购物与 PChome 24h购物已可完整采集与对账；momo购物网与 mo店+ 正在开发，完成后会合并到同一本账。</p>
+        <p class="section-head__kicker">购物平台</p>
+        <h2 class="section-head__title" id="platforms-title">台湾虾皮与 PChome 24h 购物订单，一本账管理</h2>
+        <p class="section-head__lead">已支持采集台湾虾皮与 PChome 24h 购物订单并进行对账。momo 购物网与 mo店+ 的支持正在开发。</p>
       </header>
       <ul class="platform-grid">
         <li class="platform platform--shopee reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">虾皮购物（台湾）</h3><span class="platform__badge platform__badge--ready">已支持</span><p class="platform__text">扫描“我的购买”列表并补齐明细，获取商品规格、实付金额、付款方式与发票号码，也能同步已完成的退款。</p></div></li>
-        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h购物</h3><span class="platform__badge platform__badge--ready">已支持</span><p class="platform__text">在订单查询页分批采集全部订单，再逐笔补齐细项。已确认的退款可在订单明细登记。</p></div></li>
-        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo购物网</h3><span class="platform__badge">开发中</span><p class="platform__text">订单解析开发中。目前可导出原始拦截数据供开发测试，暂不计入统计。</p></div></li>
-        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo店+</h3><span class="platform__badge">开发中</span><p class="platform__text">与 momo购物网一同开发中，完成后会出现在同一个管理后台。</p></div></li>
+        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h 购物</h3><span class="platform__badge platform__badge--ready">已支持</span><p class="platform__text">从订单查询页分批采集订单，逐笔补齐商品明细，并同步退货和退款记录。</p></div></li>
+        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo 购物网</h3><span class="platform__badge">开发中</span><p class="platform__text">订单解析开发中。目前可导出原始拦截数据供开发测试，暂不计入统计。</p></div></li>
+        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo店+</h3><span class="platform__badge">开发中</span><p class="platform__text">与 momo 购物网同步开发，计划整合至同一本账。</p></div></li>
       </ul>
     </div>
   </section>
@@ -721,11 +721,11 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
           <p class="faq__a">虾皮买家端没有提供可直接下载的消费记录。安装台湾电商消费账本后，可把购买记录导出为对账 CSV（每项商品一行）与订单备份 JSON。</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">PChome 24h购物的订单也能导出吗？</summary>
-          <p class="faq__a">可以。在 PChome 订单查询页按“采集全部订单页面”分批保存订单，再按“补齐 PChome 订单细项”逐笔读取明细。PChome 与虾皮的订单会放在同一份对账 CSV，第一列标示购物平台。</p>
+          <summary class="faq__q">可以导出 PChome 24h 购物订单吗？</summary>
+          <p class="faq__a">可以。在 PChome 订单查询页用扩展程序扫描订单，再补齐订单明细。导出的对账 CSV 包含 PChome 24h 购物与虾皮的订单，第一列标示购物平台。</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">支持 momo购物网和 mo店+ 吗？</summary>
+          <summary class="faq__q">扩展程序支持 momo 购物网和 mo店+ 吗？</summary>
           <p class="faq__a">正在开发。目前只能导出原始拦截数据供开发测试，还不会计入统计与对账 CSV。完成后会合并到同一个管理后台。</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="privacy">

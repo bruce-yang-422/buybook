@@ -119,9 +119,9 @@
     "text": "Đối chiếu ngày và số tiền thanh toán, rồi tìm trong bảng điều khiển theo nền tảng, ngày, tên sản phẩm hoặc mã đơn để tìm lại đơn, kiểm tra phân loại và tổng tiền đã trả."
   },
   "platforms": {
-    "kicker": "Nền tảng hỗ trợ",
-    "title": "Bốn trang mua sắm phổ biến ở Đài Loan, một cuốn sổ",
-    "lead": "Shopee Đài Loan và PChome 24h購物 đã được hỗ trợ đầy đủ. momo購物網 và mo店+ đang được phát triển và sẽ gộp vào cùng cuốn sổ.",
+    "kicker": "Nền tảng mua sắm",
+    "title": "Đơn Shopee Đài Loan và PChome 24h trong cùng một sổ",
+    "lead": "Thu thập và đối soát đơn hàng từ Shopee Đài Loan và PChome 24h. Tính năng hỗ trợ momo và mo Store+ đang được phát triển.",
     "ready": "Đã hỗ trợ",
     "soon": "Đang phát triển",
     "items": [
@@ -130,16 +130,16 @@
         "text": "Quét danh sách Đơn mua rồi bổ sung chi tiết: phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn. Có thể đồng bộ hoàn tiền đã xong."
       },
       {
-        "name": "PChome 24h購物",
-        "text": "Thu thập toàn bộ đơn từ trang tra cứu đơn theo từng đợt, rồi bổ sung chi tiết từng đơn. Hoàn tiền đã xác nhận có thể ghi lại trong chi tiết đơn."
+        "name": "PChome 24h",
+        "text": "Thu thập đơn từ trang tra cứu theo từng đợt, bổ sung chi tiết và đồng bộ thông tin trả hàng, hoàn tiền."
       },
       {
-        "name": "momo購物網",
+        "name": "momo",
         "text": "Đang phát triển phần đọc đơn. Hiện có thể xuất dữ liệu thô để thử nghiệm nhưng chưa tính vào thống kê."
       },
       {
-        "name": "mo店+",
-        "text": "Phát triển cùng momo購物網 và sẽ xuất hiện trong cùng bảng điều khiển khi hoàn tất."
+        "name": "mo Store+",
+        "text": "Tính năng này đang được phát triển cùng momo để cả hai nền tảng dùng chung một sổ."
       }
     ]
   },
@@ -343,12 +343,12 @@
         "cat": "platforms"
       },
       {
-        "q": "Có xuất được đơn PChome 24h購物 không?",
-        "a": "Có. Ở trang tra cứu đơn PChome, nhấn “採集全部訂單頁面” để lưu đơn theo đợt, rồi “補齊 PChome 訂單細項” để đọc chi tiết. Đơn PChome và Shopee nằm chung một CSV, cột đầu ghi nền tảng.",
+        "q": "Có thể xuất đơn hàng PChome 24h không?",
+        "a": "Có. Mở trang tra cứu đơn của PChome 24h, dùng tiện ích để quét đơn và bổ sung chi tiết. Tệp CSV đối soát chứa đơn từ cả PChome 24h và Shopee, với tên nền tảng ở cột đầu tiên.",
         "cat": "platforms"
       },
       {
-        "q": "Có hỗ trợ momo購物網 và mo店+ không?",
+        "q": "Tiện ích có hỗ trợ momo và mo Store+ không?",
         "a": "Đang phát triển. Hiện chỉ có thể xuất dữ liệu thô để thử nghiệm, chưa tính vào thống kê hay CSV. Khi hoàn tất sẽ gộp vào cùng bảng điều khiển.",
         "cat": "platforms"
       },

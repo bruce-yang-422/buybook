@@ -192,15 +192,15 @@
         },
         {
           "@type": "Question",
-          "name": "PChome 24h購物 の注文も書き出せますか？",
+          "name": "PChome 24h の注文を書き出せますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい。PChome の注文照会ページで「採集全部訂單頁面」を押して注文を分割保存し、「補齊 PChome 訂單細項」で明細を読み取ります。PChome と Shopee の注文は同じ照合 CSV に入り、1列目に購入サイトが表示されます。"
+            "text": "はい。PChome 24h の注文照会ページで拡張機能から注文を取り込み、明細を補完してください。照合用 CSV には PChome 24h と Shopee の注文が入り、1 列目に購入サイトが表示されます。"
           }
         },
         {
           "@type": "Question",
-          "name": "momo購物網と mo店+ に対応していますか？",
+          "name": "momo と mo Store+ に対応していますか？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "開発中です。現在は検証用の生データを書き出せるだけで、集計や照合 CSV には含まれません。完成後は同じ管理画面にまとまります。"
@@ -444,15 +444,15 @@
   <section class="section section--alt section--compact" id="platforms" aria-labelledby="platforms-title">
     <div class="wrap">
       <header class="section-head reveal">
-        <p class="section-head__kicker">対応サイト</p>
-        <h2 class="section-head__title" id="platforms-title">台湾の主要 EC 4 サイトを一冊で管理</h2>
-        <p class="section-head__lead">Shopee 台湾と PChome 24h購物 は取得から照合まで対応済み。momo購物網と mo店+ は開発中で、完成後は同じ台帳にまとまります。</p>
+        <p class="section-head__kicker">対象サイト</p>
+        <h2 class="section-head__title" id="platforms-title">台湾の Shopee と PChome 24h を一つの台帳に</h2>
+        <p class="section-head__lead">台湾の Shopee と PChome 24h の注文を取り込み、支出明細を照合できます。momo と mo Store+ への対応は開発中です。</p>
       </header>
       <ul class="platform-grid">
         <li class="platform platform--shopee reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-shopee.svg" alt="" width="44" height="44"><div><h3 class="platform__name">Shopee 台湾</h3><span class="platform__badge platform__badge--ready">対応済み</span><p class="platform__text">「購入履歴」の一覧を読み取り、商品の仕様、支払額、支払方法、レシート番号を補完。完了した返金も同期できます。</p></div></li>
-        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h購物</h3><span class="platform__badge platform__badge--ready">対応済み</span><p class="platform__text">注文照会ページから全注文を分割して取得し、1件ずつ明細を補完。確定した返金は注文明細で登録できます。</p></div></li>
-        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo購物網</h3><span class="platform__badge">開発中</span><p class="platform__text">注文の解析を開発中。現在は検証用の生データを書き出せますが、集計にはまだ含まれません。</p></div></li>
-        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo店+</h3><span class="platform__badge">開発中</span><p class="platform__text">momo購物網と並行して開発中。完成後は同じ管理画面に表示されます。</p></div></li>
+        <li class="platform platform--pchome reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-pchome.svg" alt="" width="44" height="44"><div><h3 class="platform__name">PChome 24h</h3><span class="platform__badge platform__badge--ready">対応済み</span><p class="platform__text">注文照会ページから注文をまとめて取り込み、明細を補完できます。返品・返金の情報も同期できます。</p></div></li>
+        <li class="platform platform--momo platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-momo.svg" alt="" width="44" height="44"><div><h3 class="platform__name">momo</h3><span class="platform__badge">開発中</span><p class="platform__text">注文の解析を開発中。現在は検証用の生データを書き出せますが、集計にはまだ含まれません。</p></div></li>
+        <li class="platform platform--moshop platform--soon reveal"><img class="platform__logo" src="../browser-extension/assets/brand/platform-moshop.svg" alt="" width="44" height="44"><div><h3 class="platform__name">mo Store+</h3><span class="platform__badge">開発中</span><p class="platform__text">momo と並行して開発を進めており、両サービスを同じ台帳で管理できるようにする予定です。</p></div></li>
       </ul>
     </div>
   </section>
@@ -721,11 +721,11 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
           <p class="faq__a">Shopee には購入者向けの履歴ダウンロードがありません。台湾EC支出台帳を使えば、照合用 CSV（商品ごとに1行）と注文バックアップ JSON として書き出せます。</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">PChome 24h購物 の注文も書き出せますか？</summary>
-          <p class="faq__a">はい。PChome の注文照会ページで「採集全部訂單頁面」を押して注文を分割保存し、「補齊 PChome 訂單細項」で明細を読み取ります。PChome と Shopee の注文は同じ照合 CSV に入り、1列目に購入サイトが表示されます。</p>
+          <summary class="faq__q">PChome 24h の注文を書き出せますか？</summary>
+          <p class="faq__a">はい。PChome 24h の注文照会ページで拡張機能から注文を取り込み、明細を補完してください。照合用 CSV には PChome 24h と Shopee の注文が入り、1 列目に購入サイトが表示されます。</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="platforms">
-          <summary class="faq__q">momo購物網と mo店+ に対応していますか？</summary>
+          <summary class="faq__q">momo と mo Store+ に対応していますか？</summary>
           <p class="faq__a">開発中です。現在は検証用の生データを書き出せるだけで、集計や照合 CSV には含まれません。完成後は同じ管理画面にまとまります。</p>
         </details>
         <details class="faq__item reveal" data-faq-cat="privacy">
