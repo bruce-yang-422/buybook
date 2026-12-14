@@ -39,7 +39,7 @@
     "in_development": "Đang phát triển: momo và mo Store+"
   },
   "mock": {
-    "aria": "Minh họa bảng điều khiển: phân tích chi tiêu với tổng chi, số đơn, biểu đồ cột theo tháng và đơn gần đây",
+    "aria": "Bảng điều khiển minh họa chi tiêu ròng, số đơn hợp lệ, tỷ lệ hoàn tiền, tỷ trọng theo nền tảng và xu hướng theo tháng",
     "window": "Sổ chi tiêu mua sắm Đài Loan",
     "tabs": [
       "Phân tích",
@@ -48,19 +48,19 @@
     ],
     "stats": [
       {
-        "label": "Tổng chi tiêu",
+        "label": "Chi tiêu ròng",
         "value": "NT$12.486"
       },
       {
-        "label": "Đơn hàng",
+        "label": "Đơn hợp lệ",
         "value": "37"
       },
       {
-        "label": "Sản phẩm",
-        "value": "58"
+        "label": "Tỷ lệ hoàn tiền",
+        "value": "4,5%"
       }
     ],
-    "chart": "Số tiền đã trả theo tháng",
+    "chart": "Chi tiêu ròng theo tháng",
     "months": [
       "T5",
       "T6",
@@ -161,7 +161,7 @@
       {
         "when": "Theo dõi chi tiêu",
         "title": "Tháng này bạn chi nhiều nhất ở trang nào?",
-        "text": "Phân tích chi tiêu so sánh tỷ trọng từng nền tảng và xu hướng chi tiêu ròng. Chọn nhiều tháng để xem lại bất kỳ giai đoạn nào."
+        "text": "So sánh chi tiêu qua các năm bằng bản đồ nhiệt theo tháng và xem tác động của khoản hoàn tiền bằng biểu đồ thác nước. Chọn nền tảng, cửa hàng, phương thức thanh toán hoặc khoảng giá trị đơn để cập nhật các chỉ số và báo cáo liên quan."
       },
       {
         "when": "Đổi máy hoặc cài lại trình duyệt",
@@ -449,7 +449,7 @@
       "Shopee: quét danh sách Đơn mua và bổ sung chi tiết",
       "PChome 24h購物: thu thập trang tra cứu đơn theo đợt và bổ sung chi tiết",
       "Chi tiết gồm phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn",
-      "Phân tích chi tiêu: tỷ trọng theo nền tảng và xu hướng chi tiêu ròng",
+      "Bảng phân tích chi tiêu có bộ lọc liên kết, so sánh qua các năm, bản đồ nhiệt theo tháng và biểu đồ thác nước hoàn tiền",
       "Đối soát theo nền tảng, ngày, trạng thái và từ khóa",
       "Trừ hoàn tiền đã xác nhận để ra chi tiêu ròng",
       "Xuất CSV đối soát (UTF-8 có BOM, mở được bằng Excel)",

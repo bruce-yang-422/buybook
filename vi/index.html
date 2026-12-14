@@ -112,7 +112,7 @@
         "Shopee: quét danh sách Đơn mua và bổ sung chi tiết",
         "PChome 24h購物: thu thập trang tra cứu đơn theo đợt và bổ sung chi tiết",
         "Chi tiết gồm phân loại, số tiền đã trả, phương thức thanh toán và số hóa đơn",
-        "Phân tích chi tiêu: tỷ trọng theo nền tảng và xu hướng chi tiêu ròng",
+        "Bảng phân tích chi tiêu có bộ lọc liên kết, so sánh qua các năm, bản đồ nhiệt theo tháng và biểu đồ thác nước hoàn tiền",
         "Đối soát theo nền tảng, ngày, trạng thái và từ khóa",
         "Trừ hoàn tiền đã xác nhận để ra chi tiêu ròng",
         "Xuất CSV đối soát (UTF-8 có BOM, mở được bằng Excel)",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="Minh họa bảng điều khiển: phân tích chi tiêu với tổng chi, số đơn, biểu đồ cột theo tháng và đơn gần đây">
+        <div class="mock" data-mock-root aria-label="Bảng điều khiển minh họa chi tiêu ròng, số đơn hợp lệ, tỷ lệ hoàn tiền, tỷ trọng theo nền tảng và xu hướng theo tháng">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">Sổ chi tiêu mua sắm Đài Loan</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>Tổng chi tiêu</small><strong>NT$12.486</strong></div>
-                <div class="mock__stat"><small>Đơn hàng</small><strong>37</strong></div>
-                <div class="mock__stat"><small>Sản phẩm</small><strong>58</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>Chi tiêu ròng</small><strong>NT$12.486</strong></div>
+                <div class="mock__stat"><small>Đơn hợp lệ</small><strong>37</strong></div>
+                <div class="mock__stat"><small>Tỷ lệ hoàn tiền</small><strong>4,5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>Số tiền đã trả theo tháng</small>
+                <small>Chi tiêu ròng theo tháng</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">Theo dõi chi tiêu</p>
           <h3 class="feature__title">Tháng này bạn chi nhiều nhất ở trang nào?</h3>
-          <p class="feature__text">Phân tích chi tiêu so sánh tỷ trọng từng nền tảng và xu hướng chi tiêu ròng. Chọn nhiều tháng để xem lại bất kỳ giai đoạn nào.</p>
+          <p class="feature__text">So sánh chi tiêu qua các năm bằng bản đồ nhiệt theo tháng và xem tác động của khoản hoàn tiền bằng biểu đồ thác nước. Chọn nền tảng, cửa hàng, phương thức thanh toán hoặc khoảng giá trị đơn để cập nhật các chỉ số và báo cáo liên quan.</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>

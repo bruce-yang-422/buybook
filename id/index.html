@@ -112,7 +112,7 @@
         "Shopee: pindai daftar Pesanan Saya dan lengkapi detail",
         "PChome 24h購物: ambil halaman pencarian pesanan secara bertahap dan lengkapi detail",
         "Detail berisi varian, jumlah dibayar, metode pembayaran, dan nomor faktur",
-        "Analisis belanja: porsi per platform dan tren belanja bersih",
+        "Dasbor belanja interaktif dengan filter silang, tren tahunan, peta panas bulanan, dan grafik waterfall pengembalian dana",
         "Rekonsiliasi berdasarkan platform, tanggal, status, dan kata kunci",
         "Refund yang dikonfirmasi dikurangkan untuk belanja bersih",
         "Ekspor CSV rekonsiliasi (UTF-8 dengan BOM, terbuka di Excel)",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="Contoh dasbor: analisis belanja dengan total belanja, jumlah pesanan, grafik batang bulanan, dan pesanan terbaru">
+        <div class="mock" data-mock-root aria-label="Pratinjau dasbor belanja dengan belanja bersih, jumlah pesanan, rasio pengembalian dana, porsi platform, dan tren bulanan">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">Buku Belanja Online Taiwan</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>Total belanja</small><strong>NT$12.486</strong></div>
-                <div class="mock__stat"><small>Pesanan</small><strong>37</strong></div>
-                <div class="mock__stat"><small>Barang</small><strong>58</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>Belanja bersih</small><strong>NT$12.486</strong></div>
+                <div class="mock__stat"><small>Pesanan yang dihitung</small><strong>37</strong></div>
+                <div class="mock__stat"><small>Rasio pengembalian dana</small><strong>4,5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>Jumlah dibayar per bulan</small>
+                <small>Belanja bersih bulanan</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">Memantau pengeluaran</p>
           <h3 class="feature__title">Di situs mana belanja terbanyak bulan ini?</h3>
-          <p class="feature__text">Analisis belanja membandingkan porsi tiap platform dan tren belanja bersih. Pilih beberapa bulan untuk meninjau periode mana pun.</p>
+          <p class="feature__text">Bandingkan pengeluaran antar tahun dengan peta panas bulanan dan grafik waterfall pengembalian dana. Pilih platform, toko, metode pembayaran, atau rentang nilai pesanan untuk memperbarui metrik dan laporan terkait.</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>

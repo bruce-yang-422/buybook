@@ -39,7 +39,7 @@
     "in_development": "Dalam pengembangan: momo dan mo Store+"
   },
   "mock": {
-    "aria": "Contoh dasbor: analisis belanja dengan total belanja, jumlah pesanan, grafik batang bulanan, dan pesanan terbaru",
+    "aria": "Pratinjau dasbor belanja dengan belanja bersih, jumlah pesanan, rasio pengembalian dana, porsi platform, dan tren bulanan",
     "window": "Buku Belanja Online Taiwan",
     "tabs": [
       "Analisis",
@@ -48,19 +48,19 @@
     ],
     "stats": [
       {
-        "label": "Total belanja",
+        "label": "Belanja bersih",
         "value": "NT$12.486"
       },
       {
-        "label": "Pesanan",
+        "label": "Pesanan yang dihitung",
         "value": "37"
       },
       {
-        "label": "Barang",
-        "value": "58"
+        "label": "Rasio pengembalian dana",
+        "value": "4,5%"
       }
     ],
-    "chart": "Jumlah dibayar per bulan",
+    "chart": "Belanja bersih bulanan",
     "months": [
       "Mei",
       "Jun",
@@ -161,7 +161,7 @@
       {
         "when": "Memantau pengeluaran",
         "title": "Di situs mana belanja terbanyak bulan ini?",
-        "text": "Analisis belanja membandingkan porsi tiap platform dan tren belanja bersih. Pilih beberapa bulan untuk meninjau periode mana pun."
+        "text": "Bandingkan pengeluaran antar tahun dengan peta panas bulanan dan grafik waterfall pengembalian dana. Pilih platform, toko, metode pembayaran, atau rentang nilai pesanan untuk memperbarui metrik dan laporan terkait."
       },
       {
         "when": "Ganti komputer atau browser",
@@ -449,7 +449,7 @@
       "Shopee: pindai daftar Pesanan Saya dan lengkapi detail",
       "PChome 24h購物: ambil halaman pencarian pesanan secara bertahap dan lengkapi detail",
       "Detail berisi varian, jumlah dibayar, metode pembayaran, dan nomor faktur",
-      "Analisis belanja: porsi per platform dan tren belanja bersih",
+      "Dasbor belanja interaktif dengan filter silang, tren tahunan, peta panas bulanan, dan grafik waterfall pengembalian dana",
       "Rekonsiliasi berdasarkan platform, tanggal, status, dan kata kunci",
       "Refund yang dikonfirmasi dikurangkan untuk belanja bersih",
       "Ekspor CSV rekonsiliasi (UTF-8 dengan BOM, terbuka di Excel)",

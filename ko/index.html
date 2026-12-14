@@ -112,7 +112,7 @@
         "Shopee: ‘나의 구매’ 목록 스캔과 상세 내역 채우기",
         "PChome 24h購物: 주문 조회 페이지 분할 수집과 상세 내역 채우기",
         "상세 내역에 상품 옵션, 결제 금액, 결제 수단, 영수증 번호 포함",
-        "지출 분석: 플랫폼별 비중과 순지출 추이",
+        "교차 필터, 연도별 비교, 월별 히트맵, 환불 워터폴 차트를 제공하는 지출 분석",
         "주문 대조: 플랫폼, 날짜, 상태, 키워드로 필터링",
         "확인된 환불을 빼서 순지출 계산",
         "대조용 CSV 내보내기(UTF-8 BOM 포함, Excel에서 바로 열림)",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="관리 화면 예시: 지출 분석에 지출 금액, 주문 수, 월별 결제액 막대그래프, 최근 주문 표시">
+        <div class="mock" data-mock-root aria-label="순지출, 유효 주문 수, 환불률, 플랫폼 비중, 월별 추이를 보여 주는 지출 분석 예시">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">대만 온라인 쇼핑 지출 장부</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>총지출</small><strong>NT$12,486</strong></div>
-                <div class="mock__stat"><small>주문</small><strong>37건</strong></div>
-                <div class="mock__stat"><small>상품</small><strong>58개</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>순지출</small><strong>NT$12,486</strong></div>
+                <div class="mock__stat"><small>유효 주문</small><strong>37건</strong></div>
+                <div class="mock__stat"><small>환불률</small><strong>4.5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>월별 결제 금액</small>
+                <small>월별 순지출</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">지출 흐름이 궁금할 때</p>
           <h3 class="feature__title">이번 달 가장 많이 쓴 쇼핑몰은?</h3>
-          <p class="feature__text">지출 분석에서 플랫폼별 비중과 순지출 추이를 비교합니다. 여러 달을 선택해 원하는 기간을 돌아볼 수 있습니다.</p>
+          <p class="feature__text">월별 히트맵으로 연도별 소비를 비교하고 워터폴 차트에서 환불이 순지출에 미친 영향을 확인하세요. 플랫폼, 판매점, 결제 수단 또는 주문 금액대를 선택하면 관련 지표와 보고서가 함께 갱신됩니다.</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>

@@ -112,7 +112,7 @@
         "Shopee：「購入履歴」の一覧を読み取り明細を補完",
         "PChome 24h購物：注文照会ページを分割取得し明細を補完",
         "明細には商品の仕様、支払額、支払方法、レシート番号を含む",
-        "支出分析：サイト別の割合と純支出の推移",
+        "連動フィルター、前年比較、月別ヒートマップ、返金ウォーターフォール図を備えた支出分析",
         "注文照合：サイト、日付、状態、キーワードで絞り込み",
         "確定した返金を差し引いて純支出を計算",
         "照合用 CSV の書き出し（UTF-8 BOM 付き、Excel で開ける）",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="管理画面のイメージ：支出分析に支出額、注文数、月別支払額の棒グラフ、最近の注文を表示">
+        <div class="mock" data-mock-root aria-label="純支出、有効な注文数、返金率、サイト別の割合、月別推移を表示する支出分析のイメージ">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">台湾EC支出台帳</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>支出合計</small><strong>NT$12,486</strong></div>
-                <div class="mock__stat"><small>注文数</small><strong>37件</strong></div>
-                <div class="mock__stat"><small>商品数</small><strong>58点</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>純支出</small><strong>NT$12,486</strong></div>
+                <div class="mock__stat"><small>有効な注文</small><strong>37件</strong></div>
+                <div class="mock__stat"><small>返金率</small><strong>4.5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>月別の支払額</small>
+                <small>月別の純支出</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">支出の推移を知りたいとき</p>
           <h3 class="feature__title">今月いちばん使ったのはどのサイト？</h3>
-          <p class="feature__text">支出分析でサイト別の割合と純支出の推移を比較。複数月を選んで、好きな期間を振り返れます。</p>
+          <p class="feature__text">年ごとの支出を月別ヒートマップで比較し、返金が純支出に与える影響をウォーターフォール図で確認できます。サイト、店舗、支払方法、注文金額帯を選ぶと、関連する指標とレポートが更新されます。</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>

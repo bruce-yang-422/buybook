@@ -112,7 +112,7 @@
         "Shopee: scan the My Purchase list and fill in order details",
         "PChome 24h購物: capture order lookup pages in batches and fill in details",
         "Details include item variants, amount paid, payment method and invoice number",
-        "Spending analysis: share by platform and net spending trend",
+        "Interactive spending dashboard with cross-filters, year-over-year trends, monthly heatmaps, and a refund waterfall",
         "Reconcile orders by platform, date, status and keyword",
         "Confirmed refunds deducted for net spending",
         "Reconciliation CSV export (UTF-8 with BOM, opens in Excel)",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="Dashboard mockup: spending analysis with total spent, order count, a monthly paid-amount bar chart and recent orders">
+        <div class="mock" data-mock-root aria-label="Spending dashboard preview with net spending, eligible orders, refund rate, platform share, and monthly trends">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">Taiwan E-commerce Expense Ledger</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>Total spent</small><strong>NT$12,486</strong></div>
-                <div class="mock__stat"><small>Orders</small><strong>37</strong></div>
-                <div class="mock__stat"><small>Items</small><strong>58</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>Net spending</small><strong>NT$12,486</strong></div>
+                <div class="mock__stat"><small>Eligible orders</small><strong>37</strong></div>
+                <div class="mock__stat"><small>Refund rate</small><strong>4.5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>Amount paid by month</small>
+                <small>Monthly net spending</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">Tracking your spending</p>
           <h3 class="feature__title">Which site did you spend the most on this month?</h3>
-          <p class="feature__text">Spending analysis compares each platform's share and your net spending trend. Select multiple months to review any period.</p>
+          <p class="feature__text">Compare spending across years with monthly heatmaps and a refund waterfall. Select a platform, merchant, payment method, or order amount range to update the related metrics and reports.</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>

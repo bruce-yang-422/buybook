@@ -112,7 +112,7 @@
         "蝦皮：從「我的購買」掃描購買清單並補齊明細",
         "PChome 24h購物：分批採集訂單查詢頁並補齊訂單細項",
         "明細包含商品規格、實付金額、付款方式與發票號碼",
-        "消費分析：各平台花費占比與淨支出趨勢",
+        "可交叉篩選的消費分析，含跨年趨勢、月度熱力圖與退款瀑布圖",
         "訂單對帳：依平台、日期、狀態與關鍵字篩選",
         "已確認退款自動扣除，算出淨支出",
         "匯出對帳 CSV（UTF-8 含 BOM，Excel 可直接開啟）",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="管理後台示意畫面：消費分析顯示消費金額、訂單數、每月實付趨勢長條圖及最近訂單">
+        <div class="mock" data-mock-root aria-label="消費分析示意：淨支出、有效訂單、退款率、平台占比與月度趨勢">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">台灣電商消費帳本</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>總消費金額</small><strong>$12,486</strong></div>
-                <div class="mock__stat"><small>累計訂單</small><strong>37 筆</strong></div>
-                <div class="mock__stat"><small>商品總件數</small><strong>58 件</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>淨支出</small><strong>$12,486</strong></div>
+                <div class="mock__stat"><small>有效訂單</small><strong>37 筆</strong></div>
+                <div class="mock__stat"><small>退款率</small><strong>4.5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>實付金額趨勢</small>
+                <small>月度淨支出</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">想了解花費變化</p>
           <h3 class="feature__title">這個月在哪個平台花最多？</h3>
-          <p class="feature__text">「消費分析」比較各平台的花費占比與淨支出趨勢。可多選月份，回顧任何一段期間的購物習慣。</p>
+          <p class="feature__text">「消費分析」提供跨年趨勢、歷年月度熱力圖與退款瀑布圖。點選平台、賣場、付款方式或金額區間，相關指標和報表會同步更新。</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>

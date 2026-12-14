@@ -112,7 +112,7 @@
         "虾皮：从“我的购买”扫描购买列表并补齐明细",
         "PChome 24h购物：分批采集订单查询页并补齐订单细项",
         "明细包含商品规格、实付金额、付款方式与发票号码",
-        "消费分析：各平台花费占比与净支出趋势",
+        "支持交叉筛选的消费分析，包含跨年趋势、月度热力图与退款瀑布图",
         "订单对账：按平台、日期、状态与关键词筛选",
         "已确认退款自动扣除，得出净支出",
         "导出对账 CSV（UTF-8 含 BOM，Excel 可直接打开）",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="管理后台示意画面：消费分析显示消费金额、订单数、每月实付趋势柱状图及最近订单">
+        <div class="mock" data-mock-root aria-label="消费分析示意：净支出、有效订单、退款率、平台占比与月度趋势">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">台湾电商消费账本</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>总消费金额</small><strong>NT$12,486</strong></div>
-                <div class="mock__stat"><small>累计订单</small><strong>37 笔</strong></div>
-                <div class="mock__stat"><small>商品总件数</small><strong>58 件</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>净支出</small><strong>NT$12,486</strong></div>
+                <div class="mock__stat"><small>有效订单</small><strong>37 笔</strong></div>
+                <div class="mock__stat"><small>退款率</small><strong>4.5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>实付金额趋势</small>
+                <small>月度净支出</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">想了解开销变化</p>
           <h3 class="feature__title">这个月在哪个平台花得最多？</h3>
-          <p class="feature__text">“消费分析”比较各平台的花费占比与净支出趋势。可多选月份，回顾任何一段时间的购物习惯。</p>
+          <p class="feature__text">“消费分析”提供跨年趋势、历年月度热力图与退款瀑布图。点击平台、店铺、付款方式或金额区间，相关指标和报表会同步更新。</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>

@@ -39,7 +39,7 @@
     "in_development": "In development: momo & mo Store+"
   },
   "mock": {
-    "aria": "Dashboard mockup: spending analysis with total spent, order count, a monthly paid-amount bar chart and recent orders",
+    "aria": "Spending dashboard preview with net spending, eligible orders, refund rate, platform share, and monthly trends",
     "window": "Taiwan E-commerce Expense Ledger",
     "tabs": [
       "Spending",
@@ -48,19 +48,19 @@
     ],
     "stats": [
       {
-        "label": "Total spent",
+        "label": "Net spending",
         "value": "NT$12,486"
       },
       {
-        "label": "Orders",
+        "label": "Eligible orders",
         "value": "37"
       },
       {
-        "label": "Items",
-        "value": "58"
+        "label": "Refund rate",
+        "value": "4.5%"
       }
     ],
-    "chart": "Amount paid by month",
+    "chart": "Monthly net spending",
     "months": [
       "May",
       "Jun",
@@ -161,7 +161,7 @@
       {
         "when": "Tracking your spending",
         "title": "Which site did you spend the most on this month?",
-        "text": "Spending analysis compares each platform's share and your net spending trend. Select multiple months to review any period."
+        "text": "Compare spending across years with monthly heatmaps and a refund waterfall. Select a platform, merchant, payment method, or order amount range to update the related metrics and reports."
       },
       {
         "when": "New computer or fresh browser",
@@ -449,7 +449,7 @@
       "Shopee: scan the My Purchase list and fill in order details",
       "PChome 24h購物: capture order lookup pages in batches and fill in details",
       "Details include item variants, amount paid, payment method and invoice number",
-      "Spending analysis: share by platform and net spending trend",
+      "Interactive spending dashboard with cross-filters, year-over-year trends, monthly heatmaps, and a refund waterfall",
       "Reconcile orders by platform, date, status and keyword",
       "Confirmed refunds deducted for net spending",
       "Reconciliation CSV export (UTF-8 with BOM, opens in Excel)",

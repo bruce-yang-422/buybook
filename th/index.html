@@ -112,7 +112,7 @@
         "Shopee: สแกนรายการการซื้อของฉันและเติมรายละเอียด",
         "PChome 24h購物: เก็บหน้าค้นหาคำสั่งซื้อเป็นชุดและเติมรายละเอียด",
         "รายละเอียดมีตัวเลือกสินค้า ยอดที่จ่าย วิธีชำระเงิน และเลขใบกำกับภาษี",
-        "วิเคราะห์ค่าใช้จ่าย: สัดส่วนแต่ละแพลตฟอร์มและแนวโน้มสุทธิ",
+        "แดชบอร์ดค่าใช้จ่ายพร้อมตัวกรองเชื่อมโยง การเปรียบเทียบข้ามปี แผนที่ความร้อนรายเดือน และแผนภูมิน้ำตกแสดงเงินคืน",
         "กระทบยอดตามแพลตฟอร์ม วันที่ สถานะ และคำค้น",
         "หักเงินคืนที่ยืนยันแล้วเป็นค่าใช้จ่ายสุทธิ",
         "ส่งออก CSV กระทบยอด (UTF-8 พร้อม BOM เปิดใน Excel ได้)",
@@ -368,7 +368,7 @@
       </div>
 
       <figure class="mock-wrap">
-        <div class="mock" data-mock-root aria-label="ภาพจำลองแดชบอร์ด: วิเคราะห์ค่าใช้จ่าย แสดงยอดใช้จ่าย จำนวนคำสั่งซื้อ กราฟแท่งรายเดือน และคำสั่งซื้อล่าสุด">
+        <div class="mock" data-mock-root aria-label="ตัวอย่างแดชบอร์ดที่แสดงค่าใช้จ่ายสุทธิ จำนวนคำสั่งซื้อ อัตราการคืนเงิน สัดส่วนแต่ละแพลตฟอร์ม และแนวโน้มรายเดือน">
           <div class="mock__bar">
             <i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i>
             <span class="mock__url">บัญชีค่าใช้จ่ายช้อปปิ้งไต้หวัน</span>
@@ -383,16 +383,16 @@
             <!-- Panel 0: BI 消費分析 -->
             <div class="mock__panel" data-mock-panel="0">
               <div class="mock__stats">
-                <div class="mock__stat mock__stat--featured"><small>ยอดใช้จ่ายรวม</small><strong>NT$12,486</strong></div>
-                <div class="mock__stat"><small>คำสั่งซื้อ</small><strong>37</strong></div>
-                <div class="mock__stat"><small>สินค้า</small><strong>58</strong></div>
+                <div class="mock__stat mock__stat--featured"><small>ค่าใช้จ่ายสุทธิ</small><strong>NT$12,486</strong></div>
+                <div class="mock__stat"><small>คำสั่งซื้อที่นับรวม</small><strong>37</strong></div>
+                <div class="mock__stat"><small>อัตราการคืนเงิน</small><strong>4.5%</strong></div>
               </div>
               <div class="mock__share" aria-hidden="true">
                 <div class="mock__share-bar"><span class="mock__share-shopee" style="width:72%"></span><span class="mock__share-pchome" style="width:28%"></span></div>
                 <div class="mock__share-meta"><span><i></i>Shopee 72%</span><span><i class="is-pchome"></i>PChome 28%</span></div>
               </div>
               <div class="mock__chart">
-                <small>ยอดชำระรายเดือน</small>
+                <small>ค่าใช้จ่ายสุทธิรายเดือน</small>
                 <div class="mock__bars">
                   <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
                   <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
@@ -511,7 +511,7 @@
           <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
           <p class="feature__when">ติดตามการใช้จ่าย</p>
           <h3 class="feature__title">เดือนนี้ใช้จ่ายเว็บไหนมากที่สุด?</h3>
-          <p class="feature__text">การวิเคราะห์ค่าใช้จ่ายเปรียบเทียบสัดส่วนแต่ละแพลตฟอร์มและแนวโน้มค่าใช้จ่ายสุทธิ เลือกได้หลายเดือนเพื่อทบทวนช่วงใดก็ได้</p>
+          <p class="feature__text">เปรียบเทียบค่าใช้จ่ายข้ามปีด้วยแผนที่ความร้อนรายเดือนและดูผลของเงินคืนในแผนภูมิน้ำตก เลือกแพลตฟอร์ม ร้านค้า วิธีชำระเงิน หรือช่วงยอดสั่งซื้อเพื่ออัปเดตตัวชี้วัดและรายงานที่เกี่ยวข้องพร้อมกัน</p>
         </article>
         <article class="feature reveal">
           <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
