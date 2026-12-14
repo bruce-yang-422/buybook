@@ -40,8 +40,14 @@ node_modules/
 *.crx
 *.pem
 
-# 蝦皮訂單匯出、原始回應與可能含個資的截圖
+# 電商訂單匯出、原始回應與可能含個資的截圖
 /*.csv
+buybook-expenses*.csv
+buybook-orders*.csv
+buybook-orders*.json
+buybook-preferences*.json
+buybook-purchase*.json
+buybook-raw-capture*.json
 shopee-expenses*.csv
 shopee-orders*.csv
 shopee-orders*.json

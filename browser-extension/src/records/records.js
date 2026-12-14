@@ -492,7 +492,7 @@ function refundEditor(order, trigger) {
   note.setAttribute('role', 'status');
   note.textContent = order.refundDetectedTotal > 0
     ? `已從蝦皮明細抓到 ${amount(order.refundDetectedTotal, order.currency)}；確認退款完成後按「套用退款」。`
-    : '尚未從蝦皮取得明確退款金額，請依已完成退款填入總額。填 0 可取消調整。';
+    : '尚未從平台取得明確退款金額，請依已完成退款填入總額。填 0 可取消調整。';
   if (order.refundDetectedTotal > 0 && !(order.refundTotal > 0)) save.textContent = '套用退款';
   form.append(label, save, note);
   details.append(summary, form);
@@ -530,8 +530,11 @@ function showOrder(order, trigger) {
   drawerPlatform.hidden = false;
   const status = document.querySelector('#drawer-status');
   status.textContent = order.incomplete ? '資料不完整' : orderStatusLabel(order) || '狀態未取得';
-  status.className = 'badge' + (order.incomplete ? ' pending' : status.textContent === '訂單已完成' ? ' success' : '');
-  document.querySelector('#drawer-paid-label').textContent = order.refundTotal > 0 ? '退款後淨支出' : '實付金額';
+  status.className = 'badge' + (order.incomplete ? ' pending'
+    : status.textContent === '訂單已完成' || status.textContent === '訂單成立' ? ' success'
+    : status.textContent.includes('退') || ['訂單不成立', '訂單取消', '訂單失敗'].includes(status.textContent) ? ' danger' : '');
+  document.querySelector('#drawer-paid-label').textContent = isUnpaidOrder(order)
+    ? '實付金額（不計入支出）' : order.refundTotal > 0 ? '退款後淨支出' : '實付金額';
   document.querySelector('#drawer-paid').textContent = amount(paidAmount(order), order.currency) || '—';
   const metadata = billRows([
     ['購物平台', platformLabels[order.platform || 'shopee'] || order.platform],
@@ -539,16 +542,17 @@ function showOrder(order, trigger) {
     ['下單時間', order.orderedAt || '—'],
     ['付款方式', orderPaymentMethod(order) || '—'],
     ['發票號碼', order.invoiceNumbers?.join('、') || '—'],
-    ['原始實付', order.refundTotal > 0 ? amount(order.paidTotal, order.currency) : ''],
-    ['已確認退款', order.refundTotal > 0 ? amount(order.refundTotal, order.currency) : ''],
-    ['退款來源', order.refundTotal > 0 ?
+    ['原訂單金額', isUnpaidOrder(order) && order.checkoutTotal ? amount(order.checkoutTotal, order.currency) : ''],
+    ['原始實付', !isUnpaidOrder(order) && order.refundTotal > 0 ? amount(order.paidTotal, order.currency) : ''],
+    ['已確認退款', !isUnpaidOrder(order) && order.refundTotal > 0 ? amount(order.refundTotal, order.currency) : ''],
+    ['退款來源', !isUnpaidOrder(order) && order.refundTotal > 0 ?
       order.refundSource?.startsWith('shopee-return-') ? '蝦皮退貨頁自動同步' : '手動確認' : ''],
     ['退貨原因', order.returnReason || ''],
     ['蝦皮抓取退款', order.refundDetectedTotal > 0 ? amount(order.refundDetectedTotal, order.currency) : '']
   ]);
   metadata.classList.add('dialog-metadata');
   container.replaceChildren(metadata);
-  if (!order.incomplete && (Number(order.paidTotal) > 0 || order.refundTotal > 0)) {
+  if (!order.incomplete && !isUnpaidOrder(order) && (Number(order.paidTotal) > 0 || order.refundTotal > 0)) {
     container.append(refundEditor(order, trigger));
   }
   const parcels = document.createElement('div');
@@ -583,7 +587,9 @@ function cleanShopName(name, platform) {
 }
 
 function orderGrossPaid(order) {
-  if (order.incomplete || order.paidTotal === '' || order.paidTotal == null) return null;
+  if (order.incomplete) return null;
+  if (isUnpaidOrder(order)) return 0;
+  if (order.paidTotal === '' || order.paidTotal == null) return null;
   const paid = Number(order.paidTotal);
   return Number.isFinite(paid) ? paid : null;
 }
@@ -761,7 +767,7 @@ function erpOrderRows(order) {
   const mainTag = document.createElement('span');
   mainTag.className = 'erp-tag' +
     (statusText === '訂單已完成' || statusText === '訂單成立' ? ' success'
-      : statusText.includes('退') || statusText === '訂單不成立' ? ' danger' : '');
+      : statusText.includes('退') || ['訂單不成立', '訂單取消', '訂單失敗'].includes(statusText) ? ' danger' : '');
   mainTag.textContent = statusText;
   statusStack.append(mainTag);
   if (isIncompleteOrder(order)) {
@@ -784,7 +790,7 @@ function erpOrderRows(order) {
   tdGross.textContent = order.incomplete
     ? (order.listedTotal != null ? amount(order.listedTotal, currency) : '—')
     : (gross !== null ? amount(gross, currency) : '—');
-  if (order.incomplete || gross === null) tdGross.classList.add('muted');
+  if (order.incomplete || gross === null || isUnpaidOrder(order)) tdGross.classList.add('muted');
 
   // 9. Refund
   const tdRefund = document.createElement('td');
@@ -810,7 +816,7 @@ function erpOrderRows(order) {
   const net = order.incomplete ? null : paidAmount(order);
   if (net !== null) {
     const nSpan = document.createElement('span');
-    nSpan.className = 'erp-num-net';
+    nSpan.className = isUnpaidOrder(order) ? 'muted' : 'erp-num-net';
     nSpan.textContent = amount(net, currency);
     tdNet.append(nSpan);
   } else {
@@ -1147,7 +1153,7 @@ function renderMetrics(matched, comparable, totals, total) {
     if (status === '待收貨' || status === '已送達') awaiting++;
     if (order.refundTotal > 0) refundedOrders++;
     const paid = paidAmount(order);
-    if (paid !== null) {
+    if (paid !== null && !isUnpaidOrder(order)) {
       const currency = order.currency || 'TWD';
       paidCounts.set(currency, (paidCounts.get(currency) || 0) + 1);
     }
@@ -1186,7 +1192,7 @@ function renderSpendingBreakdowns(orders) {
       if (Number.isInteger(weekday)) days[weekday]++;
     }
     const paid = paidAmount(order);
-    if (paid === null) continue;
+    if (paid === null || isUnpaidOrder(order)) continue;
     const currency = order.currency || 'TWD';
     if (!currencies.has(currency)) currencies.set(currency, {shops: new Map(), methods: new Map()});
     const {shops, methods} = currencies.get(currency);
@@ -1428,7 +1434,7 @@ function renderTrend(matched, comparable, totals) {
   const observed = new Set();
   for (const order of matched) {
     const paid = paidAmount(order);
-    if (paid === null) continue;
+    if (paid === null || isUnpaidOrder(order)) continue;
     const currency = order.currency || 'TWD';
     if (!groups.has(currency)) groups.set(currency, {topOrders: [], daily: new Map()});
     const group = groups.get(currency);
@@ -1637,7 +1643,7 @@ async function exportOrdersCsv(subsetIds = null) {
     }
     const csv = historyPurchaseCsv(list);
     url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}));
-    const prefix = subsetIds ? 'shopee-expenses-filtered' : 'shopee-expenses';
+    const prefix = subsetIds ? 'buybook-expenses-filtered' : 'buybook-expenses';
     const filename = `${prefix}-${new Date().toISOString().replace(/[:.]/g, '-')}.csv`;
     await chrome.downloads.download({url, filename});
     downloadStatus.dataset.tone = 'success';

@@ -43,15 +43,29 @@ function detailRefundAmount(detail, paidTotal) {
   return normalized.length ? Math.max(...normalized) : null;
 }
 
+const pchomePayLabels = new Map([
+  ['CRD', '信用卡'],
+  ['LIP', 'LINE Pay'],
+  ['AFE', 'AFTEE先享後付'],
+  ['AFT', 'AFTEE先享後付']
+]);
+
 function orderPaymentMethod(order) {
   const value = order.paymentMethod;
-  if (typeof value === 'string') return value.trim();
+  if (typeof value === 'string') {
+    const text = value.trim();
+    if (order.platform !== 'pchome' || !text) return text;
+    return [...new Set(text.split('、').map(part => {
+      const trimmed = part.trim();
+      const code = trimmed.replace(/^付款代碼\s*/, '');
+      return pchomePayLabels.get(code) || trimmed;
+    }))].join('、');
+  }
   if (order.platform !== 'pchome') return '';
   const methods = Array.isArray(value) ? value : [value];
-  const labels = new Map([['CRD', '信用卡'], ['LIP', 'LINE Pay']]);
   return [...new Set(methods.flatMap(method => {
     const code = typeof method?.PayType === 'string' ? method.PayType.trim() : '';
-    return code ? [labels.get(code) || `付款代碼 ${code}`] : [];
+    return code ? [pchomePayLabels.get(code) || `付款代碼 ${code}`] : [];
   }))].join('、');
 }
 
@@ -68,14 +82,18 @@ function pchomeOrders(responses) {
       const entry = entries.get(orderId) || {id: `pchome:${orderId}`, platform: 'pchome',
         platformOrderId: orderId, orderNumber: orderId, products: []};
       entry.updatedAt = response.capturedAt;
-      if (url.pathname.endsWith('/main')) Object.assign(entry, {
-        orderedAt: [String(data.OrderDate || '').replaceAll('/', '-'), data.OrderTime].filter(Boolean).join(' '),
-        status: String(data.OrderStatus ?? ''), paidTotal: data.Total == null ? '' : String(data.Total),
-        checkoutTotal: data.Total == null ? '' : String(data.Total), currency: 'TWD',
-        paymentMethod: orderPaymentMethod({platform: 'pchome', paymentMethod: data.Payway}),
-        invoiceNumbers: data.InvoiceNo ? [String(data.InvoiceNo)] : [],
-        sourceUrl: `https://24h.pchome.com.tw/vip/order/${orderId}`
-      });
+      if (url.pathname.endsWith('/main')) {
+        const status = String(data.OrderStatus ?? '').trim();
+        const total = data.Total == null ? '' : String(data.Total);
+        Object.assign(entry, {
+          orderedAt: [String(data.OrderDate || '').replaceAll('/', '-'), data.OrderTime].filter(Boolean).join(' '),
+          status, paidTotal: pchomeUnpaidStatuses.has(status) ? '0' : total,
+          checkoutTotal: total, currency: 'TWD',
+          paymentMethod: orderPaymentMethod({platform: 'pchome', paymentMethod: data.Payway}),
+          invoiceNumbers: data.InvoiceNo ? [String(data.InvoiceNo)] : [],
+          sourceUrl: `https://24h.pchome.com.tw/vip/order/${orderId}`
+        });
+      }
       if (url.pathname.endsWith('/main') && !entry.products.length) entry.detailComplete = false;
       if (url.pathname.endsWith('/main') && !entry.products.length && data.FirstProdName) {
         entry.products = [{
@@ -89,7 +107,9 @@ function pchomeOrders(responses) {
         const items = Object.values(data.Detail || {}).filter(item => item && typeof item === 'object');
         entry.products = items.map((item, index) => ({
           key: JSON.stringify([entry.id, item.Id || item.ProdId || index]),
-          name: item.ProdName || '', variant: item.SpecName || '', shopName: item.Platshop || 'PChome 24h購物',
+          name: item.ProdName || '', variant: item.SpecName || '',
+          shopName: item.Platshop && String(item.Platshop).trim().toLowerCase() !== 'none'
+            ? String(item.Platshop).trim() : 'PChome 24h購物',
           quantity: Number(item.Qty ?? item.ActualQty) || 0,
           unitPrice: item.ProdPrice == null ? '' : String(item.ProdPrice), parcelNo: item.ShipId || '',
           lineIndex: index, itemId: item.ProdId || item.Id || ''
@@ -285,7 +305,25 @@ function purchaseCsv(responses, exported = new Set()) {
     refunds: [...refunds.values()], rows};
 }
 
+const pchomeOrderStatuses = {
+  1: '訂單失敗',
+  4: '訂單成立',
+  5: '退貨／退款',
+  6: '訂單取消'
+};
+const pchomeUnpaidStatuses = new Set(['1', '6']);
+
+function isUnpaidOrder(order) {
+  return order?.platform === 'pchome' && pchomeUnpaidStatuses.has(String(order.status ?? '').trim());
+}
+
+function orderPaidTotal(order) {
+  if (isUnpaidOrder(order)) return '0';
+  return order.paidTotal;
+}
+
 function orderNetPaid(order) {
+  if (isUnpaidOrder(order)) return 0;
   if (order.paidTotal === '' || order.paidTotal == null) return null;
   const paid = Number(order.paidTotal);
   if (!Number.isFinite(paid)) return null;
@@ -295,7 +333,7 @@ function orderNetPaid(order) {
 function baseOrderStatusLabel(order) {
   if (order.platform === 'pchome') {
     const status = String(order.status ?? '').trim();
-    if (status === '4') return '訂單成立';
+    if (Object.hasOwn(pchomeOrderStatuses, status)) return pchomeOrderStatuses[status];
     if (/^\d+$/.test(status)) return `訂單狀態代碼 ${status}`;
     return status;
   }
@@ -324,13 +362,16 @@ function historyPurchaseCsv(orders) {
       return row;
     });
     for (const [index, line] of lines.entries()) {
+      const rawShop = line[16];
+      const shopName = order.platform === 'pchome' && (!rawShop || String(rawShop).trim().toLowerCase() === 'none')
+        ? 'PChome 24h購物' : rawShop;
       rows.push([
         {shopee: '蝦皮購物', pchome: 'PChome 24h購物', momo: 'momo購物網', momoshopplus: 'mo店+'}[order.platform || 'shopee'] || order.platform,
         order.orderNumber, order.orderedAt, orderStatusLabel(order) || line[1],
-        index === 0 ? order.paidTotal : '', order.currency || 'TWD', line[19],
-        orderPaymentMethod(order) || line[25], line[16], order.invoiceNumbers?.join('、') || line[26],
+        index === 0 ? orderPaidTotal(order) : '', order.currency || 'TWD', line[19],
+        orderPaymentMethod(order) || line[25], shopName, order.invoiceNumbers?.join('、') || line[26],
         line[5], line[7], line[12], line[11], line[13],
-        index === 0 && order.refundTotal > 0 ? order.refundTotal : '',
+        index === 0 && !isUnpaidOrder(order) && order.refundTotal > 0 ? order.refundTotal : '',
         index === 0 ? orderNetPaid(order) : ''
       ]);
     }

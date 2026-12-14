@@ -97,7 +97,7 @@ function restoreOrderBackup(source) {
     const date = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Taipei', dateStyle: 'short'}).format();
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'}));
     try {
-      await chrome.downloads.download({url, filename: `shopee-${subject}-${date}.json`, saveAs: true});
+      await chrome.downloads.download({url, filename: `buybook-${subject}-${date}.json`, saveAs: true});
     } finally {
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     }

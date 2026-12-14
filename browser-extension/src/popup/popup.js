@@ -324,7 +324,7 @@ async function readActiveTab() {
       }
       const csv = historyPurchaseCsv(history.values());
       url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}));
-      const filename = `shopee-expenses-${new Date().toISOString().replace(/[:.]/g, '-')}.csv`;
+      const filename = `buybook-expenses-${new Date().toISOString().replace(/[:.]/g, '-')}.csv`;
       await chrome.downloads.download({url, filename});
       setAlert(`已開始下載全部 ${history.size.toLocaleString('zh-TW')} 筆訂單的對帳 CSV。`, 'success', 5000);
     } catch {
@@ -722,7 +722,7 @@ async function readActiveTab() {
       const url = URL.createObjectURL(blob);
       try {
         const stamp = new Date().toISOString().replaceAll(':', '-').replace(/\.\d{3}Z$/, 'Z');
-        await chrome.downloads.download({url, filename: `shopee-raw-capture-${stamp}.json`, saveAs: true});
+        await chrome.downloads.download({url, filename: `buybook-raw-capture-${stamp}.json`, saveAs: true});
         rawExportStatus.textContent = `已下載 ${payload.responses.length} 筆未篩選回應（可能含個資）。`;
       } finally {
         setTimeout(() => URL.revokeObjectURL(url), 30000);
