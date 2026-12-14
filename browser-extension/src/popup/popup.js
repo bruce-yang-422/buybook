@@ -203,6 +203,12 @@ async function queueState() {
   const pchomeDetailTargets = pchomeOrders
     .filter(order => order.detailComplete !== true)
     .map(order => String(order.platformOrderId || order.id).replace(/^pchome:/, ''));
+  const pchomeRefundOrders = pchomeOrders
+    .filter(order => String(order.status ?? '').trim() === '5')
+    .sort((a, b) => Number(Boolean(a.refundUpdatedAt)) - Number(Boolean(b.refundUpdatedAt)));
+  const pchomeRefundTargets = pchomeRefundOrders
+    .map(order => String(order.platformOrderId || order.id).replace(/^pchome:/, ''));
+  const pchomeUnsyncedRefundCount = pchomeRefundOrders.filter(order => !order.refundUpdatedAt).length;
 
   return {
     entries,
@@ -216,6 +222,8 @@ async function queueState() {
     pchomeSavedCount: pchomeOrders.length,
     pchomeCompleteCount: pchomeOrders.length - pchomeDetailTargets.length,
     pchomeDetailTargets,
+    pchomeRefundTargets,
+    pchomeUnsyncedRefundCount,
     fullScanDone: Boolean(records.orderQueueScanComplete)
   };
 }
@@ -393,6 +401,7 @@ async function readActiveTab() {
       runBadgeText.textContent = {
         pchome: '翻頁掃描中',
         'pchome-details': '補齊細項中',
+        'pchome-refunds': '同步退款中',
         scan: run?.refundSync ? '同步退款中' : '掃描清單中'
       }[run?.phase] || '補明細中';
     } else if (run?.state === 'done') {
@@ -428,7 +437,7 @@ async function readActiveTab() {
       setAlert('');
       stopCapture.disabled = commandPending;
 
-      const maxProgress = ['fill', 'pchome-details', 'pchome'].includes(run?.phase) ? targetCount : 0;
+      const maxProgress = ['fill', 'pchome-details', 'pchome-refunds', 'pchome'].includes(run?.phase) ? targetCount : 0;
       const progressCount = run?.phase === 'scan' || run?.phase === 'pchome' ? run.found || 0 : run?.index || 0;
       if (maxProgress) {
         runProgress.max = maxProgress;
@@ -446,6 +455,7 @@ async function readActiveTab() {
 
       runningTitle.textContent = run?.phase === 'pchome' ? '正在掃描 PChome 訂單頁'
         : run?.phase === 'pchome-details' ? '正在補齊 PChome 訂單細項'
+        : run?.phase === 'pchome-refunds' ? '正在同步 PChome 退貨明細'
         : run?.refundSync ? '正在同步蝦皮退貨／退款'
         : run?.phase === 'scan' ? '正在掃描蝦皮購買清單'
         : run?.refreshRecent ? '正在更新近期訂單狀態'
@@ -456,6 +466,8 @@ async function readActiveTab() {
         ? `已採集 ${run?.found || 0}／${targetCount || '…'} 筆訂單`
         : run?.phase === 'pchome-details'
         ? `進度 ${run.index}／${targetCount} 筆 · 成功 ${run.processed} 筆 · 待重試 ${run.missed} 筆`
+        : run?.phase === 'pchome-refunds'
+        ? `進度 ${run.index}／${targetCount} 筆 · 已同步 ${run.processed} 筆${run.missed ? ` · 未取得 ${run.missed} 筆` : ''}`
         : targetCount
         ? `第 ${run.batch || 1}／${Math.ceil(targetCount / 25)} 批 · 已處理 ${run.index}／${targetCount} 筆`
         : `已查看 ${run?.found ?? 0}${run?.scanLimit ? `／${run.scanLimit}` : ''} 筆 · 新增 ${run?.added ?? 0} 筆`;
@@ -472,6 +484,8 @@ async function readActiveTab() {
         ? `清單採集完成：已確認 ${run?.processed || run?.found || 0}／${run?.targetCount || run?.total || 0} 筆。`
         : run?.phase === 'pchome-details'
         ? `細項補齊完成：成功 ${run.processed}／${targetCount} 筆${run.missed ? `，待重試 ${run.missed} 筆` : ''}。`
+        : run?.phase === 'pchome-refunds'
+        ? `PChome 退貨明細同步完成：已同步 ${run.processed}／${targetCount} 筆${run.missed ? `，${run.missed} 筆未取得` : ''}。`
         : run?.phase === 'scan' ? (run.found
           ? (run.limitReached ? `已達本輪 ${run.scanLimit} 筆上限，可繼續掃描或先補明細。`
             : run.added ? `找到 ${run.added} 筆新訂單，可點擊下方補齊明細。` : '這段清單沒有新訂單。') +
@@ -603,14 +617,21 @@ async function readActiveTab() {
       downloadCsv.disabled = csvDownloading || !queue.totalLedgerCount;
       downloadCsv.classList.toggle('primary', nextStep === 'export');
 
-      // Shopee quick-sync utilities
-      const hasRefresh = isShopee && queue.refreshTargets.length > 0;
-      shopeeQuickSync.hidden = !isShopee || !shopeePage;
+      // Quick-sync utilities (Shopee & PChome refunds)
+      const hasShopeeQuick = isShopee && shopeePage;
+      const hasPchomeRefunds = platform === 'pchome' && pchomeHost && queue.pchomeRefundTargets.length > 0;
+      const hasRefresh = hasShopeeQuick && queue.refreshTargets.length > 0;
+      shopeeQuickSync.hidden = !hasShopeeQuick && !hasPchomeRefunds;
       refreshRecent.hidden = !hasRefresh;
       refreshRecent.disabled = inactive;
       refreshRecent.textContent = `更新近期 (${queue.refreshTargets.length})`;
-      syncRefunds.hidden = !isShopee || !shopeePage;
+      syncRefunds.hidden = !hasShopeeQuick && !hasPchomeRefunds;
       syncRefunds.disabled = inactive;
+      syncRefunds.textContent = hasPchomeRefunds
+        ? (queue.pchomeUnsyncedRefundCount > 0
+          ? `同步退貨明細 (${queue.pchomeUnsyncedRefundCount})`
+          : `重新同步退貨明細 (${queue.pchomeRefundTargets.length})`)
+        : '同步退貨退款';
       return;
     }
 
@@ -694,7 +715,36 @@ async function readActiveTab() {
   scanFull.addEventListener('click', () => command('scan-full'));
   fillDetails.addEventListener('click', () => command('fill'));
   refreshRecent.addEventListener('click', () => command('refresh'));
-  syncRefunds.addEventListener('click', () => command('refund'));
+  syncRefunds.addEventListener('click', async () => {
+    if (platform === 'pchome') {
+      queue = await queueState();
+      const targets = queue.pchomeRefundTargets;
+      if (!targets.length) return;
+      syncRefunds.disabled = true;
+      const [{result}] = await chrome.scripting.executeScript({
+        target: {tabId: tab.id},
+        world: 'MAIN',
+        args: [targets],
+        func: targets => {
+          let accepted = false;
+          const receive = event => { accepted = event.detail; };
+          document.addEventListener('purchase-capture:v2:auto-result', receive);
+          document.dispatchEvent(new CustomEvent('purchase-capture:v2:auto',
+            {detail: {action: 'pchome-refunds', targets}}));
+          document.removeEventListener('purchase-capture:v2:auto-result', receive);
+          return accepted;
+        }
+      });
+      if (result !== true) {
+        syncRefunds.disabled = false;
+        setAlert('目前無法同步退貨明細，請停留在 PChome 24h購物頁面再試。', 'warning', 5000);
+      } else {
+        await refresh().catch(() => {});
+      }
+      return;
+    }
+    command('refund');
+  });
   refillDetails.addEventListener('click', () => command('refill'));
   stopCapture.addEventListener('click', () => command('stop'));
   clearCapture.addEventListener('click', () => command('clear'));

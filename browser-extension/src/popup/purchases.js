@@ -45,6 +45,7 @@ function detailRefundAmount(detail, paidTotal) {
 
 const pchomePayLabels = new Map([
   ['CRD', '信用卡'],
+  ['CRDPeriod', '信用卡分期'],
   ['LIP', 'LINE Pay'],
   ['AFE', 'AFTEE先享後付'],
   ['AFT', 'AFTEE先享後付']
@@ -122,6 +123,75 @@ function pchomeOrders(responses) {
   return [...entries.values()].filter(order => order.orderedAt);
 }
 
+function pchomeRefunds(responses) {
+  const applications = new Map();
+  for (const response of responses) {
+    let url;
+    try { url = new URL(response.url); } catch { continue; }
+    const match = url.hostname === 'ecvip.pchome.com.tw' &&
+      /^\/fsapi\/refund\/schedule\/(\d+)$/.exec(url.pathname);
+    if (!match) continue;
+    const orderId = match[1];
+    let body;
+    try { body = JSON.parse(response.rawBody); } catch { continue; }
+    for (const item of body?.RefundData || []) {
+      if (!item || typeof item !== 'object') continue;
+      if (Number(item.IsCanceledRefund) === 1) continue;
+      const title = String(item.RefundStatusTitle || '').trim();
+      if (title.includes('取消')) continue;
+      const completed = Number(item.ProgressBar?.End?.Status) === 1 || /完成/.test(title);
+      if (!completed) continue;
+      const pointKey = /point|bonus|voucher|coin/i;
+      const amount = Object.entries(item.BackMoneyData || {}).reduce((sum, [key, entry]) => {
+        if (pointKey.test(key)) return sum;
+        const value = Number(entry?.Amount);
+        return sum + (Number.isFinite(value) && value > 0 ? value : 0);
+      }, 0);
+      if (!(amount > 0)) continue;
+      const rfmId = String(item.RfmId || '');
+      const key = `pchome:${orderId}:${rfmId || response.capturedAt}`;
+      const reason = [item.Reason?.Name, item.Reason?.Text]
+        .map(part => String(part || '').trim()).filter(Boolean).join('：');
+      const refundItems = [...(item.ProdInfo || []), ...(item.CollapsedProdList || [])]
+        .filter(prod => prod && typeof prod === 'object')
+        .map(prod => ({
+          ordNo: String(prod.OrdNo ?? '').trim(),
+          name: String(prod.ProdName || '').trim(),
+          variant: String(prod.ProdSpec || '').trim(),
+          quantity: Number(prod.Qty) || 1,
+          amount: Number.isFinite(Number(prod.Price)) ? Number(prod.Price) : null
+        }))
+        .filter(prod => prod.ordNo || prod.name);
+      const update = {
+        id: `pchome:${orderId}`,
+        refundTotal: amount,
+        refundUpdatedAt: response.capturedAt,
+        refundSource: 'pchome-refund-schedule',
+        returnId: rfmId,
+        returnStatus: title || '退貨完成',
+        returnReason: reason,
+        refundItems
+      };
+      const previous = applications.get(key);
+      if (!previous || previous.refundUpdatedAt <= update.refundUpdatedAt) {
+        applications.set(key, update);
+      }
+    }
+  }
+  const refunds = new Map();
+  for (const update of applications.values()) {
+    const total = refunds.get(update.id) || {...update, refundTotal: 0, returnIds: [], refundItems: []};
+    total.refundTotal = Number((total.refundTotal + update.refundTotal).toFixed(2));
+    if (update.returnId) total.returnIds.push(update.returnId);
+    if (update.refundItems?.length) total.refundItems.push(...update.refundItems);
+    if (total.refundUpdatedAt < update.refundUpdatedAt) total.refundUpdatedAt = update.refundUpdatedAt;
+    if (!total.returnReason && update.returnReason) total.returnReason = update.returnReason;
+    delete total.returnId;
+    refunds.set(update.id, total);
+  }
+  return [...refunds.values()];
+}
+
 function purchaseCsv(responses, exported = new Set()) {
   const orders = new Map();
   const refundApplications = new Map();
@@ -181,13 +251,25 @@ function purchaseCsv(responses, exported = new Set()) {
       const completed = detail?.return_status_info?.status_text === '退貨/退款已完成';
       if (/^\d+$/.test(id) && completed && Number.isSafeInteger(refundInfo?.refund_amount) &&
           refundInfo.refund_amount > 0) {
+        const refundItems = (detail.product_detail_info?.grouped_return_item_details || [])
+          .flatMap(group => group?.item_details || [])
+          .map(prod => ({
+            itemId: prod?.item_id == null ? '' : String(prod.item_id),
+            modelId: prod?.model_id == null ? '' : String(prod.model_id),
+            name: String(prod?.name || '').trim(),
+            variant: String(prod?.model_name || '').trim(),
+            quantity: Number(prod?.amount) || 1,
+            amount: Number.isSafeInteger(prod?.refund_amount) ? prod.refund_amount / 100000 : null
+          }))
+          .filter(prod => prod.itemId || prod.name);
         saveRefundApplication({
           id, refundTotal: refundInfo.refund_amount / 100000,
           refundUpdatedAt: response.capturedAt, refundSource: 'shopee-return-detail',
           returnId: String(detail.return_id || ''),
           returnStatus: detail.return_status_info.status_text,
           returnReason: detail.product_detail_info?.return_reason_info?.reason_text ||
-            detail.product_detail_info?.return_reason_info?.reason_msg || ''
+            detail.product_detail_info?.return_reason_info?.reason_msg || '',
+          ...(refundItems.length ? {refundItems} : {})
         });
       }
       continue;
@@ -294,11 +376,13 @@ function purchaseCsv(responses, exported = new Set()) {
   }
   const refunds = new Map();
   for (const update of refundApplications.values()) {
-    const total = refunds.get(update.id) || {...update, refundTotal: 0, returnIds: []};
+    const total = refunds.get(update.id) || {...update, refundTotal: 0, returnIds: [], refundItems: []};
     total.refundTotal += update.refundTotal;
     if (update.returnId) total.returnIds.push(update.returnId);
+    if (update.refundItems?.length) total.refundItems.push(...update.refundItems);
     if (total.refundUpdatedAt < update.refundUpdatedAt) total.refundUpdatedAt = update.refundUpdatedAt;
     delete total.returnId;
+    if (!total.refundItems.length) delete total.refundItems;
     refunds.set(update.id, total);
   }
   return {count: orders.size, csv: encodePurchaseRows(rows), completedRecords,
@@ -314,7 +398,9 @@ const pchomeOrderStatuses = {
 const pchomeUnpaidStatuses = new Set(['1', '6']);
 
 function isUnpaidOrder(order) {
-  return order?.platform === 'pchome' && pchomeUnpaidStatuses.has(String(order.status ?? '').trim());
+  if (order?.platform !== 'pchome') return false;
+  const status = String(order.status ?? '').trim();
+  return pchomeUnpaidStatuses.has(status) || (status === '5' && !order.refundUpdatedAt);
 }
 
 function orderPaidTotal(order) {
@@ -345,10 +431,35 @@ function orderStatusLabel(order) {
   return baseOrderStatusLabel(order);
 }
 
+function refundedProductQty(order, product) {
+  const items = order?.refundItems;
+  if (!Array.isArray(items) || !items.length || !product) return 0;
+  let matched = 0;
+  for (const item of items) {
+    const ordMatch = item.ordNo && product.key === JSON.stringify([order.id, item.ordNo]);
+    const idMatch = !ordMatch && item.itemId && product.itemId != null &&
+      String(product.itemId) === String(item.itemId) &&
+      (!item.modelId || String(product.modelId ?? '') === String(item.modelId));
+    const nameMatch = !ordMatch && !idMatch && !item.ordNo && !item.itemId && item.name &&
+      String(product.name || '').trim() === item.name &&
+      (!item.variant || String(product.variant || '').trim() === item.variant);
+    if (ordMatch || idMatch || nameMatch) matched += Number(item.quantity) || 1;
+  }
+  return matched;
+}
+
+function productRefundLabel(order, product) {
+  const returned = refundedProductQty(order, product);
+  if (!(returned > 0)) return '';
+  const ordered = Number(product?.quantity);
+  return Number.isFinite(ordered) && ordered > 1 && returned < ordered
+    ? `已退貨 × ${returned}` : '已退貨';
+}
+
 function historyPurchaseCsv(orders) {
   const rows = [['購物平台', '訂單編號', '訂單日期', '訂單狀態', '實付金額（可加總）', '幣別',
     '付款時間', '付款方式', '賣場', '發票號碼', '商品名稱', '規格', '購買數量',
-    '購買單價', '單項商品小計', '已確認退款金額（可加總）', '淨支出（可加總）']];
+    '購買單價', '單項商品小計', '已確認退款金額（可加總）', '淨支出（可加總）', '商品退貨註記']];
   const sorted = [...orders].sort((a, b) => (b.orderedAt || '').localeCompare(a.orderedAt || ''));
   for (const order of sorted) {
     const products = order.products?.length ? order.products : [{}];
@@ -365,6 +476,7 @@ function historyPurchaseCsv(orders) {
       const rawShop = line[16];
       const shopName = order.platform === 'pchome' && (!rawShop || String(rawShop).trim().toLowerCase() === 'none')
         ? 'PChome 24h購物' : rawShop;
+      const product = products[index] || {name: line[5], variant: line[7], quantity: line[12], itemId: line[6], modelId: line[8]};
       rows.push([
         {shopee: '蝦皮購物', pchome: 'PChome 24h購物', momo: 'momo購物網', momoshopplus: 'mo店+'}[order.platform || 'shopee'] || order.platform,
         order.orderNumber, order.orderedAt, orderStatusLabel(order) || line[1],
@@ -372,7 +484,8 @@ function historyPurchaseCsv(orders) {
         orderPaymentMethod(order) || line[25], shopName, order.invoiceNumbers?.join('、') || line[26],
         line[5], line[7], line[12], line[11], line[13],
         index === 0 && !isUnpaidOrder(order) && order.refundTotal > 0 ? order.refundTotal : '',
-        index === 0 ? orderNetPaid(order) : ''
+        index === 0 ? orderNetPaid(order) : '',
+        productRefundLabel(order, product)
       ]);
     }
   }

@@ -40,6 +40,8 @@ const erpDateTo = document.querySelector('#erp-date-to');
 const erpPeriodPresets = [...document.querySelectorAll('[data-erp-period]')];
 const sortButtons = [...document.querySelectorAll('[data-sort]')];
 const erpSelectAll = document.querySelector('#erp-select-all');
+const erpExpandAll = document.querySelector('#erp-expand-all');
+const erpExpandSwitch = document.querySelector('#erp-expand-switch');
 const erpSelectionBar = document.querySelector('#erp-selection-bar');
 const erpSelectionText = document.querySelector('#erp-selection-text');
 const erpExportSelected = document.querySelector('#erp-export-selected');
@@ -71,7 +73,21 @@ let erpSortDir = 'desc';
 let erpPeriodMode = 'all';
 let erpTotalPages = 1;
 const selectedOrderIds = new Set();
+let expandAllMode = false;
 const expandedOrderIds = new Set();
+const collapsedOrderIds = new Set();
+
+function isOrderExpanded(order) {
+  if (!(order.products?.length > 0)) return false;
+  return expandAllMode ? !collapsedOrderIds.has(order.id) : expandedOrderIds.has(order.id);
+}
+
+function setExpandAll(enabled) {
+  expandAllMode = Boolean(enabled);
+  expandedOrderIds.clear();
+  collapsedOrderIds.clear();
+  render();
+}
 const effectiveStatuses = new Set(['待出貨', '待收貨', '已送達', '訂單已完成']);
 const captureStageLabels = {
   list: '清單已取得 · 資料不完整',
@@ -102,55 +118,81 @@ function monthRange(year, month) {
 
 function updateYears() {
   const selected = filterYear.value || currentYear;
-  const years = new Set([currentYear, selected]);
+  const years = new Set([currentYear]);
+  if (selected && selected !== 'all') years.add(selected);
   for (const order of orders) {
     const year = order.orderedAt?.match(/^\d{4}(?=-)/)?.[0];
     if (year) years.add(year);
   }
-  filterYear.replaceChildren(...[...years].sort((a, b) => Number(b) - Number(a)).map(year => {
+  const sortedYears = [...years].sort((a, b) => Number(b) - Number(a));
+  const allOption = document.createElement('option');
+  allOption.value = 'all';
+  allOption.textContent = '全部年份';
+  filterYear.replaceChildren(allOption, ...sortedYears.map(year => {
     const option = document.createElement('option');
     option.value = year;
-    option.textContent = year;
+    option.textContent = `${year} 年`;
     return option;
   }));
   filterYear.value = selected;
+  showMonthSelection();
 }
 
 function showMonthSelection() {
+  const isAllYears = filterYear.value === 'all';
   for (const button of monthButtons.children) {
     const month = Number(button.dataset.month);
-    const selected = selectedMonths !== null && (month ? selectedMonths.has(month) : !selectedMonths.size);
+    const selected = isAllYears
+      ? !month
+      : selectedMonths !== null && (month ? selectedMonths.has(month) : !selectedMonths.size);
     button.setAttribute('aria-pressed', String(selected));
   }
   const label = document.querySelector('#month-scope');
+  if (isAllYears) {
+    const years = [...filterYear.options].map(opt => opt.value).filter(v => /^\d{4}$/.test(v)).sort();
+    label.textContent = years.length > 1
+      ? `全部年份（${years[0]} ～ ${years.at(-1)}）`
+      : '全部年份 · 跨年全部紀錄';
+    resetPeriodBtn.textContent = '回到本月';
+    resetPeriodBtn.hidden = false;
+    return;
+  }
+  resetPeriodBtn.textContent = '看全部年份';
+  resetPeriodBtn.hidden = false;
   if (selectedMonths === null) {
     label.textContent = `自訂日期：${dateFrom.value || '—'} ～ ${dateTo.value || '—'}`;
-    resetPeriodBtn.hidden = false;
     return;
   }
   const months = [...selectedMonths].sort((a, b) => a - b);
   if (!months.length) {
     label.textContent = `${filterYear.value} 年全部月份`;
-    resetPeriodBtn.hidden = true;
   } else {
     const quarter = months.length === 3 && months[0] % 3 === 1 &&
       months[1] === months[0] + 1 && months[2] === months[0] + 2;
     label.textContent = `${filterYear.value} 年${quarter ? ` Q${Math.ceil(months[0] / 3)}` : ''} · ${months.join('、')} 月`;
-    resetPeriodBtn.hidden = false;
   }
 }
 
 function applySelectedMonths() {
-  const months = [...selectedMonths].sort((a, b) => a - b);
   const year = filterYear.value;
-  dateFrom.value = monthRange(year, months[0] || 1)[0];
-  dateTo.value = monthRange(year, months.at(-1) || 12)[1];
+  if (year === 'all') {
+    selectedMonths = new Set();
+    dateFrom.value = '';
+    dateTo.value = '';
+  } else {
+    const months = [...selectedMonths].sort((a, b) => a - b);
+    dateFrom.value = monthRange(year, months[0] || 1)[0];
+    dateTo.value = monthRange(year, months.at(-1) || 12)[1];
+  }
   showMonthSelection();
   page = 0;
   render();
 }
 
 function pickMonth(month) {
+  if (month && filterYear.value === 'all') {
+    filterYear.value = [...filterYear.options].find(opt => opt.value !== 'all')?.value || currentYear;
+  }
   if (!month || initialMonth || selectedMonths === null) selectedMonths = new Set(month ? [month] : []);
   else if (selectedMonths.has(month)) selectedMonths.delete(month);
   else selectedMonths.add(month);
@@ -219,6 +261,10 @@ function applyErpPeriodPreset(mode) {
   } else if (mode === 'this-year') {
     erpDateFrom.value = `${nowYear}-01-01`;
     erpDateTo.value = `${nowYear}-12-31`;
+  } else if (mode === 'last-year') {
+    const prevYear = nowYear - 1;
+    erpDateFrom.value = `${prevYear}-01-01`;
+    erpDateTo.value = `${prevYear}-12-31`;
   }
   syncErpPeriodButtons();
   page = 0;
@@ -260,8 +306,15 @@ function syncSortIndicators() {
 }
 
 resetPeriodBtn.addEventListener('click', () => {
-  selectedMonths = new Set();
-  initialMonth = false;
+  if (filterYear.value === 'all') {
+    filterYear.value = currentYear;
+    selectedMonths = new Set([Number(currentMonth)]);
+    initialMonth = true;
+  } else {
+    filterYear.value = 'all';
+    selectedMonths = new Set();
+    initialMonth = false;
+  }
   applySelectedMonths();
 });
 
@@ -318,7 +371,7 @@ jumpToOrders.addEventListener('click', () => {
   erpPlatform.value = filterPlatform.value;
   erpDateFrom.value = dateFrom.value;
   erpDateTo.value = dateTo.value;
-  erpPeriodMode = '';
+  erpPeriodMode = (!dateFrom.value && !dateTo.value) ? 'all' : '';
   page = 0;
   render();
 });
@@ -332,7 +385,8 @@ for (const input of [erpDateFrom, erpDateTo]) {
   });
 }
 erpPageSizeSelect.addEventListener('change', () => {
-  pageSize = Number(erpPageSizeSelect.value) || 50;
+  const val = Number(erpPageSizeSelect.value);
+  pageSize = val > 0 ? val : Infinity;
   page = 0;
   render();
 });
@@ -431,7 +485,8 @@ function chargeAmount(row) {
   return Number(row.type) === 5 && /^-?\d+$/.test(String(row.value)) ? Number(row.value) / 100000 : null;
 }
 
-function parcelCard(parcel, currency) {
+function parcelCard(parcel, order) {
+  const currency = order.currency;
   const panel = document.createElement('section');
   panel.className = 'parcel';
   const title = document.createElement('h3');
@@ -439,9 +494,21 @@ function parcelCard(parcel, currency) {
   const list = document.createElement('ul');
   for (const product of parcel.items) {
     const item = document.createElement('li');
+    const refundTag = productRefundLabel(order, product);
     const name = document.createElement('span');
     name.className = 'parcel-item-name';
-    name.textContent = product.name || '商品名稱未取得';
+    if (refundTag) {
+      item.classList.add('is-refunded');
+      const badge = document.createElement('span');
+      badge.className = 'erp-tag danger item-refund-tag';
+      badge.textContent = refundTag;
+      const nameText = document.createElement('span');
+      nameText.className = 'item-refund-name';
+      nameText.textContent = product.name || '商品名稱未取得';
+      name.append(badge, nameText);
+    } else {
+      name.textContent = product.name || '商品名稱未取得';
+    }
     const variant = document.createElement('span');
     variant.className = 'muted parcel-item-meta';
     variant.textContent = product.variant || '';
@@ -492,6 +559,8 @@ function refundEditor(order, trigger) {
   note.setAttribute('role', 'status');
   note.textContent = order.refundDetectedTotal > 0
     ? `已從蝦皮明細抓到 ${amount(order.refundDetectedTotal, order.currency)}；確認退款完成後按「套用退款」。`
+    : order.platform === 'pchome' && String(order.status ?? '').trim() === '5' && !order.refundUpdatedAt
+    ? 'PChome 退貨／退款預設不計入實際支出（$0）；若僅為部分退款，請填入實際退款金額以計算淨支出。'
     : '尚未從平台取得明確退款金額，請依已完成退款填入總額。填 0 可取消調整。';
   if (order.refundDetectedTotal > 0 && !(order.refundTotal > 0)) save.textContent = '套用退款';
   form.append(label, save, note);
@@ -546,19 +615,23 @@ function showOrder(order, trigger) {
     ['原始實付', !isUnpaidOrder(order) && order.refundTotal > 0 ? amount(order.paidTotal, order.currency) : ''],
     ['已確認退款', !isUnpaidOrder(order) && order.refundTotal > 0 ? amount(order.refundTotal, order.currency) : ''],
     ['退款來源', !isUnpaidOrder(order) && order.refundTotal > 0 ?
-      order.refundSource?.startsWith('shopee-return-') ? '蝦皮退貨頁自動同步' : '手動確認' : ''],
+      order.refundSource === 'pchome-refund-schedule' ? 'PChome 退貨明細自動同步'
+      : order.refundSource?.startsWith('shopee-return-') ? '蝦皮退貨頁自動同步' : '手動確認' : ''],
     ['退貨原因', order.returnReason || ''],
     ['蝦皮抓取退款', order.refundDetectedTotal > 0 ? amount(order.refundDetectedTotal, order.currency) : '']
   ]);
   metadata.classList.add('dialog-metadata');
   container.replaceChildren(metadata);
-  if (!order.incomplete && !isUnpaidOrder(order) && (Number(order.paidTotal) > 0 || order.refundTotal > 0)) {
+  const isPchomeRefundDefault = order.platform === 'pchome' &&
+    String(order.status ?? '').trim() === '5' && !order.refundUpdatedAt;
+  if (!order.incomplete && (!isUnpaidOrder(order) || isPchomeRefundDefault) &&
+      (Number(order.paidTotal) > 0 || order.refundTotal > 0)) {
     container.append(refundEditor(order, trigger));
   }
   const parcels = document.createElement('div');
   parcels.className = 'dialog-parcels';
   for (const parcel of orderParcels(order.products || [])) {
-    parcels.append(parcelCard(parcel, order.currency));
+    parcels.append(parcelCard(parcel, order));
   }
   if (parcels.childElementCount) container.append(parcels);
   const source = shopeeOrderLink(order);
@@ -625,12 +698,23 @@ function updateSelectionUi(pageOrders) {
   erpExportSelected.disabled = downloading || count === 0;
 }
 
+function updateExpandUi(pageOrders) {
+  const expandable = pageOrders.filter(order => order.products?.length > 0);
+  const allExpanded = expandable.length > 0 && expandable.every(isOrderExpanded);
+  const active = expandAllMode || allExpanded;
+  erpExpandAll.disabled = !expandable.length;
+  erpExpandAll.setAttribute('aria-expanded', String(active));
+  erpExpandAll.title = active ? '全部收合' : '全部展開';
+  erpExpandSwitch.disabled = !expandable.length && !expandAllMode;
+  erpExpandSwitch.checked = active;
+}
+
 function erpOrderRows(order) {
   const products = order.products || [];
   const currency = order.currency || 'TWD';
   const platform = order.platform || 'shopee';
   const isSelected = selectedOrderIds.has(order.id);
-  const isExpanded = expandedOrderIds.has(order.id);
+  const isExpanded = isOrderExpanded(order);
 
   const tr = document.createElement('tr');
   tr.className = 'erp-row' + (isSelected ? ' is-selected' : '');
@@ -662,8 +746,14 @@ function erpOrderRows(order) {
     expandBtn.setAttribute('aria-expanded', String(isExpanded));
     expandBtn.setAttribute('aria-label', `展開 ${products.length} 項商品明細`);
     expandBtn.addEventListener('click', () => {
-      if (expandedOrderIds.has(order.id)) expandedOrderIds.delete(order.id);
-      else expandedOrderIds.add(order.id);
+      if (expandAllMode) {
+        if (collapsedOrderIds.has(order.id)) collapsedOrderIds.delete(order.id);
+        else collapsedOrderIds.add(order.id);
+      } else if (expandedOrderIds.has(order.id)) {
+        expandedOrderIds.delete(order.id);
+      } else {
+        expandedOrderIds.add(order.id);
+      }
       render();
     });
     tdExpand.append(expandBtn);
@@ -775,6 +865,11 @@ function erpOrderRows(order) {
     incTag.className = 'erp-tag pending';
     incTag.textContent = order.captureStage === 'retry' ? '明細待重試' : '待補明細';
     statusStack.append(incTag);
+  } else if (order.platform === 'pchome' && String(order.status ?? '').trim() === '5' && !order.refundUpdatedAt) {
+    const refTag = document.createElement('span');
+    refTag.className = 'erp-tag pending';
+    refTag.textContent = '待同步退貨明細';
+    statusStack.append(refTag);
   } else if (order.refundDetectedTotal > 0 && !(order.refundTotal > 0)) {
     const detTag = document.createElement('span');
     detTag.className = 'erp-tag pending';
@@ -856,8 +951,20 @@ function erpOrderRows(order) {
     ul.className = 'erp-sub-list';
     for (const product of products) {
       const li = document.createElement('li');
+      const refundTag = productRefundLabel(order, product);
       const left = document.createElement('span');
-      left.textContent = product.name || '—';
+      if (refundTag) {
+        li.classList.add('is-refunded');
+        const badge = document.createElement('span');
+        badge.className = 'erp-tag danger item-refund-tag';
+        badge.textContent = refundTag;
+        const nameText = document.createElement('span');
+        nameText.className = 'item-refund-name';
+        nameText.textContent = product.name || '—';
+        left.append(badge, nameText);
+      } else {
+        left.textContent = product.name || '—';
+      }
       if (product.variant) {
         const v = document.createElement('span');
         v.className = 'muted';
@@ -886,6 +993,16 @@ erpSelectAll.addEventListener('change', () => {
     else selectedOrderIds.delete(order.id);
   }
   render();
+});
+
+erpExpandAll.addEventListener('click', () => {
+  const expandable = lastPageOrders.filter(order => order.products?.length > 0);
+  const allExpanded = expandable.length > 0 && expandable.every(isOrderExpanded);
+  setExpandAll(!(expandAllMode || allExpanded));
+});
+
+erpExpandSwitch.addEventListener('change', () => {
+  setExpandAll(erpExpandSwitch.checked);
 });
 
 function inErpDateRange(order) {
@@ -1048,10 +1165,11 @@ function render() {
     if (!matchedCompleteIds.has(id)) selectedOrderIds.delete(id);
   }
 
-  erpTotalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+  const effectiveSize = Number.isFinite(pageSize) ? pageSize : Math.max(1, matched.length);
+  erpTotalPages = Math.max(1, Math.ceil(matched.length / effectiveSize));
   page = Math.min(page, erpTotalPages - 1);
-  const startIdx = page * pageSize;
-  const pageSlice = matched.slice(startIdx, startIdx + pageSize);
+  const startIdx = page * effectiveSize;
+  const pageSlice = matched.slice(startIdx, startIdx + effectiveSize);
   lastPageOrders = pageSlice;
 
   orderList.replaceChildren(...pageSlice.flatMap(erpOrderRows));
@@ -1063,6 +1181,7 @@ function render() {
   updatePlatformCounts();
   updateFilterIndicators();
   updateSelectionUi(pageSlice);
+  updateExpandUi(pageSlice);
 
   // Accounting totals (Query-level + Page-level)
   const complete = matched.filter(order => !order.incomplete);
@@ -1153,7 +1272,7 @@ function renderMetrics(matched, comparable, totals, total) {
     if (status === '待收貨' || status === '已送達') awaiting++;
     if (order.refundTotal > 0) refundedOrders++;
     const paid = paidAmount(order);
-    if (paid !== null && !isUnpaidOrder(order)) {
+    if (paid !== null && !isUnpaidOrder(order) && !(paid === 0 && order.refundTotal > 0)) {
       const currency = order.currency || 'TWD';
       paidCounts.set(currency, (paidCounts.get(currency) || 0) + 1);
     }
@@ -1427,14 +1546,14 @@ function renderTrend(matched, comparable, totals) {
   const trendCurrency = totals.has('TWD') ? 'TWD' : totals.keys().next().value;
   const year = filterYear.value;
   const months = selectedMonths === null ? [] : [...selectedMonths].sort((a, b) => a - b);
-  const single = months.length === 1;
+  const single = year !== 'all' && months.length === 1;
   const prefix = single ? monthRange(year, months[0])[0].slice(0, 7) : '';
   const currentMonthSelected = prefix === today.slice(0, 7);
   const groups = new Map();
   const observed = new Set();
   for (const order of matched) {
     const paid = paidAmount(order);
-    if (paid === null || isUnpaidOrder(order)) continue;
+    if (paid === null || isUnpaidOrder(order) || (paid === 0 && order.refundTotal > 0)) continue;
     const currency = order.currency || 'TWD';
     if (!groups.has(currency)) groups.set(currency, {topOrders: [], daily: new Map()});
     const group = groups.get(currency);
@@ -1696,7 +1815,12 @@ filterStatus.addEventListener('change', () => {
 filterPlatform.addEventListener('change', () => { syncPlatformTabs(); page = 0; render(); });
 filterCaptureStage.addEventListener('change', () => { page = 0; render(); });
 filterYear.addEventListener('change', () => {
-  if (selectedMonths === null) selectedMonths = new Set();
+  if (filterYear.value === 'all') {
+    selectedMonths = new Set();
+    initialMonth = false;
+  } else if (selectedMonths === null) {
+    selectedMonths = new Set();
+  }
   applySelectedMonths();
 });
 for (const filter of [dateFrom, dateTo]) filter.addEventListener('input', () => {

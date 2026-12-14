@@ -92,11 +92,11 @@
     if (rawResponses.length > 200) rawResponses.shift();
     const parsedUrl = new URL(url);
     if (parsedUrl.hostname === 'ecvip.pchome.com.tw' &&
-        /^\/fsapi\/order\/(?:v2\/(?:main|detail|shippingtime|listid\/(?:all|refund))|v1\/pay)$/.test(parsedUrl.pathname)) {
+        /^\/fsapi\/(?:order\/(?:v2\/(?:main|detail|shippingtime|listid\/(?:all|refund))|v1\/pay)|refund\/schedule\/\d+)$/.test(parsedUrl.pathname)) {
       const captured = {capturedAt: new Date().toISOString(), pageUrl, url, status, rawBody};
       responses.push(captured);
       if (responses.length > 20) responses.shift();
-      if (sessionReady && (automation.phase !== 'pchome-details' || automation.state !== 'running')) {
+      if (sessionReady && (!['pchome-details', 'pchome-refunds'].includes(automation.phase) || automation.state !== 'running')) {
         sessionRequest('set', {automation, responses: responses.slice()}).catch(() => {});
       }
       return;
@@ -360,6 +360,18 @@
       button.classList.contains('disabled');
   }
 
+  async function fetchPchomeRefund(orderId) {
+    const url = `https://ecvip.pchome.com.tw/fsapi/refund/schedule/${orderId}`;
+    try {
+      const response = await originalFetch.call(window, url, {credentials: 'include'});
+      if (!response.ok) return null;
+      const rawBody = await response.text();
+      return {url, pageUrl: location.href, status: response.status, rawBody, capturedAt: new Date().toISOString()};
+    } catch {
+      return null;
+    }
+  }
+
   async function scanPchomePages() {
     const limit = 10;
     let page = 1;
@@ -393,9 +405,22 @@
         if (!response.ok) throw new Error('PChome order request failed');
         const rawBody = await response.text();
         if (automation.state !== 'running') return;
-        const result = await sessionRequest('set', {automation, responses: [{
+        const batchResponses = [{
           url, pageUrl: location.href, status: response.status, rawBody, capturedAt: new Date().toISOString()
-        }]});
+        }];
+        try {
+          const parsedMain = JSON.parse(rawBody);
+          for (const [orderId, entry] of Object.entries(parsedMain || {})) {
+            if (automation.state !== 'running') return;
+            if (/^\d+$/.test(orderId) && (String(entry?.OrderStatus) === '5' || entry?.RefundCompleteUrl)) {
+              const refundResponse = await fetchPchomeRefund(orderId);
+              if (refundResponse) batchResponses.push(refundResponse);
+              await wait(150);
+            }
+          }
+        } catch {}
+        if (automation.state !== 'running') return;
+        const result = await sessionRequest('set', {automation, responses: batchResponses});
         if (!result?.ok) {
           automation.state = 'storage-error';
           return;
@@ -461,6 +486,20 @@
         return;
       }
       if (ready()) {
+        const needsRefund = responses.some(response => {
+          const url = new URL(response.url);
+          if (url.hostname !== 'ecvip.pchome.com.tw' || url.pathname !== '/fsapi/order/v2/main') return false;
+          try {
+            const entry = JSON.parse(response.rawBody)?.[id];
+            return String(entry?.OrderStatus) === '5' || Boolean(entry?.RefundCompleteUrl);
+          } catch {
+            return false;
+          }
+        });
+        if (needsRefund) {
+          const refundResponse = await fetchPchomeRefund(id);
+          if (refundResponse) responses.push(refundResponse);
+        }
         automation.processed++;
         logActivity('captured', id);
       } else {
@@ -475,6 +514,37 @@
     if (automation.state === 'running') {
       automation.state = 'done';
       if (await persistRun()) location.assign('https://24h.pchome.com.tw/vip/order');
+    }
+  }
+
+  async function syncPchomeRefunds() {
+    if (location.origin !== 'https://24h.pchome.com.tw') {
+      automation.state = 'error';
+      await persistRun();
+      return;
+    }
+    while (automation.state === 'running' && automation.index < automation.targets.length) {
+      const id = automation.targets[automation.index];
+      automation.pending = id;
+      logActivity('reading', id);
+      const refundResponse = await fetchPchomeRefund(id);
+      if (automation.state !== 'running') return;
+      if (refundResponse) {
+        responses.push(refundResponse);
+        automation.processed++;
+        logActivity('captured', id);
+      } else {
+        automation.missed++;
+        logActivity('failed', id);
+      }
+      automation.index++;
+      automation.pending = null;
+      if (!await persistRun()) return;
+      if (automation.index < automation.targets.length) await wait(250);
+    }
+    if (automation.state === 'running') {
+      automation.state = 'done';
+      await persistRun();
     }
   }
 
@@ -495,6 +565,10 @@
       }
       if (automation.phase === 'pchome-details') {
         await fillPchomeDetails();
+        return;
+      }
+      if (automation.phase === 'pchome-refunds') {
+        await syncPchomeRefunds();
         return;
       }
       let failedId;
@@ -586,6 +660,17 @@
         persistRun().then(ok => { if (ok) run(); });
         accepted = true;
       }
+    } else if (action === 'pchome-refunds' && !running && automation.state !== 'running' &&
+        location.hostname === '24h.pchome.com.tw') {
+      const targets = (event.detail.targets || []).map(String).filter(id => /^\d+$/.test(id));
+      if (targets.length) {
+        for (const key of Object.keys(automation)) delete automation[key];
+        Object.assign(automation, {state: 'running', phase: 'pchome-refunds', targets,
+          index: 0, found: targets.length, activity: [], processed: 0, missed: 0, pending: null});
+        logActivity('batch', 'PChome 退貨明細');
+        persistRun().then(ok => { if (ok) run(); });
+        accepted = true;
+      }
     } else if (['scan', 'refund', 'fill'].includes(action) && !running && automation.state !== 'running' && isCapturePage()) {
       const {ids = [], previewIds = [], continueInPlace = false, force = false,
         refreshRecent = false, scanLimit} = event.detail;
@@ -648,7 +733,7 @@
     Object.assign(automation, saved.automation);
     knownIds = new Set(automation.knownIds);
     previewBackfillIds = new Set(automation.previewIds);
-    if (automation.state === 'running' && !['scan', 'fill', 'pchome', 'pchome-details'].includes(automation.phase)) {
+    if (automation.state === 'running' && !['scan', 'fill', 'pchome', 'pchome-details', 'pchome-refunds'].includes(automation.phase)) {
       automation.state = 'stopped';
       await persistRun();
     }

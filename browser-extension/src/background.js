@@ -5,7 +5,7 @@ async function saveCapturedHistory(value) {
   const parsed = purchaseCsv(value?.responses || []);
   const records = [...parsed.completedRecords, ...pchomeOrders(value?.responses || [])];
   await expenseHistory.writeHistory(records);
-  await expenseHistory.writeRefunds(parsed.refunds || []);
+  await expenseHistory.writeRefunds([...(parsed.refunds || []), ...pchomeRefunds(value?.responses || [])]);
   if (value?.automation?.force && records.length) {
     await chrome.storage.local.remove(records.map(order => `order:${order.id}`));
   }

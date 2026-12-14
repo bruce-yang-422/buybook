@@ -60,8 +60,9 @@
               return;
             }
             if (previous?.refundUpdatedAt && !incomingRefundIsNewer) {
-              order.refundTotal = previous.refundTotal;
-              order.refundUpdatedAt = previous.refundUpdatedAt;
+              for (const key of ['refundTotal', 'refundUpdatedAt', 'refundSource', 'refundItems', 'returnIds', 'returnStatus', 'returnReason']) {
+                if (previous[key] !== undefined) order[key] = previous[key];
+              }
             }
             if (previous?.refundDetectedAt && !order.refundDetectedAt) {
               order.refundDetectedTotal = previous.refundDetectedTotal;
@@ -157,6 +158,7 @@
               }
               return;
             }
+            if (!/^\d+$/.test(refund.id)) return;
             const queued = queue.get(refund.id);
             queued.onsuccess = () => {
               const entry = queued.result || {id: refund.id, route: `/user/purchase/order/${refund.id}`,

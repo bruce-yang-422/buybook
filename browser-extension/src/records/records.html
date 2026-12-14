@@ -92,7 +92,7 @@
 
         <div class="scope-meta-right">
           <span id="month-scope" class="scope-badge"></span>
-          <button id="reset-period" class="ghost-link" type="button" hidden>看今年全部</button>
+          <button id="reset-period" class="ghost-link" type="button">看全部年份</button>
         </div>
       </div>
 
@@ -232,7 +232,8 @@
             <button type="button" class="erp-preset" data-erp-period="last-month">上月</button>
             <button type="button" class="erp-preset" data-erp-period="last-90">近 3 個月</button>
             <button type="button" class="erp-preset" data-erp-period="this-year">今年</button>
-            <button type="button" class="erp-preset" data-erp-period="all">全部期間</button>
+            <button type="button" class="erp-preset" data-erp-period="last-year">去年</button>
+            <button type="button" class="erp-preset" data-erp-period="all">全部年份</button>
           </div>
         </div>
 
@@ -331,8 +332,15 @@
           <strong id="filtered-total" class="ledger-num net number">—</strong>
         </div>
         <div class="ledger-meta">
-          <span id="summary" class="muted" role="status">正在載入紀錄…</span>
-          <span id="queue-status" class="muted" role="status"></span>
+          <div class="ledger-meta-copy">
+            <span id="summary" class="muted" role="status">正在載入紀錄…</span>
+            <span id="queue-status" class="muted" role="status"></span>
+          </div>
+          <label class="erp-switch" title="展開或收合所有訂單的商品明細">
+            <input id="erp-expand-switch" type="checkbox" role="switch">
+            <span class="erp-switch-track" aria-hidden="true"></span>
+            <span class="erp-switch-label">全部展開</span>
+          </label>
         </div>
       </div>
 
@@ -352,7 +360,9 @@
             <thead>
               <tr>
                 <th class="col-check"><input id="erp-select-all" type="checkbox" aria-label="全選本頁訂單"></th>
-                <th class="col-expand" aria-label="展開商品"></th>
+                <th class="col-expand">
+                  <button id="erp-expand-all" type="button" class="expand-btn" aria-expanded="false" aria-label="展開或收合本頁全部商品" title="全部展開">▸</button>
+                </th>
                 <th class="col-date">
                   <button type="button" class="sort-btn" data-sort="orderedAt">下單日期 <span class="sort-ind" aria-hidden="true">↓</span></button>
                 </th>
@@ -402,6 +412,7 @@
                 <option value="50" selected>50 筆</option>
                 <option value="100">100 筆</option>
                 <option value="200">200 筆</option>
+                <option value="0">全部</option>
               </select>
             </label>
           </div>

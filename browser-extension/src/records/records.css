@@ -1209,12 +1209,95 @@ html { scroll-behavior: smooth; }
 .ledger-num.net { color: var(--accent); font-size: 17px; font-weight: 800; }
 
 .ledger-meta {
-  flex: 1 1 220px;
-  display: grid;
-  gap: 1px;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 16px;
+  flex-wrap: wrap;
   padding: 8px 14px;
   font-size: 12px;
   text-align: end;
+}
+
+.ledger-meta-copy {
+  display: grid;
+  gap: 1px;
+}
+
+.erp-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--subtle);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.erp-switch:hover {
+  border-color: var(--control-line);
+}
+
+.erp-switch:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.erp-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.erp-switch-track {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--control-line);
+  transition: background 160ms ease;
+}
+
+.erp-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px #00000033;
+  transition: transform 160ms ease;
+}
+
+.erp-switch input:checked + .erp-switch-track {
+  background: var(--brand);
+}
+
+.erp-switch input:checked + .erp-switch-track::after {
+  transform: translateX(13px);
+}
+
+.erp-switch:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.erp-switch:has(input:disabled) {
+  opacity: .55;
+  cursor: not-allowed;
 }
 
 /* Batch Selection Bar */
@@ -1522,6 +1605,21 @@ html { scroll-behavior: smooth; }
 .erp-sub-list li + li {
   padding-top: 5px;
   border-top: 1px dashed var(--line);
+}
+
+.item-refund-tag {
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.erp-sub-list li.is-refunded > span:first-child,
+.parcel li.is-refunded .parcel-item-name {
+  color: var(--muted);
+}
+
+.erp-sub-list li.is-refunded .item-refund-name,
+.parcel li.is-refunded .item-refund-name {
+  text-decoration: line-through;
 }
 
 /* Table Footer Subtotals */
