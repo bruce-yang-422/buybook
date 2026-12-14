@@ -271,7 +271,10 @@
     "title": "一分钟完成安装",
     "lead": "直接加载到 Chrome 即可使用，无需安装 Python 或执行构建命令。",
     "steps": [
-      "解压 buybook-v{version}.zip，在 chrome://extensions/ 启用开发者模式，点击“加载已解压的扩展程序”，选择包含 manifest.json 的文件夹。"
+      "下载并解压 <code>buybook-v{version}.zip</code>。",
+      "在 Chrome 地址栏打开 <code>chrome://extensions/</code>。",
+      "打开右上角的“开发者模式”。",
+      "点击“加载已解压的扩展程序”，选择包含 <code>manifest.json</code> 的文件夹即可。"
     ],
     "card_title": "免费下载",
     "card_text": "源代码公开，下载后即可加载使用。也欢迎到 GitHub 查看代码、关注更新或反馈问题。",

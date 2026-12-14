@@ -89,12 +89,13 @@
 .section--alt { background: var(--bg-alt); }
 .section--compact { padding: 60px 0; }
 .section--tight { padding: 40px 0; }
+.section--cta { padding-top: 0; }
 
-.section-head { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+.section-head { max-width: 680px; margin: 0 auto 36px; text-align: center; }
 .section-head--start { margin: 0 0 28px; text-align: start; }
-.section-head__kicker { display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--gold-soft); color: #7a5a22; font-weight: 800; font-size: .84rem; letter-spacing: .06em; }
-.section-head__title { margin-top: 8px; font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 900; }
-.section-head__lead { margin-top: 12px; color: var(--muted); font-size: 1.02rem; }
+.section-head__kicker { display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--gold-soft); color: #7a5a22; font-weight: 800; font-size: .82rem; letter-spacing: .04em; }
+.section-head__title { margin-top: 10px; font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 900; }
+.section-head__lead { margin-top: 10px; color: var(--muted); font-size: 1rem; line-height: 1.6; }
 
 /* 頁尾 */
 .site-footer { padding: 48px 0 56px; color: var(--muted); font-size: .88rem; }

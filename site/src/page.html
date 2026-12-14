@@ -81,7 +81,7 @@
         <p class="hero__lead">{{hero.lead}}</p>
         <div class="btn-group hero__cta">
           <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>{{hero.cta_primary}}</a>
-          <a class="btn btn--ghost" href="#how">{{hero.cta_secondary}}</a>
+          <a class="btn btn--ghost" href="#how"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>{{hero.cta_secondary}}</a>
         </div>
         <ul class="hero__notes">
           {{#hero.notes}}<li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>{{.}}</li>
@@ -420,7 +420,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 
   <!-- 行動呼籲 -->
-  <section class="section section--compact">
+  <section class="section section--compact section--cta">
     <div class="wrap">
       <div class="cta reveal">
         <img class="cta__logo" src="{{root}}site/assets/images/logo.svg" alt="" width="76" height="76">

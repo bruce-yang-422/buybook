@@ -271,7 +271,10 @@
     "title": "Cài xong trong khoảng một phút",
     "lead": "Tải thẳng vào Chrome. Không cần Python, không cần bước build.",
     "steps": [
-      "Giải nén buybook-v{version}.zip. Mở chrome://extensions/, bật chế độ dành cho nhà phát triển và tải thư mục đã giải nén chứa manifest.json."
+      "Tải về và giải nén <code>buybook-v{version}.zip</code>.",
+      "Mở <code>chrome://extensions/</code> trong Chrome.",
+      "Bật Chế độ dành cho nhà phát triển ở góc trên bên phải.",
+      "Nhấn Tải tiện ích đã giải nén và chọn thư mục chứa <code>manifest.json</code>."
     ],
     "card_title": "Tải miễn phí",
     "card_text": "Mã nguồn công khai, tải về là dùng được. Ghé GitHub để xem mã, theo dõi cập nhật hoặc báo lỗi.",

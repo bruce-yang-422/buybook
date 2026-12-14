@@ -271,7 +271,10 @@
     "title": "Set up in about a minute",
     "lead": "Load it straight into Chrome. No Python, no build step.",
     "steps": [
-      "Extract buybook-v{version}.zip. Open chrome://extensions/, enable Developer mode, select Load unpacked, and choose the folder containing manifest.json."
+      "Download and extract <code>buybook-v{version}.zip</code>.",
+      "Open <code>chrome://extensions/</code> in Chrome.",
+      "Turn on Developer mode in the top-right corner.",
+      "Click Load unpacked and choose the folder containing <code>manifest.json</code>."
     ],
     "card_title": "Free download",
     "card_text": "Public source code, ready to load. Visit GitHub to read the code, follow updates or report an issue.",

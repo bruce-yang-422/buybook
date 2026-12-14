@@ -310,6 +310,7 @@
   <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
   <symbol id="trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></symbol>
   <symbol id="sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6v6.8l5.4-3.4-5.4-3.4Z" fill="currentColor"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
 </svg>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -357,7 +358,7 @@
         <p class="hero__lead">台湾の Shopee と PChome 24h の注文を一つの管理画面に集める無料の Chrome 拡張機能。サイト別の支出を比較し、返金を差し引いた純支出を計算、照合用 CSV と JSON バックアップを書き出せます。データはブラウザの中だけに保存されます。</p>
         <div class="btn-group hero__cta">
           <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>無料で導入</a>
-          <a class="btn btn--ghost" href="#how">使い方を見る</a>
+          <a class="btn btn--ghost" href="#how"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>使い方を見る</a>
         </div>
         <ul class="hero__notes">
           <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>無料・ソースコード公開</li>
@@ -652,7 +653,10 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
       </header>
       <div class="install">
         <ol class="install__steps reveal">
-          <li><div>buybook-v0.1.0.zip を解凍し、chrome://extensions/ でデベロッパーモードを有効にします。「パッケージ化されていない拡張機能を読み込む」から manifest.json があるフォルダーを選びます。</div></li>
+          <li><div><code>buybook-v0.1.0.zip</code> をダウンロードして展開します。</div></li>
+          <li><div>Chrome で <code>chrome://extensions/</code> を開きます。</div></li>
+          <li><div>右上の「デベロッパー モード」をオンにします。</div></li>
+          <li><div>「パッケージ化されていない拡張機能を読み込む」をクリックし、<code>manifest.json</code> を含むフォルダを選択します。</div></li>
           
         </ol>
         <aside class="install__card reveal">
@@ -778,7 +782,7 @@ PChome 24h,2026…07,2026-12-02,已出貨,658,…</pre>
   </section>
 
   <!-- 行動呼籲 -->
-  <section class="section section--compact">
+  <section class="section section--compact section--cta">
     <div class="wrap">
       <div class="cta reveal">
         <img class="cta__logo" src="../site/assets/images/logo.svg" alt="" width="76" height="76">

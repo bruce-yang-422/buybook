@@ -271,7 +271,10 @@
     "title": "1分ほどで導入完了",
     "lead": "Chromeにそのまま読み込むだけ。Pythonもビルドも不要です。",
     "steps": [
-      "buybook-v{version}.zip を解凍し、chrome://extensions/ でデベロッパーモードを有効にします。「パッケージ化されていない拡張機能を読み込む」から manifest.json があるフォルダーを選びます。"
+      "<code>buybook-v{version}.zip</code> をダウンロードして展開します。",
+      "Chrome で <code>chrome://extensions/</code> を開きます。",
+      "右上の「デベロッパー モード」をオンにします。",
+      "「パッケージ化されていない拡張機能を読み込む」をクリックし、<code>manifest.json</code> を含むフォルダを選択します。"
     ],
     "card_title": "無料ダウンロード",
     "card_text": "ソースコード公開。ダウンロードしてすぐ読み込めます。コードの確認、更新のチェック、不具合の報告はGitHubへ。",

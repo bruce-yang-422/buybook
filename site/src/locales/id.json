@@ -271,7 +271,10 @@
     "title": "Siap dalam sekitar satu menit",
     "lead": "Muat langsung ke Chrome. Tanpa Python, tanpa proses build.",
     "steps": [
-      "Ekstrak buybook-v{version}.zip. Buka chrome://extensions/, aktifkan mode developer, lalu muat folder hasil ekstraksi yang berisi manifest.json."
+      "Unduh dan ekstrak <code>buybook-v{version}.zip</code>.",
+      "Buka <code>chrome://extensions/</code> di Chrome.",
+      "Aktifkan Mode developer di pojok kanan atas.",
+      "Klik Muat yang belum dibuka, lalu pilih folder yang berisi <code>manifest.json</code>."
     ],
     "card_title": "Unduh gratis",
     "card_text": "Kode sumber terbuka untuk umum dan siap dimuat. Kunjungi GitHub untuk membaca kode, mengikuti pembaruan, atau melaporkan masalah.",

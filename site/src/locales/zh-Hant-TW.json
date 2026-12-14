@@ -271,7 +271,10 @@
     "title": "一分鐘完成安裝",
     "lead": "直接載入 Chrome 即可使用，無需安裝 Python 或執行建置指令。",
     "steps": [
-      "解壓縮 buybook-v{version}.zip，在 chrome://extensions/ 啟用開發人員模式，點選「載入未封裝項目」，選擇含有 manifest.json 的資料夾。"
+      "下載並解壓縮 <code>buybook-v{version}.zip</code>。",
+      "在 Chrome 網址列開啟 <code>chrome://extensions/</code>。",
+      "開啟右上角的「開發人員模式」。",
+      "點選「載入未封裝項目」，選擇含有 <code>manifest.json</code> 的資料夾即可。"
     ],
     "card_title": "免費下載",
     "card_text": "原始碼公開，下載後即可載入使用。也歡迎到 GitHub 查看程式碼、追蹤更新或回報問題。",
